@@ -19,15 +19,15 @@ Build command, run from the repository root:
 
 ```bash
 dotnet restore AutoDuty/AutoDuty.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
-dotnet build AutoDuty/AutoDuty.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+dotnet build AutoDuty/AutoDuty.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:Version=0.0.0.1
 ```
 
-Last verified build: 2026-11-27, commit `7e828ca24`:
+Last verified build: 2026-11-27, commit `0380d461e`:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.0.0.0.
+- `AssemblyVersion`: 0.0.0.1.
 - Package: `AutoDuty/bin/Release/AutoDuty/latest.zip`.
-- `latest.zip` SHA-256: `87427f95a74abf9f372203718ae48563e0c9ca16754dd4f0282f09b22252899f`.
+- `latest.zip` SHA-256: `0f54f39a34c56ddb1ca33f1976c07865e0dec081b287364d7be19ea6e539459c`.
 
 Earlier deployed copy (manifest file dated 2026-08-06; not redeployed on 2026-11-27):
 
