@@ -19,15 +19,15 @@ Build command, run from the repository root:
 
 ```bash
 dotnet restore AutoDuty/AutoDuty.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
-dotnet build AutoDuty/AutoDuty.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:Version=0.0.0.1
+dotnet build AutoDuty/AutoDuty.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:Version=0.0.0.278 -p:AssemblyVersion=0.0.0.278 -p:FileVersion=0.0.0.278
 ```
 
-Last verified build: 2026-11-27, commit `0380d461e`:
+Last verified build: 2026-11-29, commit `4aaeff3be`, through `scripts/build_plugins.py` in the home repo:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.0.0.1.
-- Package: `AutoDuty/bin/Release/AutoDuty/latest.zip`.
-- `latest.zip` SHA-256: `0f54f39a34c56ddb1ca33f1976c07865e0dec081b287364d7be19ea6e539459c`.
+- `AssemblyVersion`: 0.0.0.278 in the DLL, upstream's release tag `0.0.0.278`, whose tree differs from the base only in one line of `AutoDuty/Resources/md5s.json`; upstream's CI passes the tag as `AssemblyVersion`. The published manifest says 0.0.0.27801 (Taiwan patch 1; see the home repo's `AGENTS.md`, Registry).
+- Package: `.local/packages/AutoDuty/latest.zip` in the home repo, the build's `AutoDuty/bin/Release/AutoDuty/latest.zip` with that manifest version.
+- `latest.zip` SHA-256: `fc6a2cbdfb84579bbf079f189a1d446511a1ca74dc1213be06c21f8a023d1e8f`.
 
 Earlier deployed copy (manifest file dated 2026-08-06; not redeployed on 2026-11-27):
 
