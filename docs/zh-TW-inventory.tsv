@@ -143,7 +143,7 @@ c9a0d413c5	AutoDuty/AutoDuty.cs	794	internal-id	-	Loop-WaitTimeBeforeAfterLoopAc
 360bdaeaa5	AutoDuty/AutoDuty.cs	795	internal-id	-	Loop-WaitTimeBeforeAfterLoopActionsThrottle			
 feb0b1980c	AutoDuty/AutoDuty.cs	796	internal-id	-	Loop-WaitTimeBeforeAfterLoopActions			
 d74add9cd6	AutoDuty/AutoDuty.cs	796	internal-id	-	Loop-WaitTimeBeforeAfterLoopActionsCheck			
-fc5c9f6ef6	AutoDuty/AutoDuty.cs	798	translate	P1	After Loop Actions	!Actions=職業技能#Addon:683:0;!Actions=技能資訊#Addon:1925:0;!Actions=特效#Addon:2566:0;!Actions=技能#Addon:4997:0;!Actions=一般技能#Addon:5540:0;!Actions=ACTIONS#Addon:12260:0;!Actions=可放入快速鍵#Addon:14492:0	每輪結束後動作	Plugin.Action, overlay; glossary: loop=輪
+fc5c9f6ef6	AutoDuty/AutoDuty.cs	798	translate	P1	After Loop Actions	!Actions=職業技能#Addon:683:0;!Actions=技能資訊#Addon:1925:0;!Actions=特效#Addon:2566:0;!Actions=技能#Addon:4997:0;!Actions=一般技能#Addon:5540:0;!Actions=ACTIONS#Addon:12260:0;!Actions=可放入快速鍵#Addon:14492:0	每輪結束後的動作	Plugin.Action, overlay; glossary: loop=輪
 fae3cacbcc	AutoDuty/AutoDuty.cs	798	internal-id	-	Loop-AfterLoopActionsSetAction			task name
 e1edb1fc78	AutoDuty/AutoDuty.cs	807	log	-	Loop Stop Condition Encountered, Stopping Loop			
 2fb59dfc03	AutoDuty/AutoDuty.cs	814	internal-id	-	Loop-CheckStopLoop			
@@ -654,7 +654,7 @@ bc486c587a	AutoDuty/Helpers/DesynthHelper.cs	21	translate	P1	Desynthing	Desynthi
 3e4856abd7	AutoDuty/Helpers/DesynthHelper.cs	26	preserve	-	SalvageDialog			
 4ac5d4b38b	AutoDuty/Helpers/DesynthHelper.cs	26	preserve	-	SalvageItemSelector			
 d7cadb032b	AutoDuty/Helpers/DesynthHelper.cs	43	internal-id	-	Desynth			
-b0a61c7e8f	AutoDuty/Helpers/DesynthHelper.cs	52	translate	P1	Desynthing Inventory	Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0;Desynthing=分解#GeneralAction:5:0	正在分解物品欄	Plugin.Action, overlay
+b0a61c7e8f	AutoDuty/Helpers/DesynthHelper.cs	52	translate	P1	Desynthing Inventory	Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0;Desynthing=分解#GeneralAction:5:0	正在分解物品欄中的道具	Plugin.Action, overlay
 58d12d6841	AutoDuty/Helpers/DesynthHelper.cs	63	preserve	-	SalvageResult			
 3620d73f9f	AutoDuty/Helpers/DesynthHelper.cs	65	log	-	Closing SalvageResult			
 90569db419	AutoDuty/Helpers/DesynthHelper.cs	69	preserve	-	SalvageDialog			
@@ -692,10 +692,10 @@ b09a9a5fc5	AutoDuty/Helpers/ExtractHelper.cs	103	parser	-
 209e5e84c9	AutoDuty/Helpers/ExtractHelper.cs	105	log	-	AutoExtract - Extracting Materia			
 b4798ab0cc	AutoDuty/Helpers/ExtractHelper.cs	118	log	-	Extract Materia Finished			
 9098d9369a	AutoDuty/Helpers/FollowHelper.cs	59	preserve	-	FollowUpdate			
-9272220e5d	AutoDuty/Helpers/GCTurninHelper.cs	13	translate	P1	GC Turnin	GC=軍隊#Addon:295:0	軍隊遞交	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
+9272220e5d	AutoDuty/Helpers/GCTurninHelper.cs	13	translate	P1	GC Turnin	GC=軍隊#Addon:295:0	軍隊道具遞交	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 163883673f	AutoDuty/Helpers/GCTurninHelper.cs	15	internal-id	-	turnin			
 ecb3a2b343	AutoDuty/Helpers/GCTurninHelper.cs	15	internal-id	-	gcturnin			
-3accdd6889	AutoDuty/Helpers/GCTurninHelper.cs	16	translate	P0	Automatically turns in items into the Grand Company Supply	Grand Company=軍隊#Addon:337:0;Grand Company=大國防聯軍#ContentType:11:0;Grand Company=參加軍隊#CustomTalk:720942:64;Supply=籌備軍需品#Addon:4572:0;Supply=目前市場需求#Addon:15169:0	自動將道具遞交至軍隊的籌備軍需品	wrapped at use: HelpMessage
+3accdd6889	AutoDuty/Helpers/GCTurninHelper.cs	16	translate	P0	Automatically turns in items into the Grand Company Supply	Grand Company=軍隊#Addon:337:0;Grand Company=大國防聯軍#ContentType:11:0;Grand Company=參加軍隊#CustomTalk:720942:64;!Supply=籌備軍需品#Addon:4572:0;!Supply=目前市場需求#Addon:15169:0	自動向軍隊遞交道具	wrapped at use: HelpMessage
 5f67aaf3c9	AutoDuty/Helpers/GCTurninHelper.cs	18	preserve	-	GrandCompanySupplyReward			
 f2e8b7f840	AutoDuty/Helpers/GCTurninHelper.cs	18	preserve	-	SelectYesno			
 e908241337	AutoDuty/Helpers/GCTurninHelper.cs	18	preserve	-	SelectString			
@@ -706,7 +706,7 @@ d924c1ab66	AutoDuty/Helpers/GCTurninHelper.cs	27	log	-	GC Turnin requires GC Ran
 fe2665cfc0	AutoDuty/Helpers/GCTurninHelper.cs	70	log	-	TurnIn has Started			
 dc497db473	AutoDuty/Helpers/GCTurninHelper.cs	76	log	-	TurnIn is Complete	Complete=已完成#Addon:453:0;Complete=完成#Addon:472:0;Complete=圓滿達成#Addon:3930:0;Complete=結束#Addon:6167:0;Complete=已達成#Addon:8909:0;Complete=達成#Addon:12441:0		
 7a25ae83b2	AutoDuty/Helpers/GCTurninHelper.cs	81	internal-id	-	Turnin			
-5d0c723336	AutoDuty/Helpers/GCTurninHelper.cs	87	translate	P1	GC Turning In	GC=軍隊#Addon:295:0	正在軍隊遞交	Plugin.Action, overlay
+5d0c723336	AutoDuty/Helpers/GCTurninHelper.cs	87	translate	P1	GC Turning In	GC=軍隊#Addon:295:0	正在向軍隊遞交道具	Plugin.Action, overlay
 4d3304e487	AutoDuty/Helpers/GCTurninHelper.cs	91	log	-	Moving to GC Supply	GC=軍隊#Addon:295:0;Supply=籌備軍需品#Addon:4572:0;Supply=目前市場需求#Addon:15169:0		
 c1c4a81f81	AutoDuty/Helpers/GCTurninHelper.cs	107	log	-	Setting Move to Personnel Officer	personnel officer=雙蛇黨人事負責人#ENpcResident:1018163:0;personnel officer=黑渦團人事負責人#ENpcResident:1018169:0;personnel officer=不滅隊人事負責人#ENpcResident:1018175:0		
 7125098b9a	AutoDuty/Helpers/GCTurninHelper.cs	113	log	-	Moving to Personnel Officer	personnel officer=雙蛇黨人事負責人#ENpcResident:1018163:0;personnel officer=黑渦團人事負責人#ENpcResident:1018169:0;personnel officer=不滅隊人事負責人#ENpcResident:1018175:0		
@@ -786,7 +786,7 @@ e81df4f7ea	AutoDuty/Helpers/GotoInnHelper.cs	93	log	-	Our player is null
 08d9d85ee1	AutoDuty/Helpers/ImGuiHelper.cs	34	preserve	-	<0,1,0>			
 c4b3c61def	AutoDuty/Helpers/ImGuiHelper.cs	35	preserve	-	<0.8,0.8,0.8>			
 9e239173d0	AutoDuty/Helpers/ImGuiHelper.cs	36	preserve	-	<0,1,1>			
-1646bcfcc1	AutoDuty/Helpers/ImGuiHelper.cs	147	translate	P1	{0}powered by 		{0}由此提供：	
+1646bcfcc1	AutoDuty/Helpers/ImGuiHelper.cs	147	translate	P1	{0}powered by 		{0}由以下插件提供支援：	
 12b974e69e	AutoDuty/Helpers/ImGuiHelper.cs	147	preserve	-	| 			
 00dc95e6d6	AutoDuty/Helpers/ImGuiHelper.cs	147	preserve	-	\t			
 87b70de0e0	AutoDuty/Helpers/ImGuiHelper.cs	167	translate	P1	{0} requires 		{0}需要：	
@@ -1158,7 +1158,7 @@ bd2e6d30d3	AutoDuty/IPC/IPCSubscriber.cs	716	preserve	-	Toggle the actions.
 51a0999dd9	AutoDuty/IPC/IPCSubscriber.cs	746	preserve	-	All targets when solo in duty (includes Occult Crescent), or previously engaged.	In Duty=任務中#OnlineStatus:43:6;Occult Crescent=蜃景幻界新月島#ContentType:38:0		
 2fe9ede7ef	AutoDuty/IPC/IPCSubscriber.cs	752	preserve	-	All targets when solo, or previously engaged.			
 74d32fc53b	AutoDuty/IPC/IPCSubscriber.cs	760	translate	P1	All Targets Can Attack aka Tank/Autoduty Mode	Targets=目標#Addon:7658:0;Attack=攻擊#Addon:57:0;Tank=防護職業#Addon:1082:0;Tank=防護系#Addon:10669:0	所有可攻擊的目標，即防護職業／AutoDuty 模式	
-040b98c56e	AutoDuty/IPC/IPCSubscriber.cs	761	translate	P1	Targets Have A Target	Targets=目標#Addon:7658:0	已有攻擊對象的目標	
+040b98c56e	AutoDuty/IPC/IPCSubscriber.cs	761	translate	P1	Targets Have A Target	Targets=目標#Addon:7658:0	已有目標的敵人	
 93f0ec7b3e	AutoDuty/IPC/IPCSubscriber.cs	762	translate	P1	All Targets When Solo In Duty	Targets=目標#Addon:7658:0;Solo=單人#Addon:175:0;Solo=1人用#Addon:10806:0;Solo=單人專用#Addon:102255:0;In Duty=任務中#OnlineStatus:43:6;Duty=任務#Addon:2225:0	任務中單人時的所有目標	
 9a477c84e5	AutoDuty/IPC/IPCSubscriber.cs	763	translate	P1	All Targets When Solo	Targets=目標#Addon:7658:0;Solo=單人#Addon:175:0;Solo=1人用#Addon:10806:0;Solo=單人專用#Addon:102255:0	單人時的所有目標	
 4abf210067	AutoDuty/IPC/IPCSubscriber.cs	764	translate	P1	Unknown Target Type		未知的目標類型	
@@ -1219,7 +1219,7 @@ dff1ee26a3	AutoDuty/Managers/ActionsManager.cs	45	translate	P1	Adds a Rotation s
 25cf91ce73	AutoDuty/Managers/ActionsManager.cs	46	translate	P1	Adds a Target step to the path; after moving to the position, AutoDuty will Target the object specified (recommend inputing DataId).	!The Path=引導步廊#PlaceName:4174:0	在路徑加入 Target 步驟；移動到該位置後，AutoDuty 會選取指定物件為目標（建議輸入 DataId）。	BuildTab, wrapped at use; glossary: path=路徑
 2d27d9a403	AutoDuty/Managers/ActionsManager.cs	47	preserve	-	AutoMoveFor			
 a415e759b9	AutoDuty/Managers/ActionsManager.cs	47	translate	P1	how long?		多久？	BuildTab, wrapped at use
-be710f0616	AutoDuty/Managers/ActionsManager.cs	47	translate	P1	Adds an AutoMoveFor step to the path; AutoDuty will turn on Standard Mode and Auto Move for the time specified in milliseconds (or until player is not ready).\nExample: AutoMoveFor|-18.21, 1.61, 114.16|3000	!The Path=引導步廊#PlaceName:4174:0;Auto Move=自動前進#Addon:4886:0	在路徑加入 AutoMoveFor 步驟；AutoDuty 會切換為標準操作方式並自動前進指定的毫秒數（或直到玩家未就緒）。\n範例：AutoMoveFor|-18.21, 1.61, 114.16|3000	BuildTab, wrapped at use; glossary: path=路徑
+be710f0616	AutoDuty/Managers/ActionsManager.cs	47	translate	P1	Adds an AutoMoveFor step to the path; AutoDuty will turn on Standard Mode and Auto Move for the time specified in milliseconds (or until player is not ready).\nExample: AutoMoveFor|-18.21, 1.61, 114.16|3000	!The Path=引導步廊#PlaceName:4174:0;Auto Move=自動前進#Addon:4886:0	在路徑加入 AutoMoveFor 步驟；AutoDuty 會切換為標準操作方式並自動前進指定的毫秒數（若玩家不再就緒則提前停止）。\n範例：AutoMoveFor|-18.21, 1.61, 114.16|3000	BuildTab, wrapped at use; glossary: path=路徑
 58bba6f178	AutoDuty/Managers/ActionsManager.cs	48	preserve	-	ChatCommand			
 05e2129e79	AutoDuty/Managers/ActionsManager.cs	48	translate	P1	Command with args?	Command=項目#Addon:1783:0;Command=指令#Addon:4965:0	指令與參數？	BuildTab, wrapped at use
 574982038d	AutoDuty/Managers/ActionsManager.cs	48	translate	P1	Adds a ChatCommand step to the path; after moving to the position, AutoDuty will execute the Command specified.\nExample: ChatCommand|-5.86, 164.00, 501.72|/bmrai follow Alisaie	!The Path=引導步廊#PlaceName:4174:0;Command=項目#Addon:1783:0;Command=指令#Addon:4965:0	在路徑加入 ChatCommand 步驟；移動到該位置後，AutoDuty 會執行指定的指令。\n範例：ChatCommand|-5.86, 164.00, 501.72|/bmrai follow Alisaie	BuildTab, wrapped at use; glossary: path=路徑
@@ -1237,10 +1237,10 @@ f5c51d4596	AutoDuty/Managers/ActionsManager.cs	52	translate	P1	automove for how 
 5197e64362	AutoDuty/Managers/ActionsManager.cs	52	translate	P1	Adds a Jump step to the path; after AutoMoving, AutoDuty will jump.\nExample: Jump|0, 0, 0|200	Jump=跳躍#GeneralAction:2:0;!The Path=引導步廊#PlaceName:4174:0	在路徑加入 Jump 步驟；自動前進後，AutoDuty 會跳躍。\n範例：Jump|0, 0, 0|200	BuildTab, wrapped at use; glossary: path=路徑
 821b8f0313	AutoDuty/Managers/ActionsManager.cs	53	preserve	-	JumpTo			
 28ac8e2049	AutoDuty/Managers/ActionsManager.cs	53	translate	P1	jump where? [how long before jump?]		跳到哪裡？[跳躍前多久？]	BuildTab, wrapped at use
-0a1063914f	AutoDuty/Managers/ActionsManager.cs	53	translate	P1	Move towards point with no mesh then jump\nExample: JumpTo|720.55, 57.24, 8.89|720.637, 57.242, 9.762[|100]	JumpTo=跳躍#GeneralAction:2:0	朝沒有導航網格的點移動後跳躍\n範例：JumpTo|720.55, 57.24, 8.89|720.637, 57.242, 9.762[|100]	BuildTab, wrapped at use; glossary: navmesh=導航網格
+0a1063914f	AutoDuty/Managers/ActionsManager.cs	53	translate	P1	Move towards point with no mesh then jump\nExample: JumpTo|720.55, 57.24, 8.89|720.637, 57.242, 9.762[|100]	JumpTo=跳躍#GeneralAction:2:0	不使用導航網格朝指定點移動，然後跳躍\n範例：JumpTo|720.55, 57.24, 8.89|720.637, 57.242, 9.762[|100]	BuildTab, wrapped at use; glossary: navmesh=導航網格
 b97c192ece	AutoDuty/Managers/ActionsManager.cs	55	preserve	-	CameraFacing			
 ab76451923	AutoDuty/Managers/ActionsManager.cs	55	translate	P1	Face which Coords?		面向哪個座標？	BuildTab, wrapped at use
-bec8a0516e	AutoDuty/Managers/ActionsManager.cs	55	translate	P1	Adds a CameraFacing step to the path; after moving to the position, AutoDuty will face the coordinates specified.\nExample: CameraFacing|720.66, 57.24, 9.18|722.05, 62.47, 15.55	!The Path=引導步廊#PlaceName:4174:0	在路徑加入 CameraFacing 步驟；移動到該位置後，AutoDuty 會面向指定座標。\n範例：CameraFacing|720.66, 57.24, 9.18|722.05, 62.47, 15.55	BuildTab, wrapped at use; glossary: path=路徑
+bec8a0516e	AutoDuty/Managers/ActionsManager.cs	55	translate	P1	Adds a CameraFacing step to the path; after moving to the position, AutoDuty will face the coordinates specified.\nExample: CameraFacing|720.66, 57.24, 9.18|722.05, 62.47, 15.55	!The Path=引導步廊#PlaceName:4174:0	在路徑加入 CameraFacing 步驟；移動到該位置後，AutoDuty 會將鏡頭轉向指定座標。\n範例：CameraFacing|720.66, 57.24, 9.18|722.05, 62.47, 15.55	BuildTab, wrapped at use; glossary: path=路徑
 37c91ebb65	AutoDuty/Managers/ActionsManager.cs	56	preserve	-	ClickTalk			
 1ce164bbbf	AutoDuty/Managers/ActionsManager.cs	56	internal-id	-	false			path step keyword
 f5f90bfc96	AutoDuty/Managers/ActionsManager.cs	56	translate	P1	Adds a ClickTalk step to the path; after moving to the position, AutoDuty will click the talk addon.	!The Path=引導步廊#PlaceName:4174:0	在路徑加入 ClickTalk 步驟；移動到該位置後，AutoDuty 會點選對話介面。	BuildTab, wrapped at use; glossary: path=路徑
@@ -1893,7 +1893,7 @@ c9ea450075	AutoDuty/Windows/Config.cs	1772	preserve	-	\n\t
 78a4b1fe54	AutoDuty/Windows/Config.cs	1772	preserve	-	\n\t			
 21b2bc83e7	AutoDuty/Windows/Config.cs	1775	translate	P1	Invited by: 	Invited=已邀請#Addon:2572:0;Invited=邀請#Addon:2583:0	邀請者：	
 70c6a98091	AutoDuty/Windows/Config.cs	1775	preserve	-	 | 			
-77e550a4a4	AutoDuty/Windows/Config.cs	1778	translate	P1	Available Duty Support	Duty Support=劇情輔助器#Addon:14804:0	可用的劇情輔助器	
+77e550a4a4	AutoDuty/Windows/Config.cs	1778	translate	P1	Available Duty Support	Duty Support=劇情輔助器#Addon:14804:0	可用的劇情輔助器任務	
 8705011281	AutoDuty/Windows/Config.cs	1782	translate	P1	Selected: 		已選擇：	
 9c90d4a06b	AutoDuty/Windows/Config.cs	1784	translate	P1	Cnt: {0}		數量：{0}	
 fca786c388	AutoDuty/Windows/Config.cs	1787	preserve	-	{0} / {1} / {2}			
@@ -1982,7 +1982,7 @@ b8835d8650	AutoDuty/Windows/Config.cs	2191	internal-id	-
 69bc1c4676	AutoDuty/Windows/Config.cs	2200	preserve	-	RotationPluginSelection			
 f702854a7c	AutoDuty/Windows/Config.cs	2217	preserve	-	WrathConfig			
 e8ba6bd582	AutoDuty/Windows/Config.cs	2221	translate	P1	> Wrath Combo Config Options <	!Combo=連擊#Addon:1041:0	> Wrath Combo 設定選項 <	
-6448d9c2b4	AutoDuty/Windows/Config.cs	2231	translate	P1	Auto setup jobs for autorotation		自動為自動循環設定特職	
+6448d9c2b4	AutoDuty/Windows/Config.cs	2231	translate	P1	Auto setup jobs for autorotation		自動設定特職的自動技能循環	
 b73bec9694	AutoDuty/Windows/Config.cs	2237	translate	P1	If this is not enabled and a job is not setup in Wrath Combo, AD will instead use RSR or bm AutoRotation	!Combo=連擊#Addon:1041:0	若未啟用此選項且 Wrath Combo 中沒有設定該特職，AD 會改用 RSR 或 bm AutoRotation	
 03041440ea	AutoDuty/Windows/Config.cs	2240	translate	P1	Targeting | Tank: 	Targeting=目標#Addon:1303:0;Tank=防護職業#Addon:1082:0;Tank=防護系#Addon:10669:0	選取目標 | 防護職業：	
 c6243e0567	AutoDuty/Windows/Config.cs	2243	internal-id	-				
@@ -2013,7 +2013,7 @@ c6e97e8268	AutoDuty/Windows/Config.cs	2421	internal-id	-	PositionalPopup
 530f7e57c0	AutoDuty/Windows/Config.cs	2423	internal-id	-	PositionalPopup			
 4b0863fcd2	AutoDuty/Windows/Config.cs	2435	translate	P1	Use Default BMAI Settings		使用預設 BMAI 設定	
 bc9826bed4	AutoDuty/Windows/Config.cs	2441	translate	P1	Clicking this will reset your BMAI config to the default and *recommended* settings for AD		點選後會將 BMAI 設定重設為 AD 的預設及*推薦*設定	
-f88e530622	AutoDuty/Windows/Config.cs	2447	translate	P1	Auto Manage Vnav Align Camera	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	自動管理 Vnav 對齊鏡頭	
+f88e530622	AutoDuty/Windows/Config.cs	2447	translate	P1	Auto Manage Vnav Align Camera	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	自動管理 Vnav 的鏡頭對齊設定	
 8c70bd35bc	AutoDuty/Windows/Config.cs	2449	translate	P1	Autoduty will enable AlignCamera in VNav at the start of each duty, and disable it when done if it was not set.		AutoDuty 會在每次任務開始時啟用 VNav 的 AlignCamera，若原本未設定，完成後會再停用。	
 fd6c41931b	AutoDuty/Windows/Config.cs	2451	translate	P1	Loot Treasure Coffers	!Loot=戰利品#Addon:1140:0;!Loot=戰利品訊息#Addon:1920:0;!Loot=反覆攻略#Addon:10927:0	拾取寶箱	
 5dbf51b088	AutoDuty/Windows/Config.cs	2457	translate	P1	Select Method: 		選擇方式：	
@@ -2027,7 +2027,7 @@ e9461c4ba0	AutoDuty/Windows/Config.cs	2490	translate	P1	Reset stuck counter only
 d9870fe6a7	AutoDuty/Windows/Config.cs	2500	translate	P1	times		次	
 b9eb19d923	AutoDuty/Windows/Config.cs	2507	translate	P1	Use return when stuck		卡住時使用返回	
 1d2528be20	AutoDuty/Windows/Config.cs	2514	translate	P1	times		次	
-7ce8f314e7	AutoDuty/Windows/Config.cs	2523	translate	P1	Draw next steps in Path	!Draw=不分勝負#Addon:4748:0;!Draw=平局#Addon:9192:0;!Draw=平手#Addon:9839:0	繪製路徑的接下來步驟	glossary: path=路徑
+7ce8f314e7	AutoDuty/Windows/Config.cs	2523	translate	P1	Draw next steps in Path	!Draw=不分勝負#Addon:4748:0;!Draw=平局#Addon:9192:0;!Draw=平手#Addon:9839:0	繪製路徑接下來的步驟	glossary: path=路徑
 eb6206828c	AutoDuty/Windows/Config.cs	2530	translate	P1	Drawing X steps		繪製 X 個步驟	
 86c80afd78	AutoDuty/Windows/Config.cs	2542	translate	P1	> {0} Config <		> {0} 設定 <	
 3c5a3e8a4a	AutoDuty/Windows/Config.cs	2551	translate	P1	Treat Unsync as W2W		將解除等級同步視為 W2W	glossary: Unsynced=解除等級同步
@@ -2051,11 +2051,11 @@ dd82c5d54b	AutoDuty/Windows/Config.cs	2615	translate	P1	disabled		已停用
 e43beba727	AutoDuty/Windows/Config.cs	2617	translate	P1	Retire To 		返回：	
 d582aa2f16	AutoDuty/Windows/Config.cs	2624	internal-id	-				
 edc58aeea7	AutoDuty/Windows/Config.cs	2638	translate	P1	Add Current Position	Current Position=目前位置#Addon:15326:0	新增目前位置	
-3542d14887	AutoDuty/Windows/Config.cs	2645	translate	P1	For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position	!Straight Shot=直線射擊#Action:98:0;Current Position=目前位置#Addon:15326:0	大多數房屋從傳送位置可直線走到門口，不需要此設定；少數情況下門口需要路徑才能抵達，可以在這裡建立路徑；或者你的門口似乎比鄰居離傳送位置更遠，只要走到門口並按下「新增目前位置」	glossary: path=路徑
+3542d14887	AutoDuty/Windows/Config.cs	2645	translate	P1	For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position	!Straight Shot=直線射擊#Action:98:0;Current Position=目前位置#Addon:15326:0	大多數房屋從傳送位置可直線走到門口，不需要此設定；少數情況下門口需要路徑才能抵達，可以在這裡建立路徑；或者你的門口似乎比鄰居的門口離傳送位置更遠，只要走到門口並按下「新增目前位置」	glossary: path=路徑
 0d53834a29	AutoDuty/Windows/Config.cs	2647	internal-id	-				
 0f209bb192	AutoDuty/Windows/Config.cs	2655	preserve	-	{0}			
 bedce9539c	AutoDuty/Windows/Config.cs	2673	translate	P1	Add Current Position	Current Position=目前位置#Addon:15326:0	新增目前位置	
-2dc97c179b	AutoDuty/Windows/Config.cs	2680	translate	P1	For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position	!Straight Shot=直線射擊#Action:98:0;Current Position=目前位置#Addon:15326:0	大多數房屋從傳送位置可直線走到門口，不需要此設定；少數情況下門口需要路徑才能抵達，可以在這裡建立路徑；或者你的門口似乎比鄰居離傳送位置更遠，只要走到門口並按下「新增目前位置」	glossary: path=路徑
+2dc97c179b	AutoDuty/Windows/Config.cs	2680	translate	P1	For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position	!Straight Shot=直線射擊#Action:98:0;Current Position=目前位置#Addon:15326:0	大多數房屋從傳送位置可直線走到門口，不需要此設定；少數情況下門口需要路徑才能抵達，可以在這裡建立路徑；或者你的門口似乎比鄰居的門口離傳送位置更遠，只要走到門口並按下「新增目前位置」	glossary: path=路徑
 6b318dc560	AutoDuty/Windows/Config.cs	2682	internal-id	-				
 7d69b7c5a5	AutoDuty/Windows/Config.cs	2689	preserve	-	{0}			
 bf5d829c46	AutoDuty/Windows/Config.cs	2706	translate	P1	Auto Equip Recommended Gear	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0;Recommended Gear=最強#Addon:3190:0	自動裝備最強裝備	
@@ -2067,14 +2067,14 @@ a63b2f92e4	AutoDuty/Windows/Config.cs	2741	translate	P1	Except for weapons, this
 c44151cfdf	AutoDuty/Windows/Config.cs	2745	translate	P1	* Items outside the armoury chest requires Gearsetter or Stylist plugin	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0;Armoury Chest=兵裝庫#Addon:1370:0;plugin=插件#glossary	* 兵裝庫以外的道具需要 Gearsetter 或 Stylist 插件	
 9493c7a3bb	AutoDuty/Windows/Config.cs	2760	translate	P1	Auto Repair	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0	自動修理	
 a02dca9315	AutoDuty/Windows/Config.cs	2767	translate	P1	Self	Self=自己#Addon:3991:0;Self=自身#Addon:4127:0	自己	
-92b40ccab1	AutoDuty/Windows/Config.cs	2774	translate	P1	Will use DarkMatter to Self Repair (Requires Leveled Crafters!)	Self=自己#Addon:3991:0;Self=自身#Addon:4127:0;Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0;DarkMatter=黑暗物質#Addon:858:0	使用黑暗物質自己修理（需要練好等級的能工巧匠！）	
+92b40ccab1	AutoDuty/Windows/Config.cs	2774	translate	P1	Will use DarkMatter to Self Repair (Requires Leveled Crafters!)	!Self=自己#Addon:3991:0;!Self=自身#Addon:4127:0;Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0;DarkMatter=黑暗物質#Addon:858:0	消耗黑暗物質自行修理（能工巧匠須達到所需等級！）	
 7a5f3f6d3b	AutoDuty/Windows/Config.cs	2777	translate	P1	CityNpc		城鎮 NPC	
-c66e0180c0	AutoDuty/Windows/Config.cs	2784	translate	P1	Will use preferred repair npc to repair.	NPC=NPC#glossary	使用偏好的修理 NPC 修理。	
+c66e0180c0	AutoDuty/Windows/Config.cs	2784	translate	P1	Will use preferred repair npc to repair.	NPC=NPC#glossary	請所選的修理 NPC 修理裝備。	
 fbe09b7f05	AutoDuty/Windows/Config.cs	2786	translate	P1	Trigger @		觸發於	
 59c1286dc5	AutoDuty/Windows/Config.cs	2790	internal-id	-				
 f41492384f	AutoDuty/Windows/Config.cs	2790	preserve	-	%d%%			
-5e4018f9bb	AutoDuty/Windows/Config.cs	2799	translate	P1	Preferred Repair NPC: 	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0;NPC=NPC#glossary	偏好的修理 NPC：	
-b2dfdcdc38	AutoDuty/Windows/Config.cs	2800	translate	P1	It's a good idea to match the Repair NPC with Summoning Bell and if possible Retire Location	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0;NPC=NPC#glossary;summoning bell=傳喚鈴#Item:7064:0;Location=所在地#Addon:296:0;Location=地點#Addon:416:0;Location=地點/記錄#Addon:2577:0;Location=位置#Addon:12208:0	建議讓修理 NPC 與傳喚鈴，以及可能的話與返回地點一致	
+5e4018f9bb	AutoDuty/Windows/Config.cs	2799	translate	P1	Preferred Repair NPC: 	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0;NPC=NPC#glossary	優先使用的修理 NPC：	
+b2dfdcdc38	AutoDuty/Windows/Config.cs	2800	translate	P1	It's a good idea to match the Repair NPC with Summoning Bell and if possible Retire Location	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0;NPC=NPC#glossary;summoning bell=傳喚鈴#Item:7064:0;Location=所在地#Addon:296:0;Location=地點#Addon:416:0;Location=地點/記錄#Addon:2577:0;Location=位置#Addon:12208:0	建議選擇與傳喚鈴同一地點的修理 NPC，若可行，也讓返回地點設在同一處。	
 184bd2b4bd	AutoDuty/Windows/Config.cs	2802	internal-id	-				
 a54293b00a	AutoDuty/Windows/Config.cs	2804	preserve	-	{0} ({1})  ({2}, {3})			
 8414f1339c	AutoDuty/Windows/Config.cs	2804	preserve	-	0.0			
@@ -2104,7 +2104,7 @@ f2c888eac0	AutoDuty/Windows/Config.cs	2937	internal-id	-
 c77a5da05b	AutoDuty/Windows/Config.cs	2946	translate	P1	Run on last Loop		最後一輪也執行	glossary: loop=輪
 be1c497da5	AutoDuty/Windows/Config.cs	2953	translate	P1	(s) Wait time between loops		（秒）每輪之間等待時間	glossary: loop=輪
 23d24ff558	AutoDuty/Windows/Config.cs	2959	translate	P1	Will delay all AutoDuty between-loop Processes for X seconds.		將 AutoDuty 所有每輪之間的處理延後 X 秒。	glossary: loop=輪
-dd7ceb3278	AutoDuty/Windows/Config.cs	2962	translate	P1	Execute commands in between of all loops	Execute=執行#Addon:103:0;Execute=開始搜尋#Addon:327:0;Execute=確認#Addon:3762:0;Execute=發動胡思亂想#Addon:5633:0	在所有每輪之間執行指令	glossary: loop=輪
+dd7ceb3278	AutoDuty/Windows/Config.cs	2962	translate	P1	Execute commands in between of all loops	Execute=執行#Addon:103:0;Execute=開始搜尋#Addon:327:0;Execute=確認#Addon:3762:0;Execute=發動胡思亂想#Addon:5633:0	在每輪之間執行指令	glossary: loop=輪
 45425580b8	AutoDuty/Windows/Config.cs	2964	translate	P1	Auto Extract	Extract=精製#Addon:4435:0	自動精製	
 5933450f46	AutoDuty/Windows/Config.cs	2970	translate	P1	Equipped	Equipped=裝備中#Addon:1391:0	裝備中	
 94a7fd5995	AutoDuty/Windows/Config.cs	2976	translate	P1	All		全部	
@@ -2136,7 +2136,7 @@ dbfbc4bfc7	AutoDuty/Windows/Config.cs	3110	internal-id	-
 fac5aa538b	AutoDuty/Windows/Config.cs	3122	translate	P1	Desynth Categories	Desynth=分解#GeneralAction:5:0	分解分類	
 af91fc632c	AutoDuty/Windows/Config.cs	3130	internal-id	-				
 156536a7b4	AutoDuty/Windows/Config.cs	3145	internal-id	-	GCTurnin			
-8dd4f7b87e	AutoDuty/Windows/Config.cs	3147	translate	P1	Auto GC Turnin	GC=軍隊#Addon:295:0	自動軍隊遞交	
+8dd4f7b87e	AutoDuty/Windows/Config.cs	3147	translate	P1	Auto GC Turnin	GC=軍隊#Addon:295:0	自動向軍隊遞交道具	
 277185f53a	AutoDuty/Windows/Config.cs	3155	translate	P1	Inventory Slots Left @	Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0	物品欄剩餘格數	
 5baea34b80	AutoDuty/Windows/Config.cs	3163	internal-id	-				
 6967b470a7	AutoDuty/Windows/Config.cs	3173	internal-id	-				
@@ -2152,7 +2152,7 @@ d3dda7b23a	AutoDuty/Windows/Config.cs	3200	translate	P1	Sell Triple Triad Cards	
 719316559e	AutoDuty/Windows/Config.cs	3222	internal-id	-				
 2f0f9de8d3	AutoDuty/Windows/Config.cs	3233	internal-id	-	AR			
 48b857cb1b	AutoDuty/Windows/Config.cs	3235	translate	P1	Enable AutoRetainer Integration		啟用 AutoRetainer 整合	
-89a61d2cd8	AutoDuty/Windows/Config.cs	3241	translate	P1	Preferred Summoning Bell Location: 	summoning bell=傳喚鈴#Item:7064:0;Location=所在地#Addon:296:0;Location=地點#Addon:416:0;Location=地點/記錄#Addon:2577:0;Location=位置#Addon:12208:0	偏好的傳喚鈴地點：	
+89a61d2cd8	AutoDuty/Windows/Config.cs	3241	translate	P1	Preferred Summoning Bell Location: 	summoning bell=傳喚鈴#Item:7064:0;Location=所在地#Addon:296:0;Location=地點#Addon:416:0;Location=地點/記錄#Addon:2577:0;Location=位置#Addon:12208:0	優先前往的傳喚鈴地點：	
 28f4c2ab0b	AutoDuty/Windows/Config.cs	3242	translate	P1	No matter what location is chosen, if there is a summoning bell in the location you are in when this is invoked it will go there instead	summoning bell=傳喚鈴#Item:7064:0	無論選擇哪個地點，執行時若你所在的地點有傳喚鈴，就會改去那裡	
 e2b45126ed	AutoDuty/Windows/Config.cs	3243	internal-id	-				
 0fe06146f1	AutoDuty/Windows/Config.cs	3257	translate	P1	Waiting up to...		最多等待...	
@@ -2165,9 +2165,9 @@ d0ac67b798	AutoDuty/Windows/Config.cs	3298	translate	P1	Stop Looping @ Level	!St
 4dbcdaecc0	AutoDuty/Windows/Config.cs	3307	internal-id	-				
 31363c5517	AutoDuty/Windows/Config.cs	3315	internal-id	-				
 3a4b07e6d4	AutoDuty/Windows/Config.cs	3323	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
-be794f924d	AutoDuty/Windows/Config.cs	3324	translate	P1	Stop When No Rested XP	Rested XP=休息經驗值#glossary	沒有休息經驗值時停止	glossary: Rested XP=休息經驗值
+be794f924d	AutoDuty/Windows/Config.cs	3324	translate	P1	Stop When No Rested XP	Rested XP=休息經驗值#glossary	休息經驗值加成用完時停止	glossary: Rested XP=休息經驗值
 de973aa861	AutoDuty/Windows/Config.cs	3327	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
-427632e3bd	AutoDuty/Windows/Config.cs	3328	translate	P1	Stop Looping When Reach Item Qty	!Stop Looping=停止播放#Addon:7112:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具達到數量時停止循環	
+427632e3bd	AutoDuty/Windows/Config.cs	3328	translate	P1	Stop Looping When Reach Item Qty	!Stop Looping=停止播放#Addon:7112:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具達到指定數量時停止循環	
 16c6c64266	AutoDuty/Windows/Config.cs	3331	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
 08f52084f3	AutoDuty/Windows/Config.cs	3335	translate	P1	Select Item	!Select Item=選擇交易道具#Addon:101080:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	選擇道具	
 8d4ae1d68d	AutoDuty/Windows/Config.cs	3337	translate	P1	Item Name	item name=道具名#Addon:3635:0	道具名	
@@ -2204,7 +2204,7 @@ e13278c7ea	AutoDuty/Windows/Config.cs	3496	translate	P1	Step 4: The port needs t
 a90acdd6cf	AutoDuty/Windows/Config.cs	3497	translate	P1	Step 5: On the clients, the server address can be changed to connect to hosts on other computers.		步驟 5：在用戶端上，可變更伺服器位址以連線到其他電腦上的主機。	
 fda8eb0156	AutoDuty/Windows/Config.cs	3499	translate	P1	UAC might ask you to allow network access		UAC 可能會要求你允許網路存取	
 041c2275d0	AutoDuty/Windows/Config.cs	3503	translate	P1	Step 6: Select Multibox on the host	multibox=多開#glossary	步驟 6：在主機上勾選多開	glossary: multibox=多開
-9b0de48ade	AutoDuty/Windows/Config.cs	3504	translate	P1	"Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says ""no info"" they are not connected"	multibox=多開#glossary	步驟 7：在 3 個用戶端上勾選多開，每個用戶端都應會被邀請加入小隊。下方會顯示它們目前的資訊，若顯示「no info」代表未連線	glossary: multibox=多開
+9b0de48ade	AutoDuty/Windows/Config.cs	3504	translate	P1	"Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says ""no info"" they are not connected"	multibox=多開#glossary	步驟 7：在 3 個用戶端上勾選多開，每個用戶端都應會被邀請加入小隊。下方會顯示它們目前的資訊，若顯示「無資訊」代表未連線	glossary: multibox=多開
 b170ad30af	AutoDuty/Windows/Config.cs	3505	translate	P1	Step 8: On the host, select which dungeon you want to run and how often. Click run		步驟 8：在主機上選擇要執行的迷宮與次數，然後點選執行	
 94ed31be30	AutoDuty/Windows/Config.cs	3517	translate	P1	Transport Type		傳輸類型	
 590b6ec837	AutoDuty/Windows/Config.cs	3519	translate	P1	Named Pipe: Network connectivity depends on system settings.\nTCP: Network connectivity depends on firewall settings.\nIn most cases Named Pipe should work with no changes.		具名管道：網路連線取決於系統設定。\nTCP：網路連線取決於防火牆設定。\n大多數情況下，具名管道不需更改即可運作。	
@@ -2277,7 +2277,7 @@ f5c9203fcc	AutoDuty/Windows/InfoTab.cs	90	translate	P1	Reborn's rotation plugin	
 884d66882b	AutoDuty/Windows/InfoTab.cs	95	translate	P1	Recommended Plugins	Recommended=最強裝備#Addon:3197:0;Recommended=自動組卡#Addon:9421:0;Recommended=推薦#Addon:9753:0;Recommended=推薦獎勵#Addon:13965:0	推薦插件	
 2e80d72b4d	AutoDuty/Windows/InfoTab.cs	97	internal-id	-	PluginInstallerRecommended			
 373969db5c	AutoDuty/Windows/InfoTab.cs	101	translate	P1	keeps you from being marked as afk		避免被標記為暫離	
-a2cbb03e73	AutoDuty/Windows/InfoTab.cs	102	translate	P1	can be triggered, does GC delivery and discarding	GC=軍隊#Addon:295:0	可被觸發，進行軍隊遞交與捨棄	
+a2cbb03e73	AutoDuty/Windows/InfoTab.cs	102	translate	P1	can be triggered, does GC delivery and discarding	GC=軍隊#Addon:295:0	可觸發此插件，讓它向軍隊遞交或捨棄道具	
 1e05d94d65	AutoDuty/Windows/InfoTab.cs	103	translate	P1	is read for positionals		讀取身位資訊	glossary: positional=身位
 e3fb8d0f96	AutoDuty/Windows/InfoTab.cs	104	translate	P1	incredibly extensive teleporting		極為全面的傳送	
 c1b827f190	AutoDuty/Windows/InfoTab.cs	105	translate	P1	chest looting + tankstance		拾取寶箱＋盾姿	glossary: tank stance=盾姿
@@ -2337,7 +2337,7 @@ b685788f32	AutoDuty/Windows/MainTab.cs	28	preserve	-	
 4920e71df5	AutoDuty/Windows/MainTab.cs	49	preserve	-	W			
 1f8efb5106	AutoDuty/Windows/MainTab.cs	54	internal-id	-				
 8e8ad4fa3c	AutoDuty/Windows/MainTab.cs	54	translate	P1	Search duties...		搜尋任務...	
-2ead1b79d6	AutoDuty/Windows/MainTab.cs	82	translate	P1	Clear Saved Path		清除已儲存的路徑	glossary: path=路徑
+2ead1b79d6	AutoDuty/Windows/MainTab.cs	82	translate	P1	Clear Saved Path		清除目前特職的路徑選擇	glossary: path=路徑
 d7bbabfa43	AutoDuty/Windows/MainTab.cs	95	internal-id	-				
 c6b25b931d	AutoDuty/Windows/MainTab.cs	118	preserve	-	\n			
 d7076df52f	AutoDuty/Windows/MainTab.cs	125	preserve	-	\n			
@@ -2348,7 +2348,7 @@ b653505fc4	AutoDuty/Windows/MainTab.cs	149	translate	P1	{0} Mesh: Loaded Path: {
 a6fecdc0d9	AutoDuty/Windows/MainTab.cs	173	translate	P1	Start		開始	
 ebe422b377	AutoDuty/Windows/MainTab.cs	190	translate	P1	Times		次	
 3fab31032f	AutoDuty/Windows/MainTab.cs	194	internal-id	-				
-f19e4e2728	AutoDuty/Windows/MainTab.cs	218	translate	P1	No Path file was found for:\n{0}\n({1}.json)\nin the Paths Folder:\n{2}\nPlease download from:\n{3}\nor Create in the Build Tab	!Paths=道路#Addon:15243:0;folder=資料夾#glossary	在路徑資料夾中找不到下列路徑檔：\n{0}\n({1}.json)\n路徑資料夾：\n{2}\n請從以下網址下載：\n{3}\n或在 Build 分頁中建立	glossary: path=路徑
+f19e4e2728	AutoDuty/Windows/MainTab.cs	218	translate	P1	No Path file was found for:\n{0}\n({1}.json)\nin the Paths Folder:\n{2}\nPlease download from:\n{3}\nor Create in the Build Tab	!Paths=道路#Addon:15243:0;folder=資料夾#glossary	在路徑資料夾中找不到下列路徑檔：\n{0}\n({1}.json)\n路徑資料夾：\n{2}\n請從以下網址下載：\n{3}\n或在「建立」分頁中建立	glossary: path=路徑
 6c87e6ce93	AutoDuty/Windows/MainTab.cs	223	translate	P1	AutoDuty Requires VNavmesh plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 VNavmesh 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
 be92c4260e	AutoDuty/Windows/MainTab.cs	225	translate	P1	AutoDuty Requires BossMod plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 BossMod 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
 ff07e67803	AutoDuty/Windows/MainTab.cs	227	translate	P1	AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;!solver=求解器#glossary	AutoDuty 需要安裝並載入一個技能循環插件（Wrath Combo、Rotation Solver Reborn 或 BossMod AutoRotation 其中之一）	glossary: rotation=技能循環
@@ -2368,8 +2368,8 @@ ce4ca7909c	AutoDuty/Windows/MainTab.cs	277	translate	P0	Error		錯誤
 7a36725a51	AutoDuty/Windows/MainTab.cs	297	translate	P1	Times		次	
 77b9a268f0	AutoDuty/Windows/MainTab.cs	303	translate	P1	Select Duty Mode: 	Duty=任務#Addon:2225:0;Duty=副本任務專用#Addon:3770:0;Duty=項目#Addon:15903:0;Duty=任務輔助#MainCommand:43:5;Duty=任務情報#MainCommandCategory:2:1	選擇任務模式：	
 1872d74cee	AutoDuty/Windows/MainTab.cs	306	internal-id	-				
-68f1dcb87a	AutoDuty/Windows/MainTab.cs	324	translate	P1	Select Leveling Mode: 	Leveling=練級#ContentRoulette:1:1	選擇練級模式：	
-a90db2fdcd	AutoDuty/Windows/MainTab.cs	327	translate	P1	Leveling Mode will queue you for the most CONSISTENT dungeon considering your lvl + Ilvl.\n	Leveling=練級#ContentRoulette:1:1	練級模式會依你的等級與品級，申請最穩定的迷宮。\n	
+68f1dcb87a	AutoDuty/Windows/MainTab.cs	324	translate	P1	Select Leveling Mode: 	!Leveling=練級#ContentRoulette:1:1	選擇練等模式：	
+a90db2fdcd	AutoDuty/Windows/MainTab.cs	327	translate	P1	Leveling Mode will queue you for the most CONSISTENT dungeon considering your lvl + Ilvl.\n	!Leveling=練級#ContentRoulette:1:1	練等模式會依你的等級與品級，申請最穩定的迷宮。\n	
 689a7c6ed5	AutoDuty/Windows/MainTab.cs	330	translate	P1	GROUP will level your trust members equally.\nSOLO will only level them as much as needed		GROUP 會平均提升親信戰友成員的等級。\nSOLO 只會提升到需要的程度	
 26d19e1551	AutoDuty/Windows/MainTab.cs	331	translate	P1	\n\nIt will NOT always queue you for the highest level dungeon, it follows our stable dungeon list instead.		\n\n它不一定會申請等級最高的迷宮，而是依照我們的穩定迷宮清單。	
 e26e03dd07	AutoDuty/Windows/MainTab.cs	334	internal-id	-				
@@ -2378,7 +2378,7 @@ e26e03dd07	AutoDuty/Windows/MainTab.cs	334	internal-id	-
 8fb6d4246f	AutoDuty/Windows/MainTab.cs	340	translate	P1	None		無	
 ed34c26591	AutoDuty/Windows/MainTab.cs	347	translate	P1	{0} Auto		{0} 自動	
 9f6078eec0	AutoDuty/Windows/MainTab.cs	356	translate	P1	{0} Auto		{0} 自動	
-b3c8db2120	AutoDuty/Windows/MainTab.cs	372	translate	P1	Prefer Trust over Support Leveling	Trust=親信戰友#Addon:12700:0;!Support=服務#Addon:1133:0;Leveling=練級#ContentRoulette:1:1	練級時優先使用親信戰友而非劇情輔助器	
+b3c8db2120	AutoDuty/Windows/MainTab.cs	372	translate	P1	Prefer Trust over Support Leveling	Trust=親信戰友#Addon:12700:0;!Support=服務#Addon:1133:0;!Leveling=練級#ContentRoulette:1:1	練等時優先使用親信戰友而非劇情輔助器	
 22be9e0a51	AutoDuty/Windows/MainTab.cs	376	translate	P1	Use lowest members		使用等級最低的成員	
 140295dedb	AutoDuty/Windows/MainTab.cs	384	translate	P1	Select your Trust Party	Trust=親信戰友#Addon:12700:0;Party=組隊#Addon:176:0;Party=小隊#Addon:310:0	選擇你的親信戰友小隊	
 ec5fd3693b	AutoDuty/Windows/MainTab.cs	397	log	-	Killing {0}			
@@ -2397,7 +2397,7 @@ cf95c2a8e3	AutoDuty/Windows/MainTab.cs	458	internal-id	-
 40cdca1fa1	AutoDuty/Windows/MainTab.cs	466	translate	P1	Blue Mage cannot run Trust, Duty Support, Squadron or Variant dungeons. Please switch jobs or select a different category.	blue mage=青魔道士#ClassJob:36:0;Trust=親信戰友#Addon:12700:0;Duty Support=劇情輔助器#Addon:14804:0;Squadron=冒險者分隊#Addon:8586:0;Variant Dungeons=多變迷宮#Addon:15402:0;Variant=多變迷宮#Addon:15402:0	青魔道士無法執行親信戰友、劇情輔助器、冒險者分隊或多變迷宮。請切換特職或選擇其他類別。	
 e9ba9ebce1	AutoDuty/Windows/MainTab.cs	480	log	-	You are on a non-compatible job: {0}, or your doing trust and your iLvl({1}) is below 370, or your iLvl has changed, Disabling Leveling Mode			
 f027bd228d	AutoDuty/Windows/MainTab.cs	485	log	-	Your iLvl has changed, Selecting new Duty.			
-a04b5e516f	AutoDuty/Windows/MainTab.cs	490	translate	P1	Leveling Mode: L{0} (i{1})	Leveling=練級#ContentRoulette:1:1	練級模式：L{0} (i{1})	
+a04b5e516f	AutoDuty/Windows/MainTab.cs	490	translate	P1	Leveling Mode: L{0} (i{1})	!Leveling=練級#ContentRoulette:1:1	練等模式：L{0} (i{1})	
 674d5ffaeb	AutoDuty/Windows/MainTab.cs	500	translate	P1	L{0} (i{1}): {2}		L{0} (i{1})：{2}	
 2540f87835	AutoDuty/Windows/MainTab.cs	523	preserve	-	L{0} ({1}) {2}			
 dfa0543654	AutoDuty/Windows/MainTab.cs	535	translate	P1	Please select one of Support, Trust, Squadron or Regular\nto Populate the Duty List	!Select One=獎勵：任選其一#Addon:5615:0;!Support=服務#Addon:1133:0;Trust=親信戰友#Addon:12700:0;Squadron=冒險者分隊#Addon:8586:0;Duty=任務#Addon:2225:0;Duty=副本任務專用#Addon:3770:0;Duty=項目#Addon:15903:0;Duty=任務輔助#MainCommand:43:5;Duty=任務情報#MainCommandCategory:2:1	請選擇劇情輔助器、親信戰友、冒險者分隊或一般其中之一\n以填入任務清單	
@@ -2453,7 +2453,7 @@ f26aef5b63	AutoDuty/Windows/MainWindow.cs	149	translate	P1	FC Estate	Estate=房�
 7fa3eaa135	AutoDuty/Windows/MainWindow.cs	162	translate	P1	TurnIn		遞交	
 ef6bf5bff0	AutoDuty/Windows/MainWindow.cs	167	translate	P1	Missing Plugin	plugin=插件#glossary	缺少插件	
 2effe26e81	AutoDuty/Windows/MainWindow.cs	167	translate	P1	GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json	GC=軍隊#Addon:295:0;plugin=插件#glossary	軍隊遞交需要 AutoRetainer 插件。取得位址：https://love.puni.sh/ment.json	
-c28e9a5ca8	AutoDuty/Windows/MainWindow.cs	170	translate	P1	Click to Goto GC Turnin and Invoke AutoRetainer's GC Turnin	GC=軍隊#Addon:295:0	點選以前往軍隊遞交並執行 AutoRetainer 的軍隊遞交	
+c28e9a5ca8	AutoDuty/Windows/MainWindow.cs	170	translate	P1	Click to Goto GC Turnin and Invoke AutoRetainer's GC Turnin	GC=軍隊#Addon:295:0	點選後前往軍隊的遞交地點，並呼叫 AutoRetainer 執行道具遞交	
 696492e2aa	AutoDuty/Windows/MainWindow.cs	172	translate	P1	GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json	GC=軍隊#Addon:295:0;plugin=插件#glossary	軍隊遞交需要 AutoRetainer 插件。取得位址：https://love.puni.sh/ment.json	
 d32ac19138	AutoDuty/Windows/MainWindow.cs	180	translate	P1	Desynth	Desynth=分解#GeneralAction:5:0	分解	
 18d63b694a	AutoDuty/Windows/MainWindow.cs	182	translate	P1	Click to Desynth all Items in Inventory	Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0;Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0;Desynth=分解#GeneralAction:5:0	點選以分解物品欄中的所有道具	
@@ -2540,7 +2540,7 @@ f435179625	AutoDuty/Windows/PathsTab.cs	89	internal-id	-
 d462cce6bc	AutoDuty/Windows/PathsTab.cs	113	internal-id	-				
 371750de49	AutoDuty/Windows/PathsTab.cs	116	preserve	-	({0}) {1}			
 79922cdddc	AutoDuty/Windows/PathsTab.cs	135	internal-id	-				
-b405ea39f7	AutoDuty/Windows/PathsTab.cs	153	translate	P1	BROKEN		已損壞	
+b405ea39f7	AutoDuty/Windows/PathsTab.cs	153	translate	P1	BROKEN		無法正常運作	
 c8a91e22e7	AutoDuty/Windows/PathsTab.cs	158	preserve	-	\n			
 cb64f51f7f	AutoDuty/Windows/PathsTab.cs	166	preserve	-	 => 			
 8a7bd990ce	AutoDuty/Windows/PathsTab.cs	171	preserve	-	(v{0})			
