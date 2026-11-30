@@ -1844,24 +1844,24 @@ a8d98cfc83	AutoDuty/Windows/Config.cs	1516	translate	P1	Squadron Engineering Man
 89301b7a2d	AutoDuty/Windows/Config.cs	1519	translate	P1	Squadron Gear Maintenance Manual	Squadron Gear Maintenance Manual=軍用工具指南#Item:14953:0	軍用工具指南	Item sheet name; Loc.T at startup
 573fbc10a0	AutoDuty/Windows/Config.cs	1524	parser	-	Config			
 8d8786dbf9	AutoDuty/Windows/Config.cs	1525	internal-id	-	Config			
-ef1aec3c2d	AutoDuty/Windows/Config.cs	1529	translate	P1	Currently selected profile: 		目前選擇的設定檔：	glossary: profile=設定檔
+ef1aec3c2d	AutoDuty/Windows/Config.cs	1529	translate	P1	Currently selected profile: 	profile=設定檔#glossary	目前選擇的設定檔：	glossary: profile=設定檔
 419b6a543a	AutoDuty/Windows/Config.cs	1537	internal-id	-				
 c2ba32600e	AutoDuty/Windows/Config.cs	1552	internal-id	-				
 fbe2cf3190	AutoDuty/Windows/Config.cs	1561	preserve	-	, 			
 f0fa749770	AutoDuty/Windows/Config.cs	1569	internal-id	-				
 038d8a58fc	AutoDuty/Windows/Config.cs	1574	internal-id	-				
-41a5d825dd	AutoDuty/Windows/Config.cs	1576	translate	P1	New Profile Name		新設定檔名稱	glossary: profile=設定檔
-a3070b6038	AutoDuty/Windows/Config.cs	1577	translate	P1	New Profile Name		新設定檔名稱	glossary: profile=設定檔
+41a5d825dd	AutoDuty/Windows/Config.cs	1576	translate	P1	New Profile Name	profile=設定檔#glossary	新設定檔名稱	glossary: profile=設定檔
+a3070b6038	AutoDuty/Windows/Config.cs	1577	translate	P1	New Profile Name	profile=設定檔#glossary	新設定檔名稱	glossary: profile=設定檔
 28fc86a0bc	AutoDuty/Windows/Config.cs	1582	internal-id	-				
-863b250599	AutoDuty/Windows/Config.cs	1584	translate	P1	Change Profile Name		變更設定檔名稱	glossary: profile=設定檔
-c7d49d42a0	AutoDuty/Windows/Config.cs	1585	translate	P1	Change Profile Name		變更設定檔名稱	glossary: profile=設定檔
-856223bf9a	AutoDuty/Windows/Config.cs	1603	translate	P1	Create new Profile	!Create New=新建肖像#Addon:14669:0	建立新設定檔	glossary: profile=設定檔
+863b250599	AutoDuty/Windows/Config.cs	1584	translate	P1	Change Profile Name	profile=設定檔#glossary	變更設定檔名稱	glossary: profile=設定檔
+c7d49d42a0	AutoDuty/Windows/Config.cs	1585	translate	P1	Change Profile Name	profile=設定檔#glossary	變更設定檔名稱	glossary: profile=設定檔
+856223bf9a	AutoDuty/Windows/Config.cs	1603	translate	P1	Create new Profile	!Create New=新建肖像#Addon:14669:0;profile=設定檔#glossary	建立新設定檔	glossary: profile=設定檔
 093abdcd56	AutoDuty/Windows/Config.cs	1611	internal-id	-				
-13a7c8615d	AutoDuty/Windows/Config.cs	1616	translate	P1	Rename Profile		重新命名設定檔	glossary: profile=設定檔
-524a4d5d01	AutoDuty/Windows/Config.cs	1622	translate	P1	Duplicate Profile		複製設定檔	glossary: profile=設定檔
+13a7c8615d	AutoDuty/Windows/Config.cs	1616	translate	P1	Rename Profile	profile=設定檔#glossary	重新命名設定檔	glossary: profile=設定檔
+524a4d5d01	AutoDuty/Windows/Config.cs	1622	translate	P1	Duplicate Profile	profile=設定檔#glossary	複製設定檔	glossary: profile=設定檔
 ec5a2e7a2d	AutoDuty/Windows/Config.cs	1640	translate	P1	Make Default\nHold ctrl to make default for the current character\nctrl+shift to remove it as default for the current character	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	設為預設\n按住 Ctrl 設為目前角色的預設\nCtrl+Shift 取消目前角色的預設	
 c26651ce33	AutoDuty/Windows/Config.cs	1651	translate	P1	Delete Config\nHold ctrl to enable	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	刪除設定\n按住 Ctrl 以啟用	
-02f2caedf2	AutoDuty/Windows/Config.cs	1654	translate	P1	The bare profile is for just running a duty, and nothing else. You can duplicate it to make edits.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	bare 設定檔只用於執行任務，不做其他事。可以複製後再編輯。	glossary: profile=設定檔
+02f2caedf2	AutoDuty/Windows/Config.cs	1654	translate	P1	The bare profile is for just running a duty, and nothing else. You can duplicate it to make edits.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;profile=設定檔#glossary	bare 設定檔只用於執行任務，不做其他事。可以複製後再編輯。	glossary: profile=設定檔
 56fedb99d1	AutoDuty/Windows/Config.cs	1661	translate	P1	Window & Overlay Settings	overlay=覆蓋層#glossary	視窗與覆蓋層設定	
 add6c7d1ae	AutoDuty/Windows/Config.cs	1670	translate	P1	Show Overlay	overlay=覆蓋層#glossary	顯示覆蓋層	
 6c865bc45a	AutoDuty/Windows/Config.cs	1675	translate	P1	Note that the quickaction buttons (TurnIn/Desynth/etc) require their respective configs to be enabled!\nOr Override Overlay Buttons to be Enabled	overlay=覆蓋層#glossary;Desynth=分解#GeneralAction:5:0	注意：快捷動作按鈕（遞交／分解等）需要啟用各自的設定！\n或啟用「覆寫覆蓋層按鈕」	
@@ -1951,8 +1951,8 @@ d9f7e9f9aa	AutoDuty/Windows/Config.cs	2071	translate	P1	Party {0}	Party=組隊#A
 b0fa50ede1	AutoDuty/Windows/Config.cs	2082	preserve	-	CheckAction			
 3805dc9a06	AutoDuty/Windows/Config.cs	2088	preserve	-	CheckAction2			
 0f317ee29f	AutoDuty/Windows/Config.cs	2094	translate	P1	Return?	Return=返回#Addon:1460:0;Return=關閉#Addon:2354:0;Return=關閉視窗#Addon:2366:0;Return=復原#Addon:6805:0;Return=返回標題#Addon:11284:0	返回？	
-79da89d818	AutoDuty/Windows/Config.cs	2101	translate	P1	Turn on rotation	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	開啟技能循環	glossary: rotation=技能循環
-67dd514a11	AutoDuty/Windows/Config.cs	2105	translate	P1	Turn off rotation	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	關閉技能循環	glossary: rotation=技能循環
+79da89d818	AutoDuty/Windows/Config.cs	2101	translate	P1	Turn on rotation	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0;rotation=技能循環#glossary	開啟技能循環	glossary: rotation=技能循環
+67dd514a11	AutoDuty/Windows/Config.cs	2105	translate	P1	Turn off rotation	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0;rotation=技能循環#glossary	關閉技能循環	glossary: rotation=技能循環
 7b423e85e7	AutoDuty/Windows/Config.cs	2112	preserve	-	BetweenLoopActions			
 0418dac9f9	AutoDuty/Windows/Config.cs	2119	preserve	-	BossLootTest			
 bd966ce1b3	AutoDuty/Windows/Config.cs	2123	log	-	\n			
@@ -2008,7 +2008,7 @@ beb7ac6a8f	AutoDuty/Windows/Config.cs	2376	translate	P1	Set Max Distance To Targ
 7cc0b14e1e	AutoDuty/Windows/Config.cs	2389	translate	P1	Max Distance To Target AoE	Distance=距離#Addon:6691:0	範圍技能與目標的最大距離	
 c98f435dc0	AutoDuty/Windows/Config.cs	2399	translate	P1	Max Distance To Target | Melee	Distance=距離#Addon:6691:0;Melee=近戰職業#Addon:1621:0	與目標的最大距離 | 近戰職業	
 deb005886f	AutoDuty/Windows/Config.cs	2404	translate	P1	Max Distance To Target | Ranged	Distance=距離#Addon:6691:0	與目標的最大距離 | 遠程職業	
-c191c75f45	AutoDuty/Windows/Config.cs	2411	translate	P1	Set Positional Based on Player Role	Player=玩家#Addon:973:0;Role=職能#Addon:2206:0;Role=職能特性#Addon:3288:0;Role=額外技能#Addon:5536:0;Role=職能技能#Addon:8575:0	依玩家職能設定身位	glossary: positional=身位
+c191c75f45	AutoDuty/Windows/Config.cs	2411	translate	P1	Set Positional Based on Player Role	Player=玩家#Addon:973:0;Role=職能#Addon:2206:0;Role=職能特性#Addon:3288:0;Role=額外技能#Addon:5536:0;Role=職能技能#Addon:8575:0;positional=身位#glossary	依玩家職能設定身位	glossary: positional=身位
 c6e97e8268	AutoDuty/Windows/Config.cs	2421	internal-id	-	PositionalPopup			
 530f7e57c0	AutoDuty/Windows/Config.cs	2423	internal-id	-	PositionalPopup			
 4b0863fcd2	AutoDuty/Windows/Config.cs	2435	translate	P1	Use Default BMAI Settings		使用預設 BMAI 設定	
@@ -2165,7 +2165,7 @@ d0ac67b798	AutoDuty/Windows/Config.cs	3298	translate	P1	Stop Looping @ Level	!St
 4dbcdaecc0	AutoDuty/Windows/Config.cs	3307	internal-id	-				
 31363c5517	AutoDuty/Windows/Config.cs	3315	internal-id	-				
 3a4b07e6d4	AutoDuty/Windows/Config.cs	3323	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
-be794f924d	AutoDuty/Windows/Config.cs	3324	translate	P1	Stop When No Rested XP		沒有休息經驗值時停止	glossary: Rested XP=休息經驗值
+be794f924d	AutoDuty/Windows/Config.cs	3324	translate	P1	Stop When No Rested XP	Rested XP=休息經驗值#glossary	沒有休息經驗值時停止	glossary: Rested XP=休息經驗值
 de973aa861	AutoDuty/Windows/Config.cs	3327	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
 427632e3bd	AutoDuty/Windows/Config.cs	3328	translate	P1	Stop Looping When Reach Item Qty	!Stop Looping=停止播放#Addon:7112:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具達到數量時停止循環	
 16c6c64266	AutoDuty/Windows/Config.cs	3331	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
@@ -2203,8 +2203,8 @@ a1d88cad66	AutoDuty/Windows/Config.cs	3478	translate	P1	Step 1: Have 4 clients l
 e13278c7ea	AutoDuty/Windows/Config.cs	3496	translate	P1	Step 4: The port needs to match between clients and host		步驟 4：用戶端與主機的連接埠必須一致	
 a90acdd6cf	AutoDuty/Windows/Config.cs	3497	translate	P1	Step 5: On the clients, the server address can be changed to connect to hosts on other computers.		步驟 5：在用戶端上，可變更伺服器位址以連線到其他電腦上的主機。	
 fda8eb0156	AutoDuty/Windows/Config.cs	3499	translate	P1	UAC might ask you to allow network access		UAC 可能會要求你允許網路存取	
-041c2275d0	AutoDuty/Windows/Config.cs	3503	translate	P1	Step 6: Select Multibox on the host		步驟 6：在主機上勾選多開	glossary: multibox=多開
-9b0de48ade	AutoDuty/Windows/Config.cs	3504	translate	P1	"Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says ""no info"" they are not connected"		步驟 7：在 3 個用戶端上勾選多開，每個用戶端都應會被邀請加入小隊。下方會顯示它們目前的資訊，若顯示「no info」代表未連線	glossary: multibox=多開
+041c2275d0	AutoDuty/Windows/Config.cs	3503	translate	P1	Step 6: Select Multibox on the host	multibox=多開#glossary	步驟 6：在主機上勾選多開	glossary: multibox=多開
+9b0de48ade	AutoDuty/Windows/Config.cs	3504	translate	P1	"Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says ""no info"" they are not connected"	multibox=多開#glossary	步驟 7：在 3 個用戶端上勾選多開，每個用戶端都應會被邀請加入小隊。下方會顯示它們目前的資訊，若顯示「no info」代表未連線	glossary: multibox=多開
 b170ad30af	AutoDuty/Windows/Config.cs	3505	translate	P1	Step 8: On the host, select which dungeon you want to run and how often. Click run		步驟 8：在主機上選擇要執行的迷宮與次數，然後點選執行	
 94ed31be30	AutoDuty/Windows/Config.cs	3517	translate	P1	Transport Type		傳輸類型	
 590b6ec837	AutoDuty/Windows/Config.cs	3519	translate	P1	Named Pipe: Network connectivity depends on system settings.\nTCP: Network connectivity depends on firewall settings.\nIn most cases Named Pipe should work with no changes.		具名管道：網路連線取決於系統設定。\nTCP：網路連線取決於防火牆設定。\n大多數情況下，具名管道不需更改即可運作。	
@@ -2271,8 +2271,8 @@ e2c54c2ff7	AutoDuty/Windows/InfoTab.cs	72	translate	P1	handles boss fights for y
 41e6710397	AutoDuty/Windows/InfoTab.cs	81	translate	P1	Hotly debated, pick your favorite. You can configure it in the config	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	眾說紛紜，挑你喜歡的。可以在設定中調整	
 0314025bac	AutoDuty/Windows/InfoTab.cs	84	internal-id	-	PluginInstallerCombat			
 7f44a4b87b	AutoDuty/Windows/InfoTab.cs	88	translate	P1	has integrated rotations		內建技能循環	glossary: rotation=技能循環
-6d8ae18407	AutoDuty/Windows/InfoTab.cs	89	translate	P1	Puni.sh's dedicated rotation plugin	plugin=插件#glossary	Puni.sh 的專用技能循環插件	glossary: rotation=技能循環
-f5c9203fcc	AutoDuty/Windows/InfoTab.cs	90	translate	P1	Reborn's rotation plugin	plugin=插件#glossary	Reborn 的技能循環插件	glossary: rotation=技能循環
+6d8ae18407	AutoDuty/Windows/InfoTab.cs	89	translate	P1	Puni.sh's dedicated rotation plugin	plugin=插件#glossary;rotation=技能循環#glossary	Puni.sh 的專用技能循環插件	glossary: rotation=技能循環
+f5c9203fcc	AutoDuty/Windows/InfoTab.cs	90	translate	P1	Reborn's rotation plugin	plugin=插件#glossary;rotation=技能循環#glossary	Reborn 的技能循環插件	glossary: rotation=技能循環
 82ea896da8	AutoDuty/Windows/InfoTab.cs	94	translate	P1	Recommended Plugins	Recommended=最強裝備#Addon:3197:0;Recommended=自動組卡#Addon:9421:0;Recommended=推薦#Addon:9753:0;Recommended=推薦獎勵#Addon:13965:0	推薦插件	
 884d66882b	AutoDuty/Windows/InfoTab.cs	95	translate	P1	Recommended Plugins	Recommended=最強裝備#Addon:3197:0;Recommended=自動組卡#Addon:9421:0;Recommended=推薦#Addon:9753:0;Recommended=推薦獎勵#Addon:13965:0	推薦插件	
 2e80d72b4d	AutoDuty/Windows/InfoTab.cs	97	internal-id	-	PluginInstallerRecommended			
@@ -2348,7 +2348,7 @@ b653505fc4	AutoDuty/Windows/MainTab.cs	149	translate	P1	{0} Mesh: Loaded Path: {
 a6fecdc0d9	AutoDuty/Windows/MainTab.cs	173	translate	P1	Start		開始	
 ebe422b377	AutoDuty/Windows/MainTab.cs	190	translate	P1	Times		次	
 3fab31032f	AutoDuty/Windows/MainTab.cs	194	internal-id	-				
-f19e4e2728	AutoDuty/Windows/MainTab.cs	218	translate	P1	No Path file was found for:\n{0}\n({1}.json)\nin the Paths Folder:\n{2}\nPlease download from:\n{3}\nor Create in the Build Tab	!Paths=道路#Addon:15243:0	在路徑資料夾中找不到下列路徑檔：\n{0}\n({1}.json)\n路徑資料夾：\n{2}\n請從以下網址下載：\n{3}\n或在 Build 分頁中建立	glossary: path=路徑
+f19e4e2728	AutoDuty/Windows/MainTab.cs	218	translate	P1	No Path file was found for:\n{0}\n({1}.json)\nin the Paths Folder:\n{2}\nPlease download from:\n{3}\nor Create in the Build Tab	!Paths=道路#Addon:15243:0;folder=資料夾#glossary	在路徑資料夾中找不到下列路徑檔：\n{0}\n({1}.json)\n路徑資料夾：\n{2}\n請從以下網址下載：\n{3}\n或在 Build 分頁中建立	glossary: path=路徑
 6c87e6ce93	AutoDuty/Windows/MainTab.cs	223	translate	P1	AutoDuty Requires VNavmesh plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 VNavmesh 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
 be92c4260e	AutoDuty/Windows/MainTab.cs	225	translate	P1	AutoDuty Requires BossMod plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 BossMod 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
 ff07e67803	AutoDuty/Windows/MainTab.cs	227	translate	P1	AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0	AutoDuty 需要安裝並載入一個技能循環插件（Wrath Combo、Rotation Solver Reborn 或 BossMod AutoRotation 其中之一）	glossary: rotation=技能循環
@@ -2391,7 +2391,7 @@ deccd1bc4b	AutoDuty/Windows/MainTab.cs	415	internal-id	-	Refresh Levels - ShB
 40c04f59f1	AutoDuty/Windows/MainTab.cs	430	internal-id	-	Refresh Levels - EW			
 e84bc4b0e8	AutoDuty/Windows/MainTab.cs	431	internal-id	-	Refresh Levels - DT			
 ec2c9dbfc4	AutoDuty/Windows/MainTab.cs	440	translate	P1	Hide Unavailable Duties	!Unavailable=該部位無法穿戴裝備#Addon:10590:0;!Duties=特殊技能#Addon:15793:0	隱藏無法執行的任務	
-c791a739bf	AutoDuty/Windows/MainTab.cs	443	translate	P1	Unsynced		解除等級同步	glossary: Unsynced=解除等級同步
+c791a739bf	AutoDuty/Windows/MainTab.cs	443	translate	P1	Unsynced	Unsynced=解除等級同步#glossary	解除等級同步	glossary: Unsynced=解除等級同步
 cf95c2a8e3	AutoDuty/Windows/MainTab.cs	458	internal-id	-				
 88f5fe8ce5	AutoDuty/Windows/MainTab.cs	462	translate	P1	Please switch to a combat job to use AutoDuty.		請切換為戰鬥精英特職以使用 AutoDuty。	
 40cdca1fa1	AutoDuty/Windows/MainTab.cs	466	translate	P1	Blue Mage cannot run Trust, Duty Support, Squadron or Variant dungeons. Please switch jobs or select a different category.	blue mage=青魔道士#ClassJob:36:0;Trust=親信戰友#Addon:12700:0;Duty Support=劇情輔助器#Addon:14804:0;Squadron=冒險者分隊#Addon:8586:0;Variant Dungeons=多變迷宮#Addon:15402:0;Variant=多變迷宮#Addon:15402:0	青魔道士無法執行親信戰友、劇情輔助器、冒險者分隊或多變迷宮。請切換特職或選擇其他類別。	
@@ -2412,7 +2412,7 @@ b4c72da981	AutoDuty/Windows/MainTab.cs	609	internal-id	-
 118ebf9a67	AutoDuty/Windows/MainTab.cs	609	preserve	-	({0}) {1}			
 51096b51c4	AutoDuty/Windows/MainTab.cs	622	preserve	-	({0}) {1}			
 3f58c8fa5a	AutoDuty/Windows/MainTab.cs	635	internal-id	-				
-04c3726f54	AutoDuty/Windows/MainTab.cs	650	translate	P1	Unsynced		解除等級同步	glossary: Unsynced=解除等級同步
+04c3726f54	AutoDuty/Windows/MainTab.cs	650	translate	P1	Unsynced	Unsynced=解除等級同步#glossary	解除等級同步	glossary: Unsynced=解除等級同步
 f2cfe21591	AutoDuty/Windows/MainTab.cs	654	internal-id	-	Playlist{0}Up	Playlist=播放清單#Addon:7061:0		IconButton ID
 6e060565ac	AutoDuty/Windows/MainTab.cs	665	internal-id	-	Playlist{0}Down	Playlist=播放清單#Addon:7061:0		IconButton ID
 ec94020bc6	AutoDuty/Windows/MainTab.cs	674	internal-id	-	Playlist{0}Trash	Playlist=播放清單#Addon:7061:0		IconButton ID
@@ -2526,7 +2526,7 @@ b7e8346c92	AutoDuty/Windows/Overlay.cs	180	preserve	-
 ea36b880c3	AutoDuty/Windows/PathsTab.cs	46	parser	-	Paths			
 086c87ecbb	AutoDuty/Windows/PathsTab.cs	47	internal-id	-	Paths	Paths=道路#Addon:15243:0		
 af0f399864	AutoDuty/Windows/PathsTab.cs	48	translate	P1	Path Files		路徑檔	glossary: path=路徑
-b72d27ceb5	AutoDuty/Windows/PathsTab.cs	52	translate	P1	Open Folder		開啟資料夾	
+b72d27ceb5	AutoDuty/Windows/PathsTab.cs	52	translate	P1	Open Folder	folder=資料夾#glossary	開啟資料夾	
 c065feb791	AutoDuty/Windows/PathsTab.cs	53	preserve	-	explorer.exe			
 fe95da75cc	AutoDuty/Windows/PathsTab.cs	58	translate	P1	Open File		開啟檔案	
 13168c253c	AutoDuty/Windows/PathsTab.cs	59	internal-id	-	explorer			
