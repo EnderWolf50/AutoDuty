@@ -496,7 +496,7 @@ ca2569ac91	AutoDuty/Helpers/AddonHelper.cs	94	internal-id	-	Talk
 8b76836a87	AutoDuty/Helpers/AutoEquipHelper.cs	16	internal-id	-	autoequip			
 e3ff89d779	AutoDuty/Helpers/AutoEquipHelper.cs	16	internal-id	-	equiprec			
 a6842bada7	AutoDuty/Helpers/AutoEquipHelper.cs	17	translate	P0	Equips recommended gear	Recommended Gear=最強#Addon:3190:0	裝備最強裝備	wrapped at use: HelpMessage
-5b68bee277	AutoDuty/Helpers/AutoEquipHelper.cs	42	translate	P1	Auto Equip	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	自動裝備	Plugin.Action via ActiveHelperBase
+5b68bee277	AutoDuty/Helpers/AutoEquipHelper.cs	42	translate	P1	Auto Equip	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	自動裝備	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 4f7ee33679	AutoDuty/Helpers/AutoEquipHelper.cs	99	log	-	RecommendEquipModule - SetupForClassJob			
 b03f9824b0	AutoDuty/Helpers/AutoEquipHelper.cs	105	log	-	RecommendEquipModule - EquipRecommendedGear			
 a10cede525	AutoDuty/Helpers/AutoEquipHelper.cs	111	log	-	Stop			
@@ -556,7 +556,7 @@ e478a6bed0	AutoDuty/Helpers/BLUHelper.cs	112	log	-	Slotting in spell {0} with id
 98fbb55e89	AutoDuty/Helpers/BLUHelper.cs	120	log	-	[BLUHelper] {0}			
 a8f3dc8569	AutoDuty/Helpers/CofferHelper.cs	14	internal-id	-	coffer			
 b214b44708	AutoDuty/Helpers/CofferHelper.cs	15	translate	P0	Opens coffers in your inventory	coffers=寶箱#Addon:13562:0	開啟物品欄中的寶箱	wrapped at use: HelpMessage
-0bc5276525	AutoDuty/Helpers/CofferHelper.cs	28	translate	P1	Opening Coffers		正在開啟寶箱	Plugin.Action via ActiveHelperBase
+0bc5276525	AutoDuty/Helpers/CofferHelper.cs	28	translate	P1	Opening Coffers		正在開啟寶箱	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 eda673ce12	AutoDuty/Helpers/CofferHelper.cs	37	log	-	Dismount	Dismount=跳下#Addon:637:0		
 6eef25fe05	AutoDuty/Helpers/CofferHelper.cs	44	log	-	No empty slots			
 71a5b5271d	AutoDuty/Helpers/CofferHelper.cs	52	log	-	Checking items			
@@ -646,7 +646,7 @@ c54aa7ba47	AutoDuty/Helpers/DeathHelper.cs	180	log	-	OnRevive: Found shortcut
 f4aa3a134e	AutoDuty/Helpers/DeathHelper.cs	231	log	-	OnRevive: Interacting with {0} until SelectYesno Addon appears, and ClickingYes			
 2087fd3f3c	AutoDuty/Helpers/DeathHelper.cs	232	preserve	-	SelectYesno			
 3459501c2f	AutoDuty/Helpers/DeathHelper.cs	239	log	-	DeathHelper: {0}			
-bc486c587a	AutoDuty/Helpers/DesynthHelper.cs	21	translate	P1	Desynthing	Desynthing=分解#GeneralAction:5:0	正在分解	Plugin.Action via ActiveHelperBase
+bc486c587a	AutoDuty/Helpers/DesynthHelper.cs	21	translate	P1	Desynthing	Desynthing=分解#GeneralAction:5:0	正在分解	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 1d1e265316	AutoDuty/Helpers/DesynthHelper.cs	23	internal-id	-	desynth			
 5a83911004	AutoDuty/Helpers/DesynthHelper.cs	24	translate	P0	Desynth's items in your inventory	Desynth=分解#GeneralAction:5:0	分解物品欄中的道具	wrapped at use: HelpMessage
 30216668a6	AutoDuty/Helpers/DesynthHelper.cs	26	internal-id	-	Desynth			
@@ -665,15 +665,15 @@ fba3675082	AutoDuty/Helpers/DesynthHelper.cs	79	internal-id	-	Desynth
 ebe88a15f2	AutoDuty/Helpers/DesynthHelper.cs	136	log	-	Salvaging Item({0}): {1} {2} {3} {4} with iLvl {5} because our desynth level is {6}	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0		
 881a10b8b1	AutoDuty/Helpers/DesynthHelper.cs	147	log	-	Desynth Finished			
 9cf1762e2f	AutoDuty/Helpers/DesynthHelper.cs	156	log	-	Desynth Finished			
-d6166d1f37	AutoDuty/Helpers/DiscardHelper.cs	10	translate	P1	Discarding Items	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0;Discarding=捨棄#Addon:91:0	正在捨棄道具	Plugin.Action via ActiveHelperBase
+d6166d1f37	AutoDuty/Helpers/DiscardHelper.cs	10	translate	P1	Discarding Items	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0;Discarding=捨棄#Addon:91:0	正在捨棄道具	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 c6a6182ec8	AutoDuty/Helpers/DiscardHelper.cs	26	preserve	-	/ays discard			
-1fd8f7ee48	AutoDuty/Helpers/ExitDutyHelper.cs	12	translate	P1	Exiting Duty	Duty=任務#Addon:2225:0;Duty=副本任務專用#Addon:3770:0;Duty=項目#Addon:15903:0;Duty=任務輔助#MainCommand:43:5;Duty=任務情報#MainCommandCategory:2:1	正在離開任務	Plugin.Action via ActiveHelperBase
+1fd8f7ee48	AutoDuty/Helpers/ExitDutyHelper.cs	12	translate	P1	Exiting Duty	Duty=任務#Addon:2225:0;Duty=副本任務專用#Addon:3770:0;Duty=項目#Addon:15903:0;Duty=任務輔助#MainCommand:43:5;Duty=任務情報#MainCommandCategory:2:1	正在離開任務	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 56fb6632aa	AutoDuty/Helpers/ExitDutyHelper.cs	14	internal-id	-	exitduty			
 9a6b0e7139	AutoDuty/Helpers/ExitDutyHelper.cs	15	translate	P0	Exits the current duty if you are not in combat		不在戰鬥中時離開目前的任務	wrapped at use: HelpMessage
 bf9d4a9e4f	AutoDuty/Helpers/ExitDutyHelper.cs	19	preserve	-	ContentsFinderMenu			
 46b1da223f	AutoDuty/Helpers/ExitDutyHelper.cs	57	preserve	-	ContentsFinderMenu			
 f05c4a242b	AutoDuty/Helpers/ExitDutyHelper.cs	61	preserve	-	SelectYesno			
-58b3575caa	AutoDuty/Helpers/ExtractHelper.cs	14	translate	P1	Extracting Materia	Materia=魔晶石#Addon:481:0;Materia=魔晶石工藝#Addon:491:0;Materia=魔晶石數量#Addon:1937:0;Materia=要復原的魔晶石#Addon:4377:0;Materia=魔晶石名#Addon:4429:0;Extracting=精製#Addon:4435:0	正在精製魔晶石	Plugin.Action via ActiveHelperBase
+58b3575caa	AutoDuty/Helpers/ExtractHelper.cs	14	translate	P1	Extracting Materia	Materia=魔晶石#Addon:481:0;Materia=魔晶石工藝#Addon:491:0;Materia=魔晶石數量#Addon:1937:0;Materia=要復原的魔晶石#Addon:4377:0;Materia=魔晶石名#Addon:4429:0;Extracting=精製#Addon:4435:0	正在精製魔晶石	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 fcd9ac55f3	AutoDuty/Helpers/ExtractHelper.cs	16	internal-id	-	extract			
 d05e97ef99	AutoDuty/Helpers/ExtractHelper.cs	17	translate	P0	Extract's materia from equipment	Extract=精製#Addon:4435:0	從裝備精製魔晶石	wrapped at use: HelpMessage
 8d280fb123	AutoDuty/Helpers/ExtractHelper.cs	19	internal-id	-	Materialize			
@@ -692,7 +692,7 @@ b09a9a5fc5	AutoDuty/Helpers/ExtractHelper.cs	103	parser	-
 209e5e84c9	AutoDuty/Helpers/ExtractHelper.cs	105	log	-	AutoExtract - Extracting Materia			
 b4798ab0cc	AutoDuty/Helpers/ExtractHelper.cs	118	log	-	Extract Materia Finished			
 9098d9369a	AutoDuty/Helpers/FollowHelper.cs	59	preserve	-	FollowUpdate			
-9272220e5d	AutoDuty/Helpers/GCTurninHelper.cs	13	translate	P1	GC Turnin	GC=軍隊#Addon:295:0	軍隊遞交	Plugin.Action via ActiveHelperBase
+9272220e5d	AutoDuty/Helpers/GCTurninHelper.cs	13	translate	P1	GC Turnin	GC=軍隊#Addon:295:0	軍隊遞交	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 163883673f	AutoDuty/Helpers/GCTurninHelper.cs	15	internal-id	-	turnin			
 ecb3a2b343	AutoDuty/Helpers/GCTurninHelper.cs	15	internal-id	-	gcturnin			
 3accdd6889	AutoDuty/Helpers/GCTurninHelper.cs	16	translate	P0	Automatically turns in items into the Grand Company Supply	Grand Company=軍隊#Addon:337:0;Grand Company=大國防聯軍#ContentType:11:0;Grand Company=參加軍隊#CustomTalk:720942:64;Supply=籌備軍需品#Addon:4572:0;Supply=目前市場需求#Addon:15169:0	自動將道具遞交至軍隊的籌備軍需品	wrapped at use: HelpMessage
@@ -833,7 +833,7 @@ a1119650f9	AutoDuty/Helpers/PartyHelper.cs	76	log	-	Technically in combat but al
 a200474ac5	AutoDuty/Helpers/PartyHelper.cs	89	log	-	InCombatCheck: 			
 66a390894b	AutoDuty/Helpers/PartyHelper.cs	135	preserve	-	/partycmd leave			
 f0206b0239	AutoDuty/Helpers/PluginInstaller.cs	13	internal-id	-	Plugin Installer	plugin=插件#glossary		
-7cc7ff144f	AutoDuty/Helpers/PluginInstaller.cs	14	translate	P1	Plugin Installer	plugin=插件#glossary	插件安裝程式	Plugin.Action via ActiveHelperBase
+7cc7ff144f	AutoDuty/Helpers/PluginInstaller.cs	14	translate	P1	Plugin Installer	plugin=插件#glossary	插件安裝程式	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 4ae6c76458	AutoDuty/Helpers/PluginInstaller.cs	31	log	-	Plugin installation already in progress	plugin=插件#glossary		
 62ad39b309	AutoDuty/Helpers/PluginInstaller.cs	36	log	-	No plugin specified for installation	plugin=插件#glossary		
 b8d8940c1d	AutoDuty/Helpers/PluginInstaller.cs	56	log	-	Getting plugin data	plugin=插件#glossary		
@@ -842,7 +842,7 @@ c2366684a0	AutoDuty/Helpers/PluginInstaller.cs	64	log	-	task completed
 70386f4a92	AutoDuty/Helpers/PluginInstaller.cs	68	log	-	Successfully installed			
 1a80a5f878	AutoDuty/Helpers/PluginInstaller.cs	75	log	-	Plugin already installed but not ready, stopping installation	plugin=插件#glossary		
 cbe9b9dfa0	AutoDuty/Helpers/PluginInstaller.cs	80	log	-	Failed to install plugin	plugin=插件#glossary		
-b3b3c63acf	AutoDuty/Helpers/PortraitHelper.cs	12	translate	P1	Updating Portrait		正在更新肖像	Plugin.Action via ActiveHelperBase
+b3b3c63acf	AutoDuty/Helpers/PortraitHelper.cs	12	translate	P1	Updating Portrait		正在更新肖像	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 5979a836f6	AutoDuty/Helpers/PortraitHelper.cs	23	preserve	-	PortraitUpdate			
 4e8550acec	AutoDuty/Helpers/PortraitHelper.cs	25	preserve	-	BannerPreview			
 1de0c6c007	AutoDuty/Helpers/PronounHelper.cs	40	internal-id	-	E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 0F 85 ?? ?? ?? ?? 8D 4F DD			
@@ -971,7 +971,7 @@ afd763907d	AutoDuty/Helpers/TeleportHelper.cs	31	log	-	Teleporting to AetheryteI
 98dea3d6bc	AutoDuty/Helpers/TeleportHelper.cs	108	preserve	-	SelectString			
 37652f711c	AutoDuty/Helpers/TeleportHelper.cs	114	preserve	-	TeleportAethernet			
 79714fcfdd	AutoDuty/Helpers/TeleportHelper.cs	129	preserve	-	TelepotTown			
-2b5d8a400f	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	21	translate	P1	Selling TTT Cards		正在賣出九宮幻卡	Plugin.Action via ActiveHelperBase
+2b5d8a400f	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	21	translate	P1	Selling TTT Cards		正在賣出九宮幻卡	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 53917624bc	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	23	internal-id	-	ttsell			
 8abb135cd8	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	23	internal-id	-	sellcards			
 43b094dea9	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	24	translate	P0	Sells Triple Triad cards to the vendor in Gold Saucer	Triple Triad=九宮幻卡#Addon:9529:0;Gold Saucer=金碟遊樂園#Addon:8612:0	將九宮幻卡賣給金碟遊樂園的商人	wrapped at use: HelpMessage
@@ -991,7 +991,7 @@ cc5630759c	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	84	log	-	Stopping Path
 2ef3e76c03	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	98	preserve	-	TripleTriadCoinExchange			
 08e7539c5e	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	100	log	-	Interacting with TTT			
 a56985416d	AutoDuty/Helpers/TripleTriadCardSellHelper.cs	114	preserve	-	ShopCardDialog			
-0aa591483e	AutoDuty/Helpers/TripleTriadCardUseHelper.cs	16	translate	P1	Registering Cards		正在登記幻卡	Plugin.Action via ActiveHelperBase
+0aa591483e	AutoDuty/Helpers/TripleTriadCardUseHelper.cs	16	translate	P1	Registering Cards		正在登記幻卡	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 456e097091	AutoDuty/Helpers/TripleTriadCardUseHelper.cs	18	internal-id	-	ttreg			
 bd4e972f2f	AutoDuty/Helpers/TripleTriadCardUseHelper.cs	18	internal-id	-	registercards			
 efba3cdfef	AutoDuty/Helpers/TripleTriadCardUseHelper.cs	19	translate	P0	Automatically registers Triple Triad cards in your inventory	Triple Triad=九宮幻卡#Addon:9529:0	自動登記物品欄中的九宮幻卡	wrapped at use: HelpMessage
@@ -1189,13 +1189,13 @@ b14a5e9199	AutoDuty/Managers/ActionsManager.cs	36	translate	P1	for?		等待什�
 3732ff6f46	AutoDuty/Managers/ActionsManager.cs	36	translate	P1	Adds a WaitFor (Condition) step to the path; after moving to the position, AutoDuty will wait for a condition from the following list:\nCombat - waits until in combat\nIsReady - waits until the player is ready\nIsValid - waits until the player is valid\nIsOccupied - waits until the player is occupied\nBNpcInRadius - waits until a battle npc either spawns or path's into the radius specified\nExample: WaitFor|-12.12, 18.76, -148.05|Combat	Condition=狀態#Addon:215:0;Condition=耐久度#Addon:498:0;Condition=條件#Addon:3625:0;!The Path=引導步廊#PlaceName:4174:0;NPC=NPC#glossary	在路徑加入 WaitFor（條件）步驟；移動到該位置後，AutoDuty 會等待下列其中一個條件：\nCombat - 等到進入戰鬥\nIsReady - 等到玩家就緒\nIsValid - 等到玩家有效\nIsOccupied - 等到玩家忙碌中\nBNpcInRadius - 等到戰鬥 NPC 出現或移動到指定半徑內\n範例：WaitFor|-12.12, 18.76, -148.05|Combat	BuildTab, wrapped at use; glossary: path=路徑
 0b6f50761f	AutoDuty/Managers/ActionsManager.cs	37	internal-id	-	Boss			path step keyword
 d681d6a2a6	AutoDuty/Managers/ActionsManager.cs	37	translate	P1	Loot Loc, Loot Range	!Loot=戰利品#Addon:1140:0;!Loot=戰利品訊息#Addon:1920:0;!Loot=反覆攻略#Addon:10927:0	拾取位置, 拾取範圍	BuildTab, wrapped at use
-c530a3e850	AutoDuty/Managers/ActionsManager.cs	37	translate	P1	Adds a Boss step to the path; after (and while) moving to the position, AutoDuty will attempt to find the boss object. If not found, AD will wait 10s at the position for the boss to spawn and will then Invoke the Boss Action.\nExample: Boss|-2.91, 2.90, -204.68|	!The Path=引導步廊#PlaceName:4174:0;!Not Found=不存在#OnlineStatus:9:6	在路徑加入 Boss 步驟；移動到該位置時（及之後），AutoDuty 會嘗試尋找頭目物件。若找不到，AD 會在該位置等待 10 秒讓頭目出現，再執行 Boss 動作。\n範例：Boss|-2.91, 2.90, -204.68|	BuildTab, wrapped at use; glossary: path=路徑
+c530a3e850	AutoDuty/Managers/ActionsManager.cs	37	translate	P1	Adds a Boss step to the path; after (and while) moving to the position, AutoDuty will attempt to find the boss object. If not found, AD will wait 10s at the position for the boss to spawn and will then Invoke the Boss Action.\nExample: Boss|-2.91, 2.90, -204.68|	!The Path=引導步廊#PlaceName:4174:0;!Not Found=不存在#OnlineStatus:9:6;boss=頭目#glossary;spawn=生成#glossary	在路徑加入 Boss 步驟；移動到該位置時（及之後），AutoDuty 會嘗試尋找頭目物件。若找不到，AD 會在該位置等待 10 秒讓頭目出現，再執行 Boss 動作。\n範例：Boss|-2.91, 2.90, -204.68|	BuildTab, wrapped at use; glossary: path=路徑
 7538e44091	AutoDuty/Managers/ActionsManager.cs	38	internal-id	-	Interactable			path step keyword
 ff422f62f4	AutoDuty/Managers/ActionsManager.cs	38	translate	P1	interact with?		與什麼互動？	BuildTab, wrapped at use
 a2d233365f	AutoDuty/Managers/ActionsManager.cs	38	translate	P1	Adds an Interactable step to the path; after moving to within 2y of the position, AutoDuty will interact with the object specified (recommended to input DataId) until either the object is no longer targetable, you meet certain conditions, or a YesNo/Talk addon appears.\nExample: Interactable|21.82, 7.10, 27.40|1004346 (Goblin Pathfinder)	!The Path=引導步廊#PlaceName:4174:0;goblin pathfinder=哥布林尋路人#BNpcName:1298:0	在路徑加入 Interactable 步驟；移動到該位置 2 星碼內後，AutoDuty 會與指定物件互動（建議輸入 DataId），直到該物件無法選取、符合特定條件，或出現 YesNo／Talk 介面。\n範例：Interactable|21.82, 7.10, 27.40|1004346 (哥布林尋路人)	BuildTab, wrapped at use; glossary: path=路徑
 e52e6f5bea	AutoDuty/Managers/ActionsManager.cs	39	preserve	-	TreasureCoffer			
 9c8123ff03	AutoDuty/Managers/ActionsManager.cs	39	internal-id	-	false			path step keyword
-f88c6f61a4	AutoDuty/Managers/ActionsManager.cs	39	translate	P1	Adds a TreasureCoffer flag to the path; AutoDuty will loot any treasure coffers automatically if it gets within interact range of one (while Config Loop Option is on), this is just a flag to mark the positions of Treasure Coffers.\nNote: AutoDuty will ignore this Path entry when Looting is disabled entirely or Boss Loot Only is enabled.\nExample: TreasureCoffer|3.21, 6.06, -97.63|	!flag=旗標#glossary;!The Path=引導步廊#PlaceName:4174:0;!Loot=戰利品#Addon:1140:0;!Loot=戰利品訊息#Addon:1920:0;!Loot=反覆攻略#Addon:10927:0;coffers=寶箱#Addon:13562:0	在路徑加入 TreasureCoffer 標記；AutoDuty 進入寶箱的互動範圍時會自動拾取寶箱（設定中的循環選項開啟時），這只是標示寶箱位置的標記。\n注意：完全停用拾取或啟用只拾取頭目寶箱時，AutoDuty 會忽略此路徑項目。\n範例：TreasureCoffer|3.21, 6.06, -97.63|	BuildTab, wrapped at use; glossary: path=路徑
+f88c6f61a4	AutoDuty/Managers/ActionsManager.cs	39	translate	P1	Adds a TreasureCoffer flag to the path; AutoDuty will loot any treasure coffers automatically if it gets within interact range of one (while Config Loop Option is on), this is just a flag to mark the positions of Treasure Coffers.\nNote: AutoDuty will ignore this Path entry when Looting is disabled entirely or Boss Loot Only is enabled.\nExample: TreasureCoffer|3.21, 6.06, -97.63|	!flag=旗標#glossary;!The Path=引導步廊#PlaceName:4174:0;!Loot=戰利品#Addon:1140:0;!Loot=戰利品訊息#Addon:1920:0;!Loot=反覆攻略#Addon:10927:0;coffers=寶箱#Addon:13562:0;boss=頭目#glossary	在路徑加入 TreasureCoffer 標記；AutoDuty 進入寶箱的互動範圍時會自動拾取寶箱（設定中的循環選項開啟時），這只是標示寶箱位置的標記。\n注意：完全停用拾取或啟用只拾取頭目寶箱時，AutoDuty 會忽略此路徑項目。\n範例：TreasureCoffer|3.21, 6.06, -97.63|	BuildTab, wrapped at use; glossary: path=路徑
 1888d13a01	AutoDuty/Managers/ActionsManager.cs	40	preserve	-	SelectYesno			
 4d24ea48fb	AutoDuty/Managers/ActionsManager.cs	40	translate	P1	yes or no?		是或否？	BuildTab, wrapped at use
 2d366ea806	AutoDuty/Managers/ActionsManager.cs	40	translate	P1	Adds a SelectYesNo step to the path; after moving to the position, AutoDuty will click Yes or No on this addon.\nExample: SelectYesno|9.41, 1.94, -311.25|Yes	!The Path=引導步廊#PlaceName:4174:0	在路徑加入 SelectYesNo 步驟；移動到該位置後，AutoDuty 會在此介面點選是或否。\n範例：SelectYesno|9.41, 1.94, -311.25|Yes	BuildTab, wrapped at use; glossary: path=路徑
@@ -1228,7 +1228,7 @@ be710f0616	AutoDuty/Managers/ActionsManager.cs	47	translate	P1	Adds an AutoMoveF
 33ddcefdd1	AutoDuty/Managers/ActionsManager.cs	49	translate	P1	Adds a StopForCombat step to the path; after moving to the position, AutoDuty will turn StopForCombat on or off.\nExample: StopForCombat|-1.36, 5.76, -108.78|False	!The Path=引導步廊#PlaceName:4174:0	在路徑加入 StopForCombat 步驟；移動到該位置後，AutoDuty 會開啟或關閉 StopForCombat。\n範例：StopForCombat|-1.36, 5.76, -108.78|False	BuildTab, wrapped at use; glossary: path=路徑
 f88545573a	AutoDuty/Managers/ActionsManager.cs	50	internal-id	-	Revival			path step keyword
 3c19ded509	AutoDuty/Managers/ActionsManager.cs	50	internal-id	-	false			path step keyword
-eb83d97a24	AutoDuty/Managers/ActionsManager.cs	50	translate	P1	Adds a Revive flag to the path; this is just a flag to mark the positions of Revival Points, AutoDuty will ignore this step during navigation.\nUse this if the Revive Teleporter does not take you directly to the arena of the last boss you killed, such as Sohm Al.\nExample: Revival|33.57, -202.93, -70.30|	!flag=旗標#glossary;!The Path=引導步廊#PlaceName:4174:0;Sohm Al=天山絕頂索姆阿爾靈峰#ContentFinderCondition:37:43;Sohm Al=索姆阿爾靈峰#PlaceName:2031:0	在路徑加入 Revive 標記；這只是標示復活點位置的標記，AutoDuty 在導航時會忽略此步驟。\n如果復活傳送點不會直接把你送到上一個擊倒的頭目場地，例如索姆阿爾靈峰，請使用此標記。\n範例：Revival|33.57, -202.93, -70.30|	BuildTab, wrapped at use; glossary: path=路徑
+eb83d97a24	AutoDuty/Managers/ActionsManager.cs	50	translate	P1	Adds a Revive flag to the path; this is just a flag to mark the positions of Revival Points, AutoDuty will ignore this step during navigation.\nUse this if the Revive Teleporter does not take you directly to the arena of the last boss you killed, such as Sohm Al.\nExample: Revival|33.57, -202.93, -70.30|	!flag=旗標#glossary;!The Path=引導步廊#PlaceName:4174:0;Sohm Al=天山絕頂索姆阿爾靈峰#ContentFinderCondition:37:43;Sohm Al=索姆阿爾靈峰#PlaceName:2031:0;boss=頭目#glossary	在路徑加入 Revive 標記；這只是標示復活點位置的標記，AutoDuty 在導航時會忽略此步驟。\n如果復活傳送點不會直接把你送到上一個擊倒的頭目場地，例如索姆阿爾靈峰，請使用此標記。\n範例：Revival|33.57, -202.93, -70.30|	BuildTab, wrapped at use; glossary: path=路徑
 89b211862a	AutoDuty/Managers/ActionsManager.cs	51	preserve	-	ForceAttack			
 9a7f29474b	AutoDuty/Managers/ActionsManager.cs	51	internal-id	-	false			path step keyword
 6568fe370e	AutoDuty/Managers/ActionsManager.cs	51	translate	P1	Adds a ForceAttack step to the path; after moving to the position, AutoDuty will ForceAttack the closest mob.\nExample: ForceAttack|-174.24, 6.56, -301.67|	!The Path=引導步廊#PlaceName:4174:0;mob=魔物#glossary	在路徑加入 ForceAttack 步驟；移動到該位置後，AutoDuty 會強制攻擊最近的魔物。\n範例：ForceAttack|-174.24, 6.56, -301.67|	BuildTab, wrapped at use; glossary: path=路徑
@@ -1887,7 +1887,7 @@ e1591702d1	AutoDuty/Windows/Config.cs	1730	translate	P1	Repair	Repair=裝備修�
 3ca135f8fd	AutoDuty/Windows/Config.cs	1749	translate	P1	Slider Inputs		使用滑桿輸入	
 87403c8a27	AutoDuty/Windows/Config.cs	1759	translate	P1	Dev Settings		開發者設定	
 e8c1f13ba7	AutoDuty/Windows/Config.cs	1768	translate	P1	Update Paths on startup	!Paths=道路#Addon:15243:0	啟動時更新路徑	glossary: path=路徑
-551c2f343b	AutoDuty/Windows/Config.cs	1771	translate	P1	Print mod list		輸出模組清單	
+551c2f343b	AutoDuty/Windows/Config.cs	1771	translate	P1	Print mod list	mod=模組#glossary	輸出模組清單	
 97e9e57cb5	AutoDuty/Windows/Config.cs	1772	preserve	-	\n			
 c9ea450075	AutoDuty/Windows/Config.cs	1772	preserve	-	\n\t			
 78a4b1fe54	AutoDuty/Windows/Config.cs	1772	preserve	-	\n\t			
@@ -2019,8 +2019,8 @@ fd6c41931b	AutoDuty/Windows/Config.cs	2451	translate	P1	Loot Treasure Coffers	!L
 5dbf51b088	AutoDuty/Windows/Config.cs	2457	translate	P1	Select Method: 		選擇方式：	
 8f6273689a	AutoDuty/Windows/Config.cs	2460	internal-id	-				
 03f68e3250	AutoDuty/Windows/Config.cs	2463	internal-id	-	{0}_Looting			
-ae23a7763e	AutoDuty/Windows/Config.cs	2475	translate	P1	Loot Boss Treasure Only	!Loot=戰利品#Addon:1140:0;!Loot=戰利品訊息#Addon:1920:0;!Loot=反覆攻略#Addon:10927:0	只拾取頭目寶箱	
-66ade35eb6	AutoDuty/Windows/Config.cs	2478	translate	P1	AutoDuty will walk around non-boss chests, and only loot boss chests.\nNot all paths may accomodate.		AutoDuty 會繞過非頭目寶箱，只拾取頭目寶箱。\n並非所有路徑都支援。	glossary: path=路徑
+ae23a7763e	AutoDuty/Windows/Config.cs	2475	translate	P1	Loot Boss Treasure Only	!Loot=戰利品#Addon:1140:0;!Loot=戰利品訊息#Addon:1920:0;!Loot=反覆攻略#Addon:10927:0;boss=頭目#glossary	只拾取頭目寶箱	
+66ade35eb6	AutoDuty/Windows/Config.cs	2478	translate	P1	AutoDuty will walk around non-boss chests, and only loot boss chests.\nNot all paths may accomodate.	boss=頭目#glossary	AutoDuty 會繞過非頭目寶箱，只拾取頭目寶箱。\n並非所有路徑都支援。	glossary: path=路徑
 bf9bba1cec	AutoDuty/Windows/Config.cs	2483	translate	P1	Minimum time before declared stuck (in ms)		判定卡住前的最短時間（毫秒）	
 e9461c4ba0	AutoDuty/Windows/Config.cs	2490	translate	P1	Reset stuck counter only on next step		只在下一步驟重設卡住計數	
 440a13cfea	AutoDuty/Windows/Config.cs	2493	translate	P1	Rebuild Navmesh when stuck		卡住時重建導航網格	glossary: navmesh=導航網格
@@ -2037,10 +2037,10 @@ d32d982f43	AutoDuty/Windows/Config.cs	2561	translate	P1	Override Party Validatio
 9db1dfb7b1	AutoDuty/Windows/Config.cs	2563	translate	P1	AutoDuty will ignore your party makeup when queueing for duties\nThis is for Multi-Boxing Only\n*AutoDuty is not recommended to be used with other players*	Other Players=其他玩家#Addon:7979:0	申請任務時，AutoDuty 會忽略小隊組成\n僅供多開使用\n*不建議與其他玩家一起使用 AutoDuty*	glossary: multibox=多開
 4719e41175	AutoDuty/Windows/Config.cs	2567	translate	P1	Advanced Config Options	!Advanced=高級#Addon:12387:0	進階設定選項	
 ac7390c71c	AutoDuty/Windows/Config.cs	2576	translate	P1	Using Alternative Rotation Plugin	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary	使用其他技能循環插件	glossary: rotation=技能循環
-5607cd5d76	AutoDuty/Windows/Config.cs	2578	translate	P1	You are deciding to use a plugin other than Wrath Combo, Rotation Solver or BossMod AutoRotation.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	你選擇使用 Wrath Combo、Rotation Solver 或 BossMod AutoRotation 以外的插件。	
+5607cd5d76	AutoDuty/Windows/Config.cs	2578	translate	P1	You are deciding to use a plugin other than Wrath Combo, Rotation Solver or BossMod AutoRotation.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;solver=求解器#glossary	你選擇使用 Wrath Combo、Rotation Solver 或 BossMod AutoRotation 以外的插件。	
 f1b31ee731	AutoDuty/Windows/Config.cs	2580	translate	P1	Using Alternative Movement Plugin	Movement=移動#Addon:1302:0;Movement=移動動作#Addon:5990:0;Movement=移動方式#Addon:8313:0;Movement=行動方式#Addon:15323:0;plugin=插件#glossary	使用其他移動插件	
 96f184c1f8	AutoDuty/Windows/Config.cs	2582	translate	P1	You are deciding to use a plugin other than Vnavmesh.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;plugin=插件#glossary	你選擇使用 Vnavmesh 以外的插件。	
-d5d35176e1	AutoDuty/Windows/Config.cs	2584	translate	P1	Using Alternative Boss Plugin	plugin=插件#glossary	使用其他頭目插件	
+d5d35176e1	AutoDuty/Windows/Config.cs	2584	translate	P1	Using Alternative Boss Plugin	plugin=插件#glossary;boss=頭目#glossary	使用其他頭目插件	
 5fc294a18e	AutoDuty/Windows/Config.cs	2586	translate	P1	You are deciding to use a plugin other than BossMod.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;plugin=插件#glossary	你選擇使用 BossMod 以外的插件。	
 e5d12dd763	AutoDuty/Windows/Config.cs	2594	translate	P1	Pre-Loop Initialization Settings		循環前初始化設定	
 b7723e0d25	AutoDuty/Windows/Config.cs	2603	translate	P1	Enable		啟用	
@@ -2169,7 +2169,7 @@ be794f924d	AutoDuty/Windows/Config.cs	3324	translate	P1	Stop When No Rested XP	R
 de973aa861	AutoDuty/Windows/Config.cs	3327	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
 427632e3bd	AutoDuty/Windows/Config.cs	3328	translate	P1	Stop Looping When Reach Item Qty	!Stop Looping=停止播放#Addon:7112:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具達到數量時停止循環	
 16c6c64266	AutoDuty/Windows/Config.cs	3331	translate	P1	Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.		只要分配的輪數足夠，達成這些條件時就會停止循環。	glossary: loop=輪
-08f52084f3	AutoDuty/Windows/Config.cs	3335	translate	P1	Select Item	!Select Item=選擇交易道具#Addon:101080:0	選擇道具	
+08f52084f3	AutoDuty/Windows/Config.cs	3335	translate	P1	Select Item	!Select Item=選擇交易道具#Addon:101080:0;Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	選擇道具	
 8d4ae1d68d	AutoDuty/Windows/Config.cs	3337	translate	P1	Item Name	item name=道具名#Addon:3635:0	道具名	
 b78cd49dd7	AutoDuty/Windows/Config.cs	3337	translate	P1	Start typing item name to search	item name=道具名#Addon:3635:0	輸入道具名開始搜尋	
 d4ac3fb854	AutoDuty/Windows/Config.cs	3339	preserve	-	{0}			
@@ -2264,7 +2264,7 @@ ddda9197ec	AutoDuty/Windows/InfoTab.cs	52	translate	P1	Install		安裝
 d0b74ed273	AutoDuty/Windows/InfoTab.cs	65	translate	P1	Required Plugins		必要插件	
 824f79a585	AutoDuty/Windows/InfoTab.cs	66	translate	P1	Required Plugins		必要插件	
 da92a77528	AutoDuty/Windows/InfoTab.cs	68	internal-id	-	PluginInstallerRequired			
-e2c54c2ff7	AutoDuty/Windows/InfoTab.cs	72	translate	P1	handles boss fights for you		代你處理頭目戰	
+e2c54c2ff7	AutoDuty/Windows/InfoTab.cs	72	translate	P1	handles boss fights for you	boss=頭目#glossary	代你處理頭目戰	
 4c38f25fcd	AutoDuty/Windows/InfoTab.cs	73	translate	P1	can move you around		可帶你移動	
 36b70268b7	AutoDuty/Windows/InfoTab.cs	77	translate	P1	Combat Plugins		戰鬥插件	
 6ad7cef03c	AutoDuty/Windows/InfoTab.cs	78	translate	P1	Combat Plugins		戰鬥插件	
@@ -2351,7 +2351,7 @@ ebe422b377	AutoDuty/Windows/MainTab.cs	190	translate	P1	Times		次
 f19e4e2728	AutoDuty/Windows/MainTab.cs	218	translate	P1	No Path file was found for:\n{0}\n({1}.json)\nin the Paths Folder:\n{2}\nPlease download from:\n{3}\nor Create in the Build Tab	!Paths=道路#Addon:15243:0;folder=資料夾#glossary	在路徑資料夾中找不到下列路徑檔：\n{0}\n({1}.json)\n路徑資料夾：\n{2}\n請從以下網址下載：\n{3}\n或在 Build 分頁中建立	glossary: path=路徑
 6c87e6ce93	AutoDuty/Windows/MainTab.cs	223	translate	P1	AutoDuty Requires VNavmesh plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 VNavmesh 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
 be92c4260e	AutoDuty/Windows/MainTab.cs	225	translate	P1	AutoDuty Requires BossMod plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 BossMod 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
-ff07e67803	AutoDuty/Windows/MainTab.cs	227	translate	P1	AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0	AutoDuty 需要安裝並載入一個技能循環插件（Wrath Combo、Rotation Solver Reborn 或 BossMod AutoRotation 其中之一）	glossary: rotation=技能循環
+ff07e67803	AutoDuty/Windows/MainTab.cs	227	translate	P1	AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;solver=求解器#glossary	AutoDuty 需要安裝並載入一個技能循環插件（Wrath Combo、Rotation Solver Reborn 或 BossMod AutoRotation 其中之一）	glossary: rotation=技能循環
 84a56e2a74	AutoDuty/Windows/MainTab.cs	242	translate	P1	Select Mode: 		選擇模式：	
 ad6759dc13	AutoDuty/Windows/MainTab.cs	245	internal-id	-				
 d8af37f714	AutoDuty/Windows/MainTab.cs	263	translate	P1	Run		執行	
