@@ -2,7 +2,7 @@
 
 ## Lineage
 
-- Upstream: <https://github.com/erdelf/AutoDuty> (remote `origin`, default branch `master`).
+- Upstream: <https://github.com/erdelf/AutoDuty> (remote `upstream`, default branch `master`). The fork is remote `origin`.
 - Base: `29894a790996d8b04149dd37e5550ea3f942c985` ("Merge pull request #101 from Erisen8974/dev", committed 2025-12-15). No tag. At this commit `AutoDuty/AutoDuty.csproj` uses `Dalamud.NET.Sdk/13.1.0` and `Version` 0.0.0.0; `AutoDuty/AutoDuty.json` sets `DalamudApiLevel` "13".
 - Evidence: the next upstream commit moving `Dalamud.NET.Sdk` is `2546f76a2d67a9d05c00694d078a4d5ef34d79c6` ("api 14", 2025-12-18), whose first parent is the base. It moves the SDK from `13.1.0` to `14.0.0` and `DalamudApiLevel` from "13" to "14".
 - Submodule: `ECommons` pinned at `c01b0389acf87e8ff6eb0acdaaf3a01cc5736e27`, unmodified.
