@@ -25,7 +25,7 @@ namespace AutoDuty.Helpers
             _dutyMode = DutyMode.None;
             Svc.Log.Info("Queueing: Accepting only");
             Instance.Start();
-            Plugin.Action = "Queueing: Waiting to accept";
+            Plugin.Action = Loc.T("Queueing: Waiting to accept");
         }
 
         internal static void Invoke(Content? content, DutyMode dutyMode)
@@ -37,12 +37,12 @@ namespace AutoDuty.Helpers
                 Svc.Log.Info($"Queueing: {dutyMode}: {content.Name}");
 
                 Instance.Start();
-                Plugin.Action = $"Queueing {_dutyMode}: {content.Name}";
+                Plugin.Action = Loc.F("Queueing {0}: {1}", _dutyMode, content.Name);
             }
         }
 
         protected override string Name        => nameof(QueueHelper);
-        protected override string DisplayName => $"Queueing {_dutyMode}: {_content?.Name}";
+        protected override string DisplayName => Loc.F("Queueing {0}: {1}", _dutyMode, _content?.Name);
 
         internal override void Stop()
         {

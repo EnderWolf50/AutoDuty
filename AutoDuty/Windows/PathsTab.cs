@@ -45,29 +45,29 @@ namespace AutoDuty.Windows
         {
             if (MainWindow.CurrentTabName != "Paths")
                 MainWindow.CurrentTabName = "Paths";
-            ImGui.Text($"Path Files");
+            ImGui.Text(Loc.T("Path Files"));
             ImGui.Spacing();
             ImGui.Separator();
             ImGui.Spacing();
-            if (ImGui.Button("Open Folder"))
+            if (ImGui.Button(Loc.T("Open Folder")))
                 Process.Start("explorer.exe", Plugin.PathsDirectory.FullName);
 
             ImGui.SameLine();
             using (ImRaii.IEndObject? d = ImRaii.Disabled(_selectedDutyPath == null))
             {
-                if (ImGuiEx.ButtonWrapped("Open File"))
+                if (ImGuiEx.ButtonWrapped(Loc.T("Open File")))
                     Process.Start("explorer", _selectedDutyPath?.FilePath ?? string.Empty);
             }
             ImGui.SameLine();
             ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(0, 1, 1, 1));
-            if (ImGuiEx.CheckboxWrapped($"Do not overwrite on update", ref _checked))
+            if (ImGuiEx.CheckboxWrapped(Loc.T("Do not overwrite on update"), ref _checked))
                 CheckBoxOnChange();
 
             ImGui.PopStyleColor();
             ImGui.SameLine();
             using (ImRaii.Disabled(!Plugin.Configuration.PathSelectionsByPath.Any(kvp => kvp.Value.Any())))
             {
-                if (ImGuiEx.ButtonWrapped("Clear all cached jobs"))
+                if (ImGuiEx.ButtonWrapped(Loc.T("Clear all cached jobs")))
                 {
                     _selectedDutyPath = null;
                     Plugin.Configuration.PathSelectionsByPath.Clear();
@@ -76,13 +76,13 @@ namespace AutoDuty.Windows
             }
 
             bool anyHeaderOpen = headers.Values.Any(b => b);
-            if (ImGuiEx.ButtonWrapped(anyHeaderOpen ? "Collapse All" : "Reveal All"))
+            if (ImGuiEx.ButtonWrapped(anyHeaderOpen ? Loc.T("Collapse All") : Loc.T("Reveal All")))
                 foreach (uint key in headers.Keys) 
                     headers[key] = !anyHeaderOpen;
 
             using (ImRaii.Disabled(Patcher.PatcherState == ActionState.Running))
             {
-                if (ImGuiEx.ButtonWrapped("Download Paths")) 
+                if (ImGuiEx.ButtonWrapped(Loc.T("Download Paths"))) 
                     Patcher.Patch(ImGui.IsMouseClicked(ImGuiMouseButton.Right));
             }
             bool showJobSelection = _selectedDutyPath is { container.Paths.Count: > 1 };
@@ -150,7 +150,7 @@ namespace AutoDuty.Windows
                             if (path.PathFile == null)
                             {
                                 ImGui.SameLine(20);
-                                ImGui.TextColored(ImGuiHelper.StateBadColor, "BROKEN");
+                                ImGui.TextColored(ImGuiHelper.StateBadColor, Loc.T("BROKEN"));
                                 return;
                             }
 
@@ -220,7 +220,7 @@ namespace AutoDuty.Windows
 
                 ImGui.Text(_selectedDutyPath.Name);
 
-                if (ImGui.Button("Clear job selection for this Duty"))
+                if (ImGui.Button(Loc.T("Clear job selection for this Duty")))
                 {
                     ImGui.EndChild();
                     ImGui.EndTable();

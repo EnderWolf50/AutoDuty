@@ -182,11 +182,11 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.EnumCombo("Action Type", ref this.type);
+                ImGuiEx.EnumCombo(Loc.T("Action Type"), ref this.type);
                 ImGui.SameLine();
-                ImGui.InputUInt("Action ID", ref this.id);
+                ImGui.InputUInt(Loc.T("Action ID"), ref this.id);
                 ImGui.SameLine();
-                ImGui.InputUInt("Status Code", ref this.statusCode);
+                ImGui.InputUInt(Loc.T("Status Code"), ref this.statusCode);
             }
         }
 
@@ -208,9 +208,9 @@ namespace AutoDuty.Data
             {
                 ImGuiEx.InputUint("itemId", ref this.itemId);
                 ImGui.SameLine();
-                ImGuiEx.Combo("Operation", ref this.operatorValue, operations.Keys);
+                ImGuiEx.Combo(Loc.T("Operation"), ref this.operatorValue, operations.Keys);
                 ImGui.SameLine();
-                ImGuiEx.InputUint("Quantity", ref this.quantity);
+                ImGuiEx.InputUint(Loc.T("Quantity"), ref this.quantity);
             }
         }
 
@@ -245,9 +245,9 @@ namespace AutoDuty.Data
             {
                 ImGuiEx.InputUint("BaseId", ref this.baseId);
                 ImGui.SameLine();
-                ImGuiEx.EnumCombo("Property", ref this.property);
+                ImGuiEx.EnumCombo(Loc.T("Property"), ref this.property);
                 ImGui.SameLine();
-                ImGui.InputInt("Value", ref this.value);
+                ImGui.InputInt(Loc.T("Value"), ref this.value);
             }
         }
 
@@ -295,7 +295,7 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.EnumCombo("origin", ref this.origin);
+                ImGuiEx.EnumCombo(Loc.T("origin"), ref this.origin);
                 
                 switch (this.origin)
                 {
@@ -323,7 +323,7 @@ namespace AutoDuty.Data
                 }
                 
 
-                ImGuiEx.EnumCombo("target", ref this.target);
+                ImGuiEx.EnumCombo(Loc.T("target"), ref this.target);
                 
                 switch (this.target)
                 {
@@ -350,9 +350,9 @@ namespace AutoDuty.Data
                         break;
                 }
                 
-                ImGuiEx.Combo("Operation", ref this.operatorValue, operations.Keys);
+                ImGuiEx.Combo(Loc.T("Operation"), ref this.operatorValue, operations.Keys);
                 ImGui.SameLine();
-                ImGui.InputFloat("Distance", ref this.distance);
+                ImGui.InputFloat(Loc.T("Distance"), ref this.distance);
             }
         }
     #endregion

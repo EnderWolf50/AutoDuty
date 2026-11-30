@@ -51,7 +51,7 @@ namespace AutoDuty.Windows
                 // Set the width of the search box to the calculated width
                 ImGui.SetNextItemWidth(inputMaxWidth);
                 
-                ImGui.InputTextWithHint("##search", "Search duties...", ref _searchText, inputMaxLength);
+                ImGui.InputTextWithHint("##search", Loc.T("Search duties..."), ref _searchText, inputMaxLength);
 
                 // Apply filtering based on the search text
                 if (_searchText.Length > 0)
@@ -79,7 +79,7 @@ namespace AutoDuty.Windows
                                                !Plugin.Configuration.PathSelectionsByPath.ContainsKey(Plugin.CurrentTerritoryContent.TerritoryType) || 
                                                !(pathSelection = Plugin.Configuration.PathSelectionsByPath[Plugin.CurrentTerritoryContent.TerritoryType]).Any(kvp => kvp.Value.HasJob(Svc.ClientState.LocalPlayer.GetJob()))))
                         {
-                            if (ImGui.Button("Clear Saved Path"))
+                            if (ImGui.Button(Loc.T("Clear Saved Path")))
                             {
                                 foreach (KeyValuePair<string, JobWithRole> keyValuePair in pathSelection) 
                                     pathSelection[keyValuePair.Key] &= ~curJob;
@@ -140,13 +140,13 @@ namespace AutoDuty.Windows
                     float progress = VNavmesh_IPCSubscriber.IsEnabled ? VNavmesh_IPCSubscriber.Nav_BuildProgress() : 0;
                     if (progress >= 0)
                     {
-                        ImGui.Text($"{Plugin.CurrentTerritoryContent.Name} Mesh: Loading: ");
+                        ImGui.Text(Loc.F("{0} Mesh: Loading: ", Plugin.CurrentTerritoryContent.Name));
                         ImGui.SameLine();
                         ImGui.ProgressBar(progress, new Vector2(200, 0));
                     }
                     else
                     {
-                        ImGui.Text($"{Plugin.CurrentTerritoryContent.Name} Mesh: Loaded Path: {(ContentPathsManager.DictionaryPaths.ContainsKey(Plugin.CurrentTerritoryContent.TerritoryType) ? "Loaded" : "None")}");
+                        ImGui.Text(Loc.F("{0} Mesh: Loaded Path: {1}", Plugin.CurrentTerritoryContent.Name, (ContentPathsManager.DictionaryPaths.ContainsKey(Plugin.CurrentTerritoryContent.TerritoryType) ? Loc.T("Loaded") : Loc.T("None"))));
                     }
 
                     ImGui.Separator();
@@ -170,7 +170,7 @@ namespace AutoDuty.Windows
                         {
                             if (Plugin.Stage == 0)
                             {
-                                if (ImGui.Button("Start"))
+                                if (ImGui.Button(Loc.T("Start")))
                                 {
                                     Plugin.LoadPath();
                                     _currentStepIndex = -1;
@@ -187,7 +187,7 @@ namespace AutoDuty.Windows
 
                             ImGui.SameLine(0, 15);
                         }
-                        ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize("Times").X * 1.1f.Scale());
+                        ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(Loc.T("Times")).X * 1.1f.Scale());
                         MainWindow.LoopsConfig();
                         ImGui.PopItemWidth();
 
@@ -215,16 +215,16 @@ namespace AutoDuty.Windows
 
                             if (Plugin is { InDungeon: true, Actions.Count: < 1 } && !ContentPathsManager.DictionaryPaths.ContainsKey(Plugin.CurrentTerritoryContent.TerritoryType))
                                 ImGui.TextColored(new Vector4(0, 255, 0, 1),
-                                                  $"No Path file was found for:\n{TerritoryName.GetTerritoryName(Plugin.CurrentTerritoryContent.TerritoryType).Split('|')[1].Trim()}\n({Plugin.CurrentTerritoryContent.TerritoryType}.json)\nin the Paths Folder:\n{Plugin.PathsDirectory.FullName.Replace('\\', '/')}\nPlease download from:\n{_pathsURL}\nor Create in the Build Tab");
+                                                  Loc.F("No Path file was found for:\n{0}\n({1}.json)\nin the Paths Folder:\n{2}\nPlease download from:\n{3}\nor Create in the Build Tab", TerritoryName.GetTerritoryName(Plugin.CurrentTerritoryContent.TerritoryType).Split('|')[1].Trim(), Plugin.CurrentTerritoryContent.TerritoryType, Plugin.PathsDirectory.FullName.Replace('\\', '/'), _pathsURL));
                         }
                         else
                         {
                             if (!VNavmesh_IPCSubscriber.IsEnabled && !Plugin.Configuration.UsingAlternativeMovementPlugin)
-                                ImGui.TextColored(new Vector4(255, 0, 0, 1), "AutoDuty Requires VNavmesh plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn");
+                                ImGui.TextColored(new Vector4(255, 0, 0, 1), Loc.T("AutoDuty Requires VNavmesh plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn"));
                             if (!BossMod_IPCSubscriber.IsEnabled && !Plugin.Configuration.UsingAlternativeBossPlugin)
-                                ImGui.TextColored(new Vector4(255, 0, 0, 1), "AutoDuty Requires BossMod plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn");
+                                ImGui.TextColored(new Vector4(255, 0, 0, 1), Loc.T("AutoDuty Requires BossMod plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn"));
                             if (!Wrath_IPCSubscriber.IsEnabled && !RSR_IPCSubscriber.IsEnabled && !BossMod_IPCSubscriber.IsEnabled && !Plugin.Configuration.UsingAlternativeRotationPlugin)
-                                ImGui.TextColored(new Vector4(255, 0, 0, 1), "AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)");
+                                ImGui.TextColored(new Vector4(255, 0, 0, 1), Loc.T("AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)"));
                         }
                         ImGui.EndListBox();
                     }
@@ -239,7 +239,7 @@ namespace AutoDuty.Windows
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Looping)))
                 {
                     ImGui.AlignTextToFramePadding();
-                    ImGui.TextColored(ImGuiHelper.StateGoodColor, "Select Mode: ");
+                    ImGui.TextColored(ImGuiHelper.StateGoodColor, Loc.T("Select Mode: "));
                     ImGui.SameLine(0);
                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
                     if (ImGui.BeginCombo("##AutoDutyModeEnum", Plugin.Configuration.AutoDutyModeEnum.ToCustomString()))
@@ -260,21 +260,21 @@ namespace AutoDuty.Windows
                 {
                     if (!Plugin.States.HasFlag(PluginState.Looping))
                     {
-                        if (ImGui.Button("Run"))
+                        if (ImGui.Button(Loc.T("Run")))
                         {
                             bool synced = !QueueHelper.ShouldBeUnSynced();
                             if (Plugin.Configuration.DutyModeEnum == DutyMode.None)
-                                MainWindow.ShowPopup("Error", "You must select a version\nof the dungeon to run");
+                                MainWindow.ShowPopup(Loc.T("Error"), Loc.T("You must select a version\nof the dungeon to run"));
                             else if (Svc.Party.PartyId > 0 && Plugin.Configuration.DutyModeEnum is DutyMode.Support or DutyMode.Squadron or DutyMode.Trust)
-                                MainWindow.ShowPopup("Error", "You must not be in a party to run Support, Squadron or Trust");
+                                MainWindow.ShowPopup(Loc.T("Error"), Loc.T("You must not be in a party to run Support, Squadron or Trust"));
                             else if (Plugin.Configuration is { DutyModeEnum: DutyMode.Regular, OverridePartyValidation: false } && synced && UniversalParty.Length < 4)
-                                MainWindow.ShowPopup("Error", "You must be in a group of 4 to run Regular Duties");
+                                MainWindow.ShowPopup(Loc.T("Error"), Loc.T("You must be in a group of 4 to run Regular Duties"));
                             else if (Plugin.Configuration is { DutyModeEnum: DutyMode.Regular, OverridePartyValidation: false } && synced && !ObjectHelper.PartyValidation())
-                                MainWindow.ShowPopup("Error", "You must have the correct party makeup to run Regular Duties");
+                                MainWindow.ShowPopup(Loc.T("Error"), Loc.T("You must have the correct party makeup to run Regular Duties"));
                             else if (ContentPathsManager.DictionaryPaths.ContainsKey(Plugin.CurrentTerritoryContent?.TerritoryType ?? 0))
                                 Plugin.Run();
                             else
-                                MainWindow.ShowPopup("Error", $"No path was found for {Plugin.CurrentTerritoryContent?.TerritoryType} {Plugin.CurrentTerritoryContent?.Name}");
+                                MainWindow.ShowPopup(Loc.T("Error"), Loc.F("No path was found for {0} {1}", Plugin.CurrentTerritoryContent?.TerritoryType, Plugin.CurrentTerritoryContent?.Name));
                         }
                     }
                     else
@@ -294,13 +294,13 @@ namespace AutoDuty.Windows
                             using (ImRaii.Disabled(Plugin.CurrentTerritoryContent == null))
                             {
                                 ImGui.SameLine(0, 15);
-                                ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize("Times").X * 1.1f.Scale());
+                                ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(Loc.T("Times")).X * 1.1f.Scale());
                                 MainWindow.LoopsConfig();
                                 ImGui.PopItemWidth();
                             }
 
                             ImGui.AlignTextToFramePadding();
-                            ImGui.TextColored(Plugin.Configuration.DutyModeEnum == DutyMode.None ? ImGuiHelper.StateBadColor : ImGuiHelper.StateGoodColor, "Select Duty Mode: ");
+                            ImGui.TextColored(Plugin.Configuration.DutyModeEnum == DutyMode.None ? ImGuiHelper.StateBadColor : ImGuiHelper.StateGoodColor, Loc.T("Select Duty Mode: "));
                             ImGui.SameLine(0);
                             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
                             if (ImGui.BeginCombo("##DutyModeEnum", Plugin.Configuration.DutyModeEnum.ToCustomString()))
@@ -321,30 +321,30 @@ namespace AutoDuty.Windows
                                 if (Plugin.Configuration.DutyModeEnum is DutyMode.Support or DutyMode.Trust)
                                 {
                                     ImGui.AlignTextToFramePadding();
-                                    ImGui.TextColored(Plugin.LevelingModeEnum == LevelingMode.None ? ImGuiHelper.StateBadColor : ImGuiHelper.StateGoodColor, "Select Leveling Mode: ");
+                                    ImGui.TextColored(Plugin.LevelingModeEnum == LevelingMode.None ? ImGuiHelper.StateBadColor : ImGuiHelper.StateGoodColor, Loc.T("Select Leveling Mode: "));
                                     ImGui.SameLine(0);
 
-                                    ImGuiComponents.HelpMarker("Leveling Mode will queue you for the most CONSISTENT dungeon considering your lvl + Ilvl.\n" +
+                                    ImGuiComponents.HelpMarker(Loc.T("Leveling Mode will queue you for the most CONSISTENT dungeon considering your lvl + Ilvl.\n") +
                                                                (Plugin.Configuration.DutyModeEnum != DutyMode.Trust ?
                                                                     string.Empty :
-                                                                    "GROUP will level your trust members equally.\nSOLO will only level them as much as needed") +
-                                                               "\n\nIt will NOT always queue you for the highest level dungeon, it follows our stable dungeon list instead.");
+                                                                    Loc.T("GROUP will level your trust members equally.\nSOLO will only level them as much as needed")) +
+                                                               Loc.T("\n\nIt will NOT always queue you for the highest level dungeon, it follows our stable dungeon list instead."));
                                     ImGui.SameLine(0);
                                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
                                     if (ImGui.BeginCombo("##LevelingModeEnum", Plugin.LevelingModeEnum switch
                                         {
-                                            LevelingMode.None => "None",
-                                            _ => $"{Plugin.LevelingModeEnum.ToCustomString().Replace(Plugin.Configuration.DutyModeEnum.ToString(), null)} Auto".Trim()
+                                            LevelingMode.None => Loc.T("None"),
+                                            _ => Loc.F("{0} Auto", Plugin.LevelingModeEnum.ToCustomString().Replace(Plugin.Configuration.DutyModeEnum.ToString(), null)).Trim()
                                         }))
                                     {
-                                        if (ImGui.Selectable("None", Plugin.LevelingModeEnum == LevelingMode.None))
+                                        if (ImGui.Selectable(Loc.T("None"), Plugin.LevelingModeEnum == LevelingMode.None))
                                         {
                                             Plugin.LevelingModeEnum = LevelingMode.None;
                                             Plugin.Configuration.Save();
                                         }
 
                                         LevelingMode autoLevelMode = (Plugin.Configuration.DutyModeEnum == DutyMode.Support ? LevelingMode.Support : LevelingMode.Trust_Group);
-                                        if (ImGui.Selectable($"{autoLevelMode.ToCustomString().Replace(Plugin.Configuration.DutyModeEnum.ToString(), null)} Auto".Trim(), Plugin.LevelingModeEnum == autoLevelMode))
+                                        if (ImGui.Selectable(Loc.F("{0} Auto", autoLevelMode.ToCustomString().Replace(Plugin.Configuration.DutyModeEnum.ToString(), null)).Trim(), Plugin.LevelingModeEnum == autoLevelMode))
                                         {
                                             Plugin.LevelingModeEnum = autoLevelMode;
                                             Plugin.Configuration.Save();
@@ -353,7 +353,7 @@ namespace AutoDuty.Windows
                                         }
 
                                         if (Plugin.Configuration.DutyModeEnum == DutyMode.Trust)
-                                            if (ImGui.Selectable($"{LevelingMode.Trust_Solo.ToCustomString().Replace(Plugin.Configuration.DutyModeEnum.ToString(), null)} Auto".Trim(), Plugin.LevelingModeEnum == LevelingMode.Trust_Solo))
+                                            if (ImGui.Selectable(Loc.F("{0} Auto", LevelingMode.Trust_Solo.ToCustomString().Replace(Plugin.Configuration.DutyModeEnum.ToString(), null)).Trim(), Plugin.LevelingModeEnum == LevelingMode.Trust_Solo))
                                             {
                                                 Plugin.LevelingModeEnum = LevelingMode.Trust_Solo;
                                                 Plugin.Configuration.Save();
@@ -369,11 +369,11 @@ namespace AutoDuty.Windows
                                 }
 
                                 if (Plugin.Configuration.DutyModeEnum == DutyMode.Support && levelingMode == LevelingMode.Support)
-                                    if (ImGui.Checkbox("Prefer Trust over Support Leveling", ref Plugin.Configuration.PreferTrustOverSupportLeveling))
+                                    if (ImGui.Checkbox(Loc.T("Prefer Trust over Support Leveling"), ref Plugin.Configuration.PreferTrustOverSupportLeveling))
                                         Plugin.Configuration.Save();
 
                                 if (Plugin.Configuration.DutyModeEnum == DutyMode.Squadron)
-                                    if (ImGui.Checkbox("Use lowest members", ref Plugin.Configuration.SquadronAssignLowestMembers))
+                                    if (ImGui.Checkbox(Loc.T("Use lowest members"), ref Plugin.Configuration.SquadronAssignLowestMembers))
                                         Plugin.Configuration.Save();
 
                                 if (Plugin.Configuration.DutyModeEnum == DutyMode.Trust && Player.Available)
@@ -381,7 +381,7 @@ namespace AutoDuty.Windows
                                     ImGui.Separator();
                                     if (DutySelected is { Content.TrustMembers.Count: > 0 })
                                     {
-                                        ImGuiEx.LineCentered(() => ImGuiEx.TextUnderlined("Select your Trust Party"));
+                                        ImGuiEx.LineCentered(() => ImGuiEx.TextUnderlined(Loc.T("Select your Trust Party")));
 
 
                                         TrustHelper.ResetTrustIfInvalid();
@@ -406,7 +406,7 @@ namespace AutoDuty.Windows
                                         if (DutySelected.Content.TrustMembers.Count == 7)
                                             ImGui.NextColumn();
 
-                                        if (ImGui.Button("Refresh", new Vector2(ImGui.GetContentRegionAvail().X, 0)))
+                                        if (ImGui.Button(Loc.T("Refresh"), new Vector2(ImGui.GetContentRegionAvail().X, 0)))
                                         {
                                             if (InventoryHelper.CurrentItemLevel < 370)
                                                 Plugin.LevelingModeEnum = LevelingMode.None;
@@ -420,7 +420,7 @@ namespace AutoDuty.Windows
                                         ImGui.NextColumn();
                                         ImGui.Columns(1);
                                     }
-                                    else if (ImGui.Button("Refresh trust member levels"))
+                                    else if (ImGui.Button(Loc.T("Refresh trust member levels")))
                                     {
                                         if (InventoryHelper.CurrentItemLevel < 370)
                                             Plugin.LevelingModeEnum = LevelingMode.None;
@@ -437,10 +437,10 @@ namespace AutoDuty.Windows
 
                                 DrawSearchBar();
                                 ImGui.SameLine();
-                                if (ImGui.Checkbox("Hide Unavailable Duties", ref Plugin.Configuration.HideUnavailableDuties))
+                                if (ImGui.Checkbox(Loc.T("Hide Unavailable Duties"), ref Plugin.Configuration.HideUnavailableDuties))
                                     Plugin.Configuration.Save();
                                 if (Plugin.Configuration.DutyModeEnum is DutyMode.Regular or DutyMode.Trial or DutyMode.Raid)
-                                    if (ImGuiEx.CheckboxWrapped("Unsynced", ref Plugin.Configuration.Unsynced))
+                                    if (ImGuiEx.CheckboxWrapped(Loc.T("Unsynced"), ref Plugin.Configuration.Unsynced))
                                         Plugin.Configuration.Save();
                             }
 
@@ -459,11 +459,11 @@ namespace AutoDuty.Windows
 
                     if (Player.Job.GetCombatRole() == CombatRole.NonCombat)
                     {
-                        ImGuiEx.TextWrapped(new Vector4(255, 1, 0, 1), "Please switch to a combat job to use AutoDuty.");
+                        ImGuiEx.TextWrapped(new Vector4(255, 1, 0, 1), Loc.T("Please switch to a combat job to use AutoDuty."));
                     }
                     else if (Player.Job == Job.BLU && Plugin.Configuration.DutyModeEnum is not (DutyMode.Regular or DutyMode.Trial or DutyMode.Raid))
                     {
-                        ImGuiEx.TextWrapped(new Vector4(0, 1, 1, 1), "Blue Mage cannot run Trust, Duty Support, Squadron or Variant dungeons. Please switch jobs or select a different category.");
+                        ImGuiEx.TextWrapped(new Vector4(0, 1, 1, 1), Loc.T("Blue Mage cannot run Trust, Duty Support, Squadron or Variant dungeons. Please switch jobs or select a different category."));
                     }
                     else if (VNavmesh_IPCSubscriber.IsEnabled && BossMod_IPCSubscriber.IsEnabled)
                     {
@@ -487,7 +487,7 @@ namespace AutoDuty.Windows
                                         }
                                         else
                                         {
-                                            ImGuiEx.TextWrapped(new Vector4(0, 1, 0, 1), $"Leveling Mode: L{Svc.ClientState.LocalPlayer?.Level ?? 0} (i{ilvl})");
+                                            ImGuiEx.TextWrapped(new Vector4(0, 1, 0, 1), Loc.F("Leveling Mode: L{0} (i{1})", Svc.ClientState.LocalPlayer?.Level ?? 0, ilvl));
                                             foreach ((Content Value, int Index) item in LevelingHelper.LevelingDuties.Select((Value, Index) => (Value, Index)))
                                             {
                                                 if (Plugin.Configuration.DutyModeEnum == DutyMode.Trust && !item.Value.DutyModes.HasFlag(DutyMode.Trust))
@@ -497,7 +497,7 @@ namespace AutoDuty.Windows
                                                     using (ImRaii.Disabled(disabled))
                                                     {
                                                         ImGuiEx.TextWrapped(item.Value == Plugin.CurrentTerritoryContent ? new Vector4(0, 1, 1, 1) : new Vector4(1, 1, 1, 1),
-                                                                            $"L{item.Value.ClassJobLevelRequired} (i{item.Value.ItemLevelRequired}): {item.Value.EnglishName}");
+                                                                            Loc.F("L{0} (i{1}): {2}", item.Value.ClassJobLevelRequired, item.Value.ItemLevelRequired, item.Value.EnglishName));
                                                     }
                                             }
                                         }
@@ -532,7 +532,7 @@ namespace AutoDuty.Windows
                                         else
                                         {
                                             if (PlayerHelper.IsReady)
-                                                ImGuiEx.TextWrapped(new Vector4(0, 1, 0, 1), "Please select one of Support, Trust, Squadron or Regular\nto Populate the Duty List");
+                                                ImGuiEx.TextWrapped(new Vector4(0, 1, 0, 1), Loc.T("Please select one of Support, Trust, Squadron or Regular\nto Populate the Duty List"));
                                         }
                                     }
 
@@ -566,9 +566,9 @@ namespace AutoDuty.Windows
                                             ImGui.PopItemWidth();
                                             ImGui.SameLine();
                                             ImGui.PushItemWidth(115f.Scale());
-                                            if (ImGui.BeginCombo($"##Playlist{i}GearsetSelection", entry.gearset != null ? gearsetModule->GetGearset(entry.gearset.Value)->NameString : "Current Gearset"))
+                                            if (ImGui.BeginCombo($"##Playlist{i}GearsetSelection", entry.gearset != null ? gearsetModule->GetGearset(entry.gearset.Value)->NameString : Loc.T("Current Gearset")))
                                             {
-                                                if (ImGui.Selectable("Current Gearset", entry.gearset == null)) 
+                                                if (ImGui.Selectable(Loc.T("Current Gearset"), entry.gearset == null)) 
                                                     entry.gearset = null;
 
                                                 for (int g = 0; g < gearsetModule->NumGearsets; g++)
@@ -647,7 +647,7 @@ namespace AutoDuty.Windows
                                             ImGui.SameLine();
 
                                             if (entry.DutyMode is DutyMode.Regular or DutyMode.Trial or DutyMode.Raid)
-                                                ImGuiEx.CheckboxWrapped($"Unsynced###Unsync{i}", ref entry.unsynced);
+                                                ImGuiEx.CheckboxWrapped(Loc.F("Unsynced###Unsync{0}", i), ref entry.unsynced);
                                             ImGui.SameLine();
                                             using (ImRaii.Disabled(i <= 0))
                                             {
@@ -683,14 +683,14 @@ namespace AutoDuty.Windows
                                     }
                             }
                         else
-                            ImGuiEx.TextWrapped(new Vector4(0, 1, 0, 1), "Busy...");
+                            ImGuiEx.TextWrapped(new Vector4(0, 1, 0, 1), Loc.T("Busy..."));
                     }
                     else
                     {
                         if (!VNavmesh_IPCSubscriber.IsEnabled)
-                            ImGuiEx.TextWrapped(new Vector4(255, 0, 0, 1), "AutoDuty requires vnavmesh plugin to be installed and loaded for proper navigation and movement. Please add 3rd party repo:\nhttps://puni.sh/api/repository/veyn");
+                            ImGuiEx.TextWrapped(new Vector4(255, 0, 0, 1), Loc.T("AutoDuty requires vnavmesh plugin to be installed and loaded for proper navigation and movement. Please add 3rd party repo:\nhttps://puni.sh/api/repository/veyn"));
                         if (!BossMod_IPCSubscriber.IsEnabled)
-                            ImGuiEx.TextWrapped(new Vector4(255, 0, 0, 1), "AutoDuty requires BossMod plugin to be installed and loaded for proper mechanic handling. Please add 3rd party repo:\nhttps://puni.sh/api/repository/veyn");
+                            ImGuiEx.TextWrapped(new Vector4(255, 0, 0, 1), Loc.T("AutoDuty requires BossMod plugin to be installed and loaded for proper mechanic handling. Please add 3rd party repo:\nhttps://puni.sh/api/repository/veyn"));
                     }
                     ImGui.EndListBox();
                 }

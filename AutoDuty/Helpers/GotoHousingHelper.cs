@@ -114,7 +114,7 @@ namespace AutoDuty.Helpers
             if (GotoHelper.State == ActionState.Running)
                 return;
 
-            Plugin.Action = $"Retiring to {_whichHousing}";
+            Plugin.Action = Loc.F("Retiring to {0}", _whichHousing);
 
             if (InPrivateHouse(_whichHousing))
             {

@@ -107,7 +107,7 @@ namespace AutoDuty.Helpers
                 SchedulerHelper.ScheduleAction($"Helper_{this.Name}_TimeOut", this.Stop, this.TimeOut);
 
             if (this.DisplayName != string.Empty)
-                Plugin.Action = this.DisplayName;
+                Plugin.Action = Loc.T(this.DisplayName);
             Svc.Framework.Update += this.HelperUpdate;
         }
 

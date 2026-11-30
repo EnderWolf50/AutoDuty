@@ -78,7 +78,7 @@ namespace AutoDuty.Helpers
                     }
                     catch (Exception ex)
                     {
-                        Svc.Chat.PrintError($"Unable to determine Dalamud staging due to file being config being unreadable.");
+                        Svc.Chat.PrintError(Loc.T("Unable to determine Dalamud staging due to file being config being unreadable."));
                         Svc.Log.Error(ex.ToString());
                         stagingChecked = true;
                         isStaging = false;

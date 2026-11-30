@@ -80,7 +80,7 @@ namespace AutoDuty.Helpers
             if (GotoHelper.State == ActionState.Running)
                 return;
 
-            Plugin.Action = "Repairing";
+            Plugin.Action = Loc.T("Repairing");
 
             if (Plugin.Configuration.AutoRepairSelf)
             {

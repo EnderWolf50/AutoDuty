@@ -105,7 +105,7 @@ namespace AutoDuty.Helpers
 
             EzThrottler.Throttle("Goto", 50);
 
-            Plugin.Action = $"Going to {TerritoryName.GetTerritoryName(_territoryType)}{(_moveLocations.Count > 0 ? $" at {_moveLocations[^1]}" : "")}";
+            Plugin.Action = Loc.F("Going to {0}{1}", TerritoryName.GetTerritoryName(_territoryType), (_moveLocations.Count > 0 ? Loc.F(" at {0}", _moveLocations[^1]) : ""));
 
             if (Svc.ClientState.LocalPlayer == null)
                 return;

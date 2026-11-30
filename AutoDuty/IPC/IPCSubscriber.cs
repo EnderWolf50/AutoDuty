@@ -757,11 +757,11 @@ namespace AutoDuty.IPC
         {
             return type switch
             {
-                TargetHostileType.AllTargetsCanAttack => "All Targets Can Attack aka Tank/Autoduty Mode",
-                TargetHostileType.TargetsHaveTarget => "Targets Have A Target",
-                TargetHostileType.AllTargetsWhenSoloInDuty => "All Targets When Solo In Duty",
-                TargetHostileType.AllTargetsWhenSolo => "All Targets When Solo",
-                _ => "Unknown Target Type"
+                TargetHostileType.AllTargetsCanAttack => Loc.T("All Targets Can Attack aka Tank/Autoduty Mode"),
+                TargetHostileType.TargetsHaveTarget => Loc.T("Targets Have A Target"),
+                TargetHostileType.AllTargetsWhenSoloInDuty => Loc.T("All Targets When Solo In Duty"),
+                TargetHostileType.AllTargetsWhenSolo => Loc.T("All Targets When Solo"),
+                _ => Loc.T("Unknown Target Type")
             };
         }
 

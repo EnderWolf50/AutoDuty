@@ -236,6 +236,7 @@ public sealed class AutoDuty : IDalamudPlugin
         try
         {
             Plugin = this;
+            Loc.Init(PluginInterface);
             ECommonsMain.Init(PluginInterface, Plugin, Module.DalamudReflector, Module.ObjectFunctions);
             PictoService.Initialize(PluginInterface);
 
@@ -450,7 +451,7 @@ public sealed class AutoDuty : IDalamudPlugin
             Svc.Commands.AddHandler("/ad", new CommandInfo(this.OnCommand));
             Svc.Commands.AddHandler(CommandName, new CommandInfo(this.OnCommand)
                                                  {
-                                                     HelpMessage = string.Join("\n", this.commands.Select(tuple => $"/autoduty or /ad {string.Join(" / ", tuple.Item1)} -> {tuple.Item2}"))
+                                                     HelpMessage = string.Join("\n", this.commands.Select(tuple => Loc.F("/autoduty or /ad {0} -> {1}", string.Join(" / ", tuple.Item1), Loc.T(tuple.Item2))))
                                                  });
 
 
@@ -790,11 +791,11 @@ public sealed class AutoDuty : IDalamudPlugin
                 this.taskManager.Enqueue(() => PlayerHelper.IsReady,                                                        "Loop-WaitPlayerReady", new TaskManagerConfiguration(int.MaxValue));
                 if (this.Configuration.EnableBetweenLoopActions)
                 {
-                    this.taskManager.Enqueue(() => { this.Action = $"Waiting {this.Configuration.WaitTimeBeforeAfterLoopActions}s"; },                                    "Loop-WaitTimeBeforeAfterLoopActionsActionSet");
+                    this.taskManager.Enqueue(() => { this.Action = Loc.F("Waiting {0}s", this.Configuration.WaitTimeBeforeAfterLoopActions); },                                    "Loop-WaitTimeBeforeAfterLoopActionsActionSet");
                     this.taskManager.Enqueue(() => EzThrottler.Throttle("Loop-WaitTimeBeforeAfterLoopActions", this.Configuration.WaitTimeBeforeAfterLoopActions * 1000), "Loop-WaitTimeBeforeAfterLoopActionsThrottle");
                     this.taskManager.Enqueue(() => EzThrottler.Check("Loop-WaitTimeBeforeAfterLoopActions"), "Loop-WaitTimeBeforeAfterLoopActionsCheck",
                                              new TaskManagerConfiguration(this.Configuration.WaitTimeBeforeAfterLoopActions * 1000));
-                    this.taskManager.Enqueue(() => { this.Action = $"After Loop Actions"; }, "Loop-AfterLoopActionsSetAction");
+                    this.taskManager.Enqueue(() => { this.Action = Loc.T("After Loop Actions"); }, "Loop-AfterLoopActionsSetAction");
                 }
 
                 this.TrustLeveling();
@@ -1183,7 +1184,7 @@ public sealed class AutoDuty : IDalamudPlugin
                                                                                                 this.CurrentLoop ++;
                                                                                             }
                                                                                         }, "Loop-IncrementCurrentLoop");
-                                                               this.taskManager.Enqueue(() => { this.Action = $"Looping: {this.CurrentTerritoryContent.Name} {this.CurrentLoop} of {this.Configuration.LoopTimes}"; }, "Loop-SetAction");
+                                                               this.taskManager.Enqueue(() => { this.Action = Loc.F("Looping: {0} {1} of {2}", this.CurrentTerritoryContent.Name, this.CurrentLoop, this.Configuration.LoopTimes); }, "Loop-SetAction");
                                                                this.taskManager.Enqueue(() => Svc.ClientState.TerritoryType == this.CurrentTerritoryContent.TerritoryType, "Loop-WaitCorrectTerritory",
                                                                                         new TaskManagerConfiguration(int.MaxValue));
                                                                this.taskManager.Enqueue(() => PlayerHelper.IsValid,                 "Loop-WaitPlayerValid", new TaskManagerConfiguration(int.MaxValue));
@@ -1578,7 +1579,7 @@ public sealed class AutoDuty : IDalamudPlugin
         if (!EzThrottler.Throttle("CombatCheck", 250) || !PlayerHelper.IsReady || this.Indexer == -1 || this.Indexer >= this.Actions.Count || this.PathAction == null)
             return;
 
-        this.Action = $"Waiting For Combat";
+        this.Action = Loc.T("Waiting For Combat");
 
         
         if (ReflectionHelper.Avarice_Reflection.PositionalChanged(out Positional positional))
@@ -1679,7 +1680,7 @@ public sealed class AutoDuty : IDalamudPlugin
         {
             this.CurrentTerritoryContent = null;
             this.PathFile                = "";
-            MainWindow.ShowPopup("Error", "Unable to load content for Territory");
+            MainWindow.ShowPopup(Loc.T("Error"), Loc.T("Unable to load content for Territory"));
             return;
         }
         //MainWindow.OpenTab("Mini");
@@ -2111,6 +2112,7 @@ public sealed class AutoDuty : IDalamudPlugin
         FileHelper.FileWatcher.Dispose();
         this.WindowSystem.RemoveAllWindows();
         ECommonsMain.Dispose();
+        Loc.Dispose();
         this.MainWindow.Dispose();
         this.OverrideCamera.Dispose();
         Svc.ClientState.TerritoryChanged -= this.ClientState_TerritoryChanged;

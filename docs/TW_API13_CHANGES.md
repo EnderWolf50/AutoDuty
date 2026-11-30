@@ -11,7 +11,7 @@
 
 ## Changes
 
-None. The branch is the upstream base unchanged.
+- Traditional Chinese (Taiwan) interface localization: added `AutoDuty/Loc.cs` and `AutoDuty/Localization/zh-TW.json` (561 catalog entries, embedded in `AutoDuty.csproj`), recorded the string audit in `docs/zh-TW-inventory.tsv`, and wrapped the player-facing strings (windows, tabs, tooltips, popups, the overlay action text, `/autoduty` help) with `Loc.T`/`Loc.F`. `Loc.Init` runs first in the `AutoDuty` constructor and `Loc.Dispose` in `Dispose`; Chinese shows only while Dalamud's `UiLanguage` is `tw`. Strings that flow through a field are translated where they are shown: command descriptions in the `HelpMessage`, helper `DisplayName`s in `ActiveHelperBase`, the `ActionsList` argument hints and descriptions in `BuildTab`, `_addActionButton`, and the main window tab names (label `Loc.T(name)###name`, so the tab ID stays the English name). Path step names, command keywords, path JSON values and profile names stay English. Hard-coded: `Description` in `AutoDuty/AutoDuty.json`; `Punchline` is the plugin name and stays.
 
 ## Build and package
 
@@ -39,6 +39,8 @@ Earlier deployed copy (manifest file dated 2026-08-06; not redeployed on 2026-11
 Confirmed in game: Not recorded.
 
 Pending: plugin load in the Taiwan client.
+
+Pending, localization: with Dalamud language `tw`, open `/autoduty` and check the Main, Build, Paths, Config, Info and Logs tabs, the overlay action text while a helper runs, and `/xlhelp` for `/autoduty` show Traditional Chinese; then switch Dalamud to English and check they revert to English (the `/autoduty` help text keeps the language it had at load).
 
 ## Rebase policy
 

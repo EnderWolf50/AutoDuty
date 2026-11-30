@@ -37,7 +37,7 @@ public class MainWindow : Window, IDisposable
                                };
 
         this.TitleBarButtons.Add(new TitleBarButton { Icon        = FontAwesomeIcon.Cog, IconOffset                         = new Vector2(1, 1), Click          = _ => OpenTab("Config") });
-        this.TitleBarButtons.Add(new TitleBarButton { ShowTooltip = () => ImGui.SetTooltip("Support erdelf on Ko-fi"), Icon = FontAwesomeIcon.Heart, IconOffset = new Vector2(1, 1), Click = _ => GenericHelpers.ShellStart("https://ko-fi.com/erdelf") });
+        this.TitleBarButtons.Add(new TitleBarButton { ShowTooltip = () => ImGui.SetTooltip(Loc.T("Support erdelf on Ko-fi")), Icon = FontAwesomeIcon.Heart, IconOffset = new Vector2(1, 1), Click = _ => GenericHelpers.ShellStart("https://ko-fi.com/erdelf") });
     }
 
     internal static void SetCurrentTabName(string tabName)
@@ -68,8 +68,8 @@ public class MainWindow : Window, IDisposable
     {
         using ImRaii.IEndObject _ = ImRaii.Disabled(ConfigurationMain.Instance.MultiBox && !ConfigurationMain.Instance.host);
 
-        if ((Plugin.Configuration.UseSliderInputs  && ImGui.SliderInt("Times", ref Plugin.Configuration.LoopTimes, 0, 100)) || 
-            (!Plugin.Configuration.UseSliderInputs && ImGui.InputInt("Times", ref Plugin.Configuration.LoopTimes, 1)))
+        if ((Plugin.Configuration.UseSliderInputs  && ImGui.SliderInt(Loc.T("Times"), ref Plugin.Configuration.LoopTimes, 0, 100)) || 
+            (!Plugin.Configuration.UseSliderInputs && ImGui.InputInt(Loc.T("Times"), ref Plugin.Configuration.LoopTimes, 1)))
         {
             if (Plugin.Configuration.AutoDutyModeEnum == AutoDutyMode.Playlist)
                 if (Plugin.PlaylistCurrentEntry != null)
@@ -83,7 +83,7 @@ public class MainWindow : Window, IDisposable
     {
         using (ImRaii.Disabled(!Plugin.States.HasFlag(PluginState.Looping) && !Plugin.States.HasFlag(PluginState.Navigating) && RepairHelper.State != ActionState.Running && GotoHelper.State != ActionState.Running && GotoInnHelper.State != ActionState.Running && GotoBarracksHelper.State != ActionState.Running && GCTurninHelper.State != ActionState.Running && ExtractHelper.State != ActionState.Running && DesynthHelper.State != ActionState.Running))
         {
-            if (ImGui.Button($"Stop###Stop2"))
+            if (ImGui.Button(Loc.T("Stop###Stop2")))
             {
                 StopAndReset();
                 return;
@@ -95,7 +95,7 @@ public class MainWindow : Window, IDisposable
         {
             if (Plugin.Stage == Stage.Paused)
             {
-                if (ImGui.Button("Resume"))
+                if (ImGui.Button(Loc.T("Resume")))
                 {
                     Plugin.taskManager.StepMode = false;
                     Plugin.Stage = Plugin.PreviousStage;
@@ -104,7 +104,7 @@ public class MainWindow : Window, IDisposable
             }
             else
             {
-                if (ImGui.Button("Pause")) Plugin.Stage = Stage.Paused;
+                if (ImGui.Button(Loc.T("Pause"))) Plugin.Stage = Stage.Paused;
             }
         }
     }
@@ -119,7 +119,7 @@ public class MainWindow : Window, IDisposable
     {
         if(Plugin.States.HasFlag(PluginState.Other))
         {
-            if(ImGui.Button("Stop###Stop1"))
+            if(ImGui.Button(Loc.T("Stop###Stop1")))
                 StopAndReset();
             ImGui.SameLine(0,5);
         }
@@ -130,7 +130,7 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("Goto"))
+                    if (ImGui.Button(Loc.T("Goto")))
                     {
                         ImGui.OpenPopup("GotoPopup");
                     }   
@@ -139,16 +139,16 @@ public class MainWindow : Window, IDisposable
 
             if (ImGui.BeginPopup("GotoPopup"))
             {
-                if (ImGui.Selectable("Barracks")) GotoBarracksHelper.Invoke();
-                if (ImGui.Selectable("Inn")) GotoInnHelper.Invoke();
-                if (ImGui.Selectable("GCSupply")) GotoHelper.Invoke(PlayerHelper.GetGrandCompanyTerritoryType(PlayerHelper.GetGrandCompany()), [GCTurninHelper.GCSupplyLocation], 0.25f, 3f);
-                if (ImGui.Selectable("Flag Marker")) MapHelper.MoveToMapMarker();
-                if (ImGui.Selectable("Summoning Bell")) SummoningBellHelper.Invoke(Plugin.Configuration.PreferredSummoningBellEnum);
-                if (ImGui.Selectable("Apartment")) GotoHousingHelper.Invoke(Housing.Apartment);
-                if (ImGui.Selectable("Personal Home")) GotoHousingHelper.Invoke(Housing.Personal_Home);
-                if (ImGui.Selectable("FC Estate")) GotoHousingHelper.Invoke(Housing.FC_Estate);
+                if (ImGui.Selectable(Loc.T("Barracks"))) GotoBarracksHelper.Invoke();
+                if (ImGui.Selectable(Loc.T("Inn"))) GotoInnHelper.Invoke();
+                if (ImGui.Selectable(Loc.T("GCSupply"))) GotoHelper.Invoke(PlayerHelper.GetGrandCompanyTerritoryType(PlayerHelper.GetGrandCompany()), [GCTurninHelper.GCSupplyLocation], 0.25f, 3f);
+                if (ImGui.Selectable(Loc.T("Flag Marker"))) MapHelper.MoveToMapMarker();
+                if (ImGui.Selectable(Loc.T("Summoning Bell"))) SummoningBellHelper.Invoke(Plugin.Configuration.PreferredSummoningBellEnum);
+                if (ImGui.Selectable(Loc.T("Apartment"))) GotoHousingHelper.Invoke(Housing.Apartment);
+                if (ImGui.Selectable(Loc.T("Personal Home"))) GotoHousingHelper.Invoke(Housing.Personal_Home);
+                if (ImGui.Selectable(Loc.T("FC Estate"))) GotoHousingHelper.Invoke(Housing.FC_Estate);
 
-                if (ImGui.Selectable("Triple Triad Trader")) GotoHelper.Invoke(TripleTriadCardSellHelper.GoldSaucerTerritoryType, TripleTriadCardSellHelper.TripleTriadCardVendorLocation);
+                if (ImGui.Selectable(Loc.T("Triple Triad Trader"))) GotoHelper.Invoke(TripleTriadCardSellHelper.GoldSaucerTerritoryType, TripleTriadCardSellHelper.TripleTriadCardVendorLocation);
                 ImGui.EndPopup();
             }
 
@@ -159,17 +159,17 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("TurnIn"))
+                    if (ImGui.Button(Loc.T("TurnIn")))
                     {
                         if (AutoRetainer_IPCSubscriber.IsEnabled)
                             GCTurninHelper.Invoke();
                         else
-                            ShowPopup("Missing Plugin", "GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json");
+                            ShowPopup(Loc.T("Missing Plugin"), Loc.T("GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json"));
                     }
                     if (AutoRetainer_IPCSubscriber.IsEnabled)
-                        ToolTip("Click to Goto GC Turnin and Invoke AutoRetainer's GC Turnin");
+                        ToolTip(Loc.T("Click to Goto GC Turnin and Invoke AutoRetainer's GC Turnin"));
                     else
-                        ToolTip("GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json");
+                        ToolTip(Loc.T("GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json"));
                 }
             }
             ImGui.SameLine(0, 5);
@@ -177,9 +177,9 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("Desynth"))
+                    if (ImGui.Button(Loc.T("Desynth")))
                         DesynthHelper.Invoke();
-                    ToolTip("Click to Desynth all Items in Inventory");
+                    ToolTip(Loc.T("Click to Desynth all Items in Inventory"));
                     
                 }
             }
@@ -188,17 +188,17 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("Extract"))
+                    if (ImGui.Button(Loc.T("Extract")))
                     {
                         if (QuestManager.IsQuestComplete(66174))
                             ExtractHelper.Invoke();
                         else
-                            ShowPopup("Missing Quest Completion", "Materia Extraction requires having completed quest: Forging the Spirit");
+                            ShowPopup(Loc.T("Missing Quest Completion"), Loc.T("Materia Extraction requires having completed quest: Forging the Spirit"));
                     }
                     if (QuestManager.IsQuestComplete(66174))
-                        ToolTip("Click to Extract Materia");
+                        ToolTip(Loc.T("Click to Extract Materia"));
                     else
-                        ToolTip("Materia Extraction requires having completed quest: Forging the Spirit");
+                        ToolTip(Loc.T("Materia Extraction requires having completed quest: Forging the Spirit"));
                 }
             }
             
@@ -207,7 +207,7 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("Repair"))
+                    if (ImGui.Button(Loc.T("Repair")))
                     {
                         if (InventoryHelper.CanRepair(100))
                             RepairHelper.Invoke();
@@ -215,7 +215,7 @@ public class MainWindow : Window, IDisposable
                             //ShowPopup("", "");
                     }
                     //if ()
-                        ToolTip("Click to Repair");
+                        ToolTip(Loc.T("Click to Repair"));
                     //else
                         //ToolTip("");
                     
@@ -226,7 +226,7 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("Equip"))
+                    if (ImGui.Button(Loc.T("Equip")))
                     {
                         AutoEquipHelper.Invoke();
                         //else
@@ -234,7 +234,7 @@ public class MainWindow : Window, IDisposable
                     }
 
                     //if ()
-                    ToolTip("Click to Equip Gear");
+                    ToolTip(Loc.T("Click to Equip Gear"));
                     //else
                     //ToolTip("");
                 }
@@ -245,9 +245,9 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("Coffers")) 
+                    if (ImGui.Button(Loc.T("Coffers"))) 
                         CofferHelper.Invoke();
-                    ToolTip("Click to open coffers");
+                    ToolTip(Loc.T("Click to open coffers"));
                 }
             }
             ImGui.SameLine(0, 5);
@@ -256,7 +256,7 @@ public class MainWindow : Window, IDisposable
             {
                 using (ImRaii.Disabled(Plugin.States.HasFlag(PluginState.Other)))
                 {
-                    if (ImGui.Button("Triple Triad"))
+                    if (ImGui.Button(Loc.T("Triple Triad")))
                         ImGui.OpenPopup("TTPopup");
                     
                 }
@@ -264,9 +264,9 @@ public class MainWindow : Window, IDisposable
 
             if (ImGui.BeginPopup("TTPopup"))
             {
-                if (ImGui.Selectable("Register TT Cards"))
+                if (ImGui.Selectable(Loc.T("Register TT Cards")))
                     TripleTriadCardUseHelper.Invoke();
-                if (ImGui.Selectable("Sell TT Cards")) 
+                if (ImGui.Selectable(Loc.T("Sell TT Cards"))) 
                     TripleTriadCardSellHelper.Invoke();
                 ImGui.EndPopup();
             }
@@ -307,7 +307,7 @@ public class MainWindow : Window, IDisposable
         {
             ImGuiEx.TextCentered(_popupText);
             ImGui.Spacing();
-            if (ImGuiHelper.CenteredButton("OK", .5f, 15))
+            if (ImGuiHelper.CenteredButton(Loc.T("OK"), .5f, 15))
             {
                 _showPopup = false;
                 ImGui.CloseCurrentPopup();
@@ -361,7 +361,7 @@ public class MainWindow : Window, IDisposable
             if (x.color != null) 
                 ImGui.PushStyleColor(ImGuiCol.Tab, x.color.Value);
             
-            if ((valid || x.name == "Info") && ImGui.BeginTabItem(x.name, openTabName == x.name ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None))
+            if ((valid || x.name == "Info") && ImGui.BeginTabItem($"{Loc.T(x.name)}###{x.name}", openTabName == x.name ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None))
             {
                 if (x.color != null) 
                     ImGui.PopStyleColor();
@@ -371,7 +371,7 @@ public class MainWindow : Window, IDisposable
                 if(!valid)
                 {
                     ImGui.NewLine();
-                    ImGui.TextColored(EzColor.Red, "You need to do the basic setup below. Enjoy");
+                    ImGui.TextColored(EzColor.Red, Loc.T("You need to do the basic setup below. Enjoy"));
                 }
 
                 x.function();
@@ -409,10 +409,10 @@ public class MainWindow : Window, IDisposable
 
         if(DalamudInfoHelper.IsOnStaging())
         {
-            ImGui.TextColored(GradientColor.Get(ImGuiHelper.ExperimentalColor, ImGuiHelper.ExperimentalColor2, 500), "NOT SUPPORTED ON STAGING.");
-            ImGui.Text("Please type in \"/xlbranch\" and pick Release, then restart the game.");
+            ImGui.TextColored(GradientColor.Get(ImGuiHelper.ExperimentalColor, ImGuiHelper.ExperimentalColor2, 500), Loc.T("NOT SUPPORTED ON STAGING."));
+            ImGui.Text(Loc.T("Please type in \"/xlbranch\" and pick Release, then restart the game."));
 
-            if (!ImGui.CollapsingHeader("Use despite staging. Support will not be given##stagingHeader"))
+            if (!ImGui.CollapsingHeader(Loc.T("Use despite staging. Support will not be given##stagingHeader")))
                 return;
         }
 

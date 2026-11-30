@@ -276,7 +276,7 @@ namespace AutoDuty.Managers
 
         public unsafe void Jump(PathAction action)
         {
-            Plugin.Action = $"Jumping";
+            Plugin.Action = Loc.T("Jumping");
 
             if (int.TryParse(action.Arguments[0], out int wait) && wait > 0)
             {
@@ -297,7 +297,7 @@ namespace AutoDuty.Managers
 
         public unsafe void JumpTo(PathAction action)
         {
-            Plugin.Action = $"Jumping To {action.Arguments[0]}";
+            Plugin.Action = Loc.F("Jumping To {0}", action.Arguments[0]);
             if (!action.Arguments[0].TryGetVector3(out Vector3 position))
                 return;
             int wait = 100;
@@ -326,7 +326,7 @@ namespace AutoDuty.Managers
         {
             if (!Player.Available)
                 return;
-            Plugin.Action = $"AutoMove For {action.Arguments[0]}";
+            Plugin.Action = Loc.F("AutoMove For {0}", action.Arguments[0]);
             uint movementMode = Svc.GameConfig.UiControl.TryGetUInt("MoveMode", out uint mode) ? mode : 0;
             _taskManager.Enqueue(() => { if (movementMode == 1) Svc.GameConfig.UiControl.Set("MoveMode", 0); }, "AutoMove-MoveMode");
             _taskManager.Enqueue(() => Chat.ExecuteCommand("/automove on"), "AutoMove-On");

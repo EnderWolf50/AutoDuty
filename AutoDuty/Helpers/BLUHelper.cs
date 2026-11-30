@@ -34,7 +34,7 @@ namespace AutoDuty.Helpers
                     AozActionTransient aozActionTransient = AozActionsData.GetRow(aozAction.RowId);
                     if (aozActionTransient.Number != 0)
                     {
-                        BLUSpell spell = new(aozAction.RowId, aozActionTransient.Number, aozAction.Action.Value.Name.GetText() ?? "No name", aozAction.Action.Value.UnlockLink.RowId, aozAction.Action.Value.RowId);
+                        BLUSpell spell = new(aozAction.RowId, aozActionTransient.Number, aozAction.Action.Value.Name.GetText() ?? Loc.T("No name"), aozAction.Action.Value.UnlockLink.RowId, aozAction.Action.Value.RowId);
                         spellsById[spell.ID] = spell;
                         spellsByEntry[spell.Entry] = spell;
                         spells.Add(spell);

@@ -106,7 +106,7 @@ namespace AutoDuty.Helpers
                             // /ad cfg CustomCommandsTermination add "/test"
 
                             if (valueList.IsFixedSize)
-                                PrintError("Can't use add on fixed size configs");
+                                PrintError(Loc.T("Can't use add on fixed size configs"));
 
                             foreach (string t in configValues[1..])
                             {
@@ -122,7 +122,7 @@ namespace AutoDuty.Helpers
                             // /ad cfg CustomCommandsTermination del 2 1
 
                             if (valueList.IsFixedSize)
-                                PrintError("Can't use delete on fixed size configs");
+                                PrintError(Loc.T("Can't use delete on fixed size configs"));
 
                             for (int i = 1; i < configValues.Length; i++)
                             {
@@ -137,7 +137,7 @@ namespace AutoDuty.Helpers
                             // /ad cfg CustomCommandsTermination delEntry /test
 
                             if (valueList.IsFixedSize)
-                                PrintError("Can't use delete on fixed size configs");
+                                PrintError(Loc.T("Can't use delete on fixed size configs"));
 
                             for (int i = 1; i < configValues.Length; i++)
                             {
@@ -154,7 +154,7 @@ namespace AutoDuty.Helpers
                         case "insert":
                             // /ad cfg CustomCommandsTermination insert 1 "/test 1" "/test 2"
                             if (valueList.IsFixedSize)
-                                PrintError("Can't use insert on fixed size configs");
+                                PrintError(Loc.T("Can't use insert on fixed size configs"));
 
                             if (int.TryParse(configValues[1], out int insertIndex))
                                 for (int i = 2; i < configValues.Length; i++)

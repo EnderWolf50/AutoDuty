@@ -28,7 +28,7 @@ namespace AutoDuty.Managers
                 return;
             }
             _taskManager.Enqueue(() => Svc.Log.Info($"Queueing Squadron: {content.Name}"), "RegisterSquadron");
-            _taskManager.Enqueue(() => Plugin.Action = $"Queueing Squadron: {content.Name}", "RegisterSquadron");
+            _taskManager.Enqueue(() => Plugin.Action = Loc.F("Queueing Squadron: {0}", content.Name), "RegisterSquadron");
 
             AtkUnitBase* captureAddon = null;
 

@@ -84,7 +84,7 @@ namespace AutoDuty.Helpers
             if (GotoHelper.State == ActionState.Running)
                 //DebugLog("Goto Running");
                 return;
-            Plugin.Action = "GC Turning In";
+            Plugin.Action = Loc.T("GC Turning In");
 
             if (GotoHelper.State != ActionState.Running && Svc.ClientState.TerritoryType != PlayerHelper.GetGrandCompanyTerritoryType(PlayerHelper.GetGrandCompany()))
             {

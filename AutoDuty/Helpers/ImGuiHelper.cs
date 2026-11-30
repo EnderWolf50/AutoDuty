@@ -144,7 +144,7 @@ namespace AutoDuty.Helpers
 
                                                   if(inline)
                                                       ImGui.SameLine();
-                                                  ImGui.Text($"{(inline ? "| " : "\t")}powered by ");
+                                                  ImGui.Text(Loc.F("{0}powered by ", (inline ? "| " : "\t")));
                                                   ImGui.SameLine(0, 1);
                                                   ImGui.TextColored(LinkColor, plugin.GetExternalPluginName());
                                               }, true);
@@ -164,12 +164,12 @@ namespace AutoDuty.Helpers
                                                   ImGui.AlignTextToFramePadding();
                                                   if (inline)
                                                       ImGui.SameLine();
-                                                  ImGui.Text(message ?? $"{(inline ? "| " : "\t")} requires ");
+                                                  ImGui.Text(message ?? Loc.F("{0} requires ", (inline ? "| " : "\t")));
                                                   ImGui.SameLine(0,1);
                                                   ImGui.TextColored(LinkColor, plugin.GetExternalPluginName());
 
                                                   ImGui.SameLine(0, 5);
-                                                  if (ImGui.Button($"Install##InstallExternalPlugin_{plugin}_{id}"))
+                                                  if (ImGui.Button(Loc.F("Install##InstallExternalPlugin_{0}_{1}", plugin, id)))
                                                       PluginInstaller.InstallPlugin(plugin);
                                               }, true);
             }

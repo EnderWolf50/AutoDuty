@@ -97,7 +97,7 @@ namespace AutoDuty.Helpers
             if (GotoHelper.State == ActionState.Running)
                 return;
 
-            Plugin.Action = "Retiring to Inn";
+            Plugin.Action = Loc.T("Retiring to Inn");
 
             if (Svc.ClientState.TerritoryType == InnTerritoryType(_whichGrandCompany))
             {

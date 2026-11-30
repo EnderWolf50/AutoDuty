@@ -50,7 +50,7 @@ namespace AutoDuty.Data
             if (pathAction.Conditions.Count != 0)
             {
                 results.Add((v4, " | "));
-                results.Add((new Vector4(1, 165 / 255f, 0, 1), "Conditions"));
+                results.Add((new Vector4(1, 165 / 255f, 0, 1), Loc.T("Conditions")));
             }
             return results;
         }
@@ -125,24 +125,24 @@ namespace AutoDuty.Data
         {
             return value switch
             {
-                Sounds.None => "None",
-                Sounds.Sound01 => "Sound Effect 1",
-                Sounds.Sound02 => "Sound Effect 2",
-                Sounds.Sound03 => "Sound Effect 3",
-                Sounds.Sound04 => "Sound Effect 4",
-                Sounds.Sound05 => "Sound Effect 5",
-                Sounds.Sound06 => "Sound Effect 6",
-                Sounds.Sound07 => "Sound Effect 7",
-                Sounds.Sound08 => "Sound Effect 8",
-                Sounds.Sound09 => "Sound Effect 9",
-                Sounds.Sound10 => "Sound Effect 10",
-                Sounds.Sound11 => "Sound Effect 11",
-                Sounds.Sound12 => "Sound Effect 12",
-                Sounds.Sound13 => "Sound Effect 13",
-                Sounds.Sound14 => "Sound Effect 14",
-                Sounds.Sound15 => "Sound Effect 15",
-                Sounds.Sound16 => "Sound Effect 16",
-                _ => "Unknown",
+                Sounds.None => Loc.T("None"),
+                Sounds.Sound01 => Loc.T("Sound Effect 1"),
+                Sounds.Sound02 => Loc.T("Sound Effect 2"),
+                Sounds.Sound03 => Loc.T("Sound Effect 3"),
+                Sounds.Sound04 => Loc.T("Sound Effect 4"),
+                Sounds.Sound05 => Loc.T("Sound Effect 5"),
+                Sounds.Sound06 => Loc.T("Sound Effect 6"),
+                Sounds.Sound07 => Loc.T("Sound Effect 7"),
+                Sounds.Sound08 => Loc.T("Sound Effect 8"),
+                Sounds.Sound09 => Loc.T("Sound Effect 9"),
+                Sounds.Sound10 => Loc.T("Sound Effect 10"),
+                Sounds.Sound11 => Loc.T("Sound Effect 11"),
+                Sounds.Sound12 => Loc.T("Sound Effect 12"),
+                Sounds.Sound13 => Loc.T("Sound Effect 13"),
+                Sounds.Sound14 => Loc.T("Sound Effect 14"),
+                Sounds.Sound15 => Loc.T("Sound Effect 15"),
+                Sounds.Sound16 => Loc.T("Sound Effect 16"),
+                _ => Loc.T("Unknown"),
             };
         }
 

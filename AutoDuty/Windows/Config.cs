@@ -179,7 +179,7 @@ public class ConfigurationMain
                 if(stepBlock)
                     if (Instance.host)
                     {
-                        Plugin.Action = "Waiting for clients";
+                        Plugin.Action = Loc.T("Waiting for clients");
                         Server.CheckStepProgress();
                     }
                     else
@@ -747,7 +747,7 @@ public class ConfigurationMain
                     DebugLog("Client not connected, cannot send step completed.");
                     return;
                 }
-                Plugin.Action = "Waiting for others";
+                Plugin.Action = Loc.T("Waiting for others");
                 clientSS.WriteString(STEP_COMPLETED);
                 DebugLog("Step completed sent to server.");
             }
@@ -1510,13 +1510,13 @@ public static class ConfigTab
 
     public static void BuildManuals()
     {
-        ConsumableItems.Add(new ConsumableItem { StatusId = 1086, ItemId = 14945, Name = "Squadron Enlistment Manual", CanBeHq = false });
-        ConsumableItems.Add(new ConsumableItem { StatusId = 1080, ItemId = 14948, Name = "Squadron Battle Manual", CanBeHq = false });
-        ConsumableItems.Add(new ConsumableItem { StatusId = 1081, ItemId = 14949, Name = "Squadron Survival Manual", CanBeHq = false });
-        ConsumableItems.Add(new ConsumableItem { StatusId = 1082, ItemId = 14950, Name = "Squadron Engineering Manual", CanBeHq = false });
-        ConsumableItems.Add(new ConsumableItem { StatusId = 1083, ItemId = 14951, Name = "Squadron Spiritbonding Manual", CanBeHq = false });
-        ConsumableItems.Add(new ConsumableItem { StatusId = 1084, ItemId = 14952, Name = "Squadron Rationing Manual", CanBeHq = false });
-        ConsumableItems.Add(new ConsumableItem { StatusId = 1085, ItemId = 14953, Name = "Squadron Gear Maintenance Manual", CanBeHq = false });
+        ConsumableItems.Add(new ConsumableItem { StatusId = 1086, ItemId = 14945, Name = Loc.T("Squadron Enlistment Manual"), CanBeHq = false });
+        ConsumableItems.Add(new ConsumableItem { StatusId = 1080, ItemId = 14948, Name = Loc.T("Squadron Battle Manual"), CanBeHq = false });
+        ConsumableItems.Add(new ConsumableItem { StatusId = 1081, ItemId = 14949, Name = Loc.T("Squadron Survival Manual"), CanBeHq = false });
+        ConsumableItems.Add(new ConsumableItem { StatusId = 1082, ItemId = 14950, Name = Loc.T("Squadron Engineering Manual"), CanBeHq = false });
+        ConsumableItems.Add(new ConsumableItem { StatusId = 1083, ItemId = 14951, Name = Loc.T("Squadron Spiritbonding Manual"), CanBeHq = false });
+        ConsumableItems.Add(new ConsumableItem { StatusId = 1084, ItemId = 14952, Name = Loc.T("Squadron Rationing Manual"), CanBeHq = false });
+        ConsumableItems.Add(new ConsumableItem { StatusId = 1085, ItemId = 14953, Name = Loc.T("Squadron Gear Maintenance Manual"), CanBeHq = false });
     }
 
     public static void Draw()
@@ -1526,7 +1526,7 @@ public static class ConfigTab
 
         //Start of Profile Selection
         ImGui.AlignTextToFramePadding();
-        ImGui.Text("Currently selected profile: ");
+        ImGui.Text(Loc.T("Currently selected profile: "));
         ImGui.SameLine();
         if (ConfigurationMain.Instance.ActiveProfileName == ConfigurationMain.CONFIGNAME_BARE)
             ImGuiHelper.DrawIcon(FontAwesomeIcon.Lock);
@@ -1573,16 +1573,16 @@ public static class ConfigTab
             ImGui.SetNextWindowSize(new Vector2(textSize.X + 200, textSize.Y + 120) * ImGuiHelpers.GlobalScale);
             if (ImGui.BeginPopupModal($"##RenameProfile", ref open, ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoMove))
             {
-                ImGuiHelper.CenterNextElement(ImGui.CalcTextSize("New Profile Name").X);
-                ImGui.Text("New Profile Name");
+                ImGuiHelper.CenterNextElement(ImGui.CalcTextSize(Loc.T("New Profile Name")).X);
+                ImGui.Text(Loc.T("New Profile Name"));
                 ImGui.NewLine();
                 ImGui.SameLine(50);
                 ImGui.SetNextItemWidth((textSize.X + 100) * ImGuiHelpers.GlobalScale);
 
                 ImGui.InputText("##RenameProfileInput", ref profileRenameInput, 100);
                 ImGui.Spacing();
-                ImGuiHelper.CenterNextElement(ImGui.CalcTextSize("Change Profile Name").X);
-                if (ImGui.Button("Change Profile Name"))
+                ImGuiHelper.CenterNextElement(ImGui.CalcTextSize(Loc.T("Change Profile Name")).X);
+                if (ImGui.Button(Loc.T("Change Profile Name")))
                     if (ConfigurationMain.Instance.RenameCurrentProfile(profileRenameInput))
                     {
                         open = false;
@@ -1600,7 +1600,7 @@ public static class ConfigTab
         if (ImGuiComponents.IconButton(FontAwesomeIcon.Plus))
             ConfigurationMain.Instance.CreateNewProfile();
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Create new Profile");
+            ImGui.SetTooltip(Loc.T("Create new Profile"));
 
         ImGui.SameLine(0, 15f);
         using (ImRaii.Disabled(bareProfile))
@@ -1613,13 +1613,13 @@ public static class ConfigTab
         }
 
         if (ImGui.IsMouseHoveringRect(ImGui.GetItemRectMin(), ImGui.GetItemRectMax()))
-            ImGui.SetTooltip("Rename Profile");
+            ImGui.SetTooltip(Loc.T("Rename Profile"));
 
         ImGui.SameLine();
         if (ImGuiComponents.IconButton(FontAwesomeIcon.Copy))
             ConfigurationMain.Instance.DuplicateCurrentProfile();
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Duplicate Profile");
+            ImGui.SetTooltip(Loc.T("Duplicate Profile"));
 
         ImGui.SameLine();
         using (ImRaii.Disabled(ImGui.GetIO().KeyCtrl ? 
@@ -1637,7 +1637,7 @@ public static class ConfigTab
         }
 
         if (ImGui.IsMouseHoveringRect(ImGui.GetItemRectMin(), ImGui.GetItemRectMax()))
-            ImGui.SetTooltip("Make Default\nHold ctrl to make default for the current character\nctrl+shift to remove it as default for the current character");
+            ImGui.SetTooltip(Loc.T("Make Default\nHold ctrl to make default for the current character\nctrl+shift to remove it as default for the current character"));
 
 
         ImGui.SameLine();
@@ -1648,17 +1648,17 @@ public static class ConfigTab
         }
 
         if (ImGui.IsMouseHoveringRect(ImGui.GetItemRectMin(), ImGui.GetItemRectMax()))
-            ImGui.SetTooltip("Delete Config\nHold ctrl to enable");
+            ImGui.SetTooltip(Loc.T("Delete Config\nHold ctrl to enable"));
 
         if (bareProfile)
-            ImGuiEx.TextWrapped("The bare profile is for just running a duty, and nothing else. You can duplicate it to make edits.");
+            ImGuiEx.TextWrapped(Loc.T("The bare profile is for just running a duty, and nothing else. You can duplicate it to make edits."));
         using ImRaii.IEndObject _ = ImRaii.Disabled(bareProfile);
 
         //Start of Window & Overlay Settings
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-        bool overlayHeader = ImGui.Selectable("Window & Overlay Settings", overlayHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+        bool overlayHeader = ImGui.Selectable(Loc.T("Window & Overlay Settings"), overlayHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
         ImGui.PopStyleVar();      
         if (ImGui.IsItemHovered())
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -1667,25 +1667,25 @@ public static class ConfigTab
 
         if (overlayHeaderSelected == true)
         {
-            if (ImGui.Checkbox("Show Overlay", ref Configuration.showOverlay))
+            if (ImGui.Checkbox(Loc.T("Show Overlay"), ref Configuration.showOverlay))
             {
                 Configuration.ShowOverlay = Configuration.showOverlay;
                 Configuration.Save();
             }
-            ImGuiComponents.HelpMarker("Note that the quickaction buttons (TurnIn/Desynth/etc) require their respective configs to be enabled!\nOr Override Overlay Buttons to be Enabled");
+            ImGuiComponents.HelpMarker(Loc.T("Note that the quickaction buttons (TurnIn/Desynth/etc) require their respective configs to be enabled!\nOr Override Overlay Buttons to be Enabled"));
             if (Configuration.ShowOverlay)
             {
                 ImGui.Indent();
                 ImGui.Columns(2, "##OverlayColumns", false);
 
                 //ImGui.SameLine(0, 53);
-                if (ImGui.Checkbox("Hide When Stopped", ref Configuration.hideOverlayWhenStopped))
+                if (ImGui.Checkbox(Loc.T("Hide When Stopped"), ref Configuration.hideOverlayWhenStopped))
                 {
                     Configuration.HideOverlayWhenStopped = Configuration.hideOverlayWhenStopped;
                     Configuration.Save();
                 }
                 ImGui.NextColumn();
-                if (ImGui.Checkbox("Lock Overlay", ref Configuration.lockOverlay))
+                if (ImGui.Checkbox(Loc.T("Lock Overlay"), ref Configuration.lockOverlay))
                 {
                     Configuration.LockOverlay = Configuration.lockOverlay;
                     Configuration.Save();
@@ -1693,60 +1693,60 @@ public static class ConfigTab
                 ImGui.NextColumn();
                 //ImGui.SameLine(0, 57);
                 
-                if (ImGui.Checkbox("Show Duty/Loops Text", ref Configuration.ShowDutyLoopText))
+                if (ImGui.Checkbox(Loc.T("Show Duty/Loops Text"), ref Configuration.ShowDutyLoopText))
                     Configuration.Save();
                 ImGui.NextColumn();
-                if (ImGui.Checkbox("Use Transparent BG", ref Configuration.overlayNoBG))
+                if (ImGui.Checkbox(Loc.T("Use Transparent BG"), ref Configuration.overlayNoBG))
                 {
                     Configuration.OverlayNoBG = Configuration.overlayNoBG;
                     Configuration.Save();
                 }
                 ImGui.NextColumn();
-                if (ImGui.Checkbox("Show AD Action Text", ref Configuration.ShowActionText))
+                if (ImGui.Checkbox(Loc.T("Show AD Action Text"), ref Configuration.ShowActionText))
                     Configuration.Save();
                 ImGui.NextColumn();
-                if (ImGui.Checkbox("Anchor at Bottom", ref Configuration.OverlayAnchorBottom))
+                if (ImGui.Checkbox(Loc.T("Anchor at Bottom"), ref Configuration.OverlayAnchorBottom))
                     Configuration.Save();
                 ImGui.NextColumn();
-                if (ImGui.Checkbox("Override Overlay Buttons", ref Configuration.OverrideOverlayButtons))
+                if (ImGui.Checkbox(Loc.T("Override Overlay Buttons"), ref Configuration.OverrideOverlayButtons))
                     Configuration.Save();
-                ImGuiComponents.HelpMarker("Overlay buttons by default are enabled if their config is enabled\nThis will allow you to chose which buttons are enabled");
+                ImGuiComponents.HelpMarker(Loc.T("Overlay buttons by default are enabled if their config is enabled\nThis will allow you to chose which buttons are enabled"));
                 if (Configuration.OverrideOverlayButtons)
                 {
                     ImGui.Indent();
                     ImGui.Columns(3, "##OverlayButtonColumns", false);
-                    if (ImGui.Checkbox("Goto", ref Configuration.GotoButton))
+                    if (ImGui.Checkbox(Loc.T("Goto"), ref Configuration.GotoButton))
                         Configuration.Save();
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Turnin", ref Configuration.TurninButton))
+                    if (ImGui.Checkbox(Loc.T("Turnin"), ref Configuration.TurninButton))
                         Configuration.Save();
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Desynth", ref Configuration.DesynthButton))
+                    if (ImGui.Checkbox(Loc.T("Desynth"), ref Configuration.DesynthButton))
                         Configuration.Save();
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Extract", ref Configuration.ExtractButton))
+                    if (ImGui.Checkbox(Loc.T("Extract"), ref Configuration.ExtractButton))
                         Configuration.Save();
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Repair", ref Configuration.RepairButton))
+                    if (ImGui.Checkbox(Loc.T("Repair"), ref Configuration.RepairButton))
                         Configuration.Save();
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Equip", ref Configuration.EquipButton))
+                    if (ImGui.Checkbox(Loc.T("Equip"), ref Configuration.EquipButton))
                         Configuration.Save();
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Coffer", ref Configuration.CofferButton))
+                    if (ImGui.Checkbox(Loc.T("Coffer"), ref Configuration.CofferButton))
                         Configuration.Save();
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Triple Triad##TTButton", ref Configuration.TTButton))
+                    if (ImGui.Checkbox(Loc.T("Triple Triad##TTButton"), ref Configuration.TTButton))
                         Configuration.Save();
                     ImGui.Unindent();
                 }
                 ImGui.Unindent();
             }
             ImGui.Columns(1);
-            if (ImGui.Checkbox("Show Main Window on Startup", ref Configuration.ShowMainWindowOnStartup))
+            if (ImGui.Checkbox(Loc.T("Show Main Window on Startup"), ref Configuration.ShowMainWindowOnStartup))
                 Configuration.Save();
             ImGui.SameLine();
-            if (ImGui.Checkbox("Slider Inputs", ref Configuration.UseSliderInputs))
+            if (ImGui.Checkbox(Loc.T("Slider Inputs"), ref Configuration.UseSliderInputs))
                 Configuration.Save();
             
         }
@@ -1756,7 +1756,7 @@ public static class ConfigTab
             ImGui.Separator();
             ImGui.Spacing();
             ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-            bool devHeader = ImGui.Selectable("Dev Settings", devHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+            bool devHeader = ImGui.Selectable(Loc.T("Dev Settings"), devHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
             ImGui.PopStyleVar();
             if (ImGui.IsItemHovered())
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -1765,23 +1765,23 @@ public static class ConfigTab
 
             if (devHeaderSelected)
             {
-                if (ImGui.Checkbox("Update Paths on startup##DevUpdatePathsOnStartup", ref ConfigurationMain.Instance.updatePathsOnStartup))
+                if (ImGui.Checkbox(Loc.T("Update Paths on startup##DevUpdatePathsOnStartup"), ref ConfigurationMain.Instance.updatePathsOnStartup))
                     Configuration.Save();
 
-                if (ImGui.Button("Print mod list##DevPrintModList")) 
+                if (ImGui.Button(Loc.T("Print mod list##DevPrintModList"))) 
                     Svc.Log.Info(string.Join("\n", PluginInterface.InstalledPlugins.Where(pl => pl.IsLoaded).GroupBy(pl => pl.Manifest.InstalledFromUrl).OrderByDescending(g => g.Count()).Select(g => g.Key+"\n\t"+string.Join("\n\t", g.Select(pl => pl.Name)))));
                 unsafe
                 {
-                    ImGuiEx.Text("Invited by: " + InfoProxyPartyInvite.Instance()->InviterName + " | " + InfoProxyPartyInvite.Instance()->InviterWorldId);
+                    ImGuiEx.Text(Loc.T("Invited by: ") + InfoProxyPartyInvite.Instance()->InviterName + " | " + InfoProxyPartyInvite.Instance()->InviterWorldId);
                 }
 
-                if (ImGui.CollapsingHeader("Available Duty Support##DevDutySupport")) //ImGui.Button("check duty support?"))
+                if (ImGui.CollapsingHeader(Loc.T("Available Duty Support##DevDutySupport"))) //ImGui.Button("check duty support?"))
                     if(GenericHelpers.TryGetAddonMaster<AddonMaster.DawnStory>(out AddonMaster.DawnStory? m))
                         if (m.IsAddonReady)
                         {
-                            ImGuiEx.Text("Selected: " + m.Reader.CurrentSelection);
+                            ImGuiEx.Text(Loc.T("Selected: ") + m.Reader.CurrentSelection);
 
-                            ImGuiEx.Text($"Cnt: {m.Reader.EntryCount}");
+                            ImGuiEx.Text(Loc.F("Cnt: {0}", m.Reader.EntryCount));
                             foreach (AddonMaster.DawnStory.Entry? x in m.Entries)
                             {
                                 ImGuiEx.Text($"{x.Name} / {x.ReaderEntry.Callback} / {x.Index}");
@@ -1790,29 +1790,29 @@ public static class ConfigTab
                             }
                         }
 
-                if (ImGui.CollapsingHeader("Available Squadron stuff##DevSquadron"))
+                if (ImGui.CollapsingHeader(Loc.T("Available Squadron stuff##DevSquadron")))
                     unsafe
                     {
                         if (GenericHelpers.TryGetAddonByName("GcArmyCapture", out AtkUnitBase* armyCaptureAtk) && GenericHelpers.IsAddonReady(armyCaptureAtk))
                         {
                             ImGui.Indent();
-                            if (ImGui.CollapsingHeader("Duties##DevSquadronDuties"))
+                            if (ImGui.CollapsingHeader(Loc.T("Duties##DevSquadronDuties")))
                             {
                                 ReaderGCArmyCapture armyCapture = new ReaderGCArmyCapture(armyCaptureAtk);
                                 ImGui.Text($"{armyCapture.PlayerCharLvl} ({armyCapture.PlayerCharIlvl}) {armyCapture.PlayerCharName}");
                                 ImGui.Columns(6);
 
-                                ImGui.Text("Enabled?");
+                                ImGui.Text(Loc.T("Enabled?"));
                                 ImGui.NextColumn();
-                                ImGui.Text("Completed");
+                                ImGui.Text(Loc.T("Completed"));
                                 ImGui.NextColumn();
                                 
                                 ImGui.NextColumn();
-                                ImGui.Text("Name");
+                                ImGui.Text(Loc.T("Name"));
                                 ImGui.NextColumn();
-                                ImGui.Text("Level");
+                                ImGui.Text(Loc.T("Level"));
                                 ImGui.NextColumn();
-                                ImGui.Text("Synced");
+                                ImGui.Text(Loc.T("Synced"));
                                 ImGui.NextColumn();
 
 
@@ -1836,7 +1836,7 @@ public static class ConfigTab
                                 }
                                 ImGui.Columns(1);
                             }
-                            if (ImGui.CollapsingHeader("Available Members##DevGCArmyMembers"))
+                            if (ImGui.CollapsingHeader(Loc.T("Available Members##DevGCArmyMembers")))
                                 if (GenericHelpers.TryGetAddonByName("GcArmyMemberList", out AtkUnitBase* armyMemberListAtk) && GenericHelpers.IsAddonReady(armyMemberListAtk))
                                 {
                                     ReaderGCArmyMemberList armyMemberList = new ReaderGCArmyMemberList(armyMemberListAtk);
@@ -1845,27 +1845,27 @@ public static class ConfigTab
 
 
                                     ImGui.NextColumn();
-                                    ImGui.Text("Selected");
+                                    ImGui.Text(Loc.T("Selected"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Name");
+                                    ImGui.Text(Loc.T("Name"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Class");
+                                    ImGui.Text(Loc.T("Class"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Class Id");
+                                    ImGui.Text(Loc.T("Class Id"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Level");
+                                    ImGui.Text(Loc.T("Level"));
                                     ImGui.NextColumn();
                                     ImGui.NextColumn();
                                     ImGui.NextColumn();
-                                    ImGui.Text("Physical");
+                                    ImGui.Text(Loc.T("Physical"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Mental");
+                                    ImGui.Text(Loc.T("Mental"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Tactical");
+                                    ImGui.Text(Loc.T("Tactical"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Chemistry");
+                                    ImGui.Text(Loc.T("Chemistry"));
                                     ImGui.NextColumn();
-                                    ImGui.Text("Tactics");
+                                    ImGui.Text(Loc.T("Tactics"));
                                     ImGui.NextColumn();
 
 
@@ -1906,7 +1906,7 @@ public static class ConfigTab
                         }
                     }
 
-                if (ImGui.CollapsingHeader("Available TT cards##DevAvailableTTShop"))
+                if (ImGui.CollapsingHeader(Loc.T("Available TT cards##DevAvailableTTShop")))
                     unsafe
                     {
                         if (GenericHelpers.TryGetAddonByName("TripleTriadCoinExchange", out AtkUnitBase* exchangeAddon))
@@ -1914,7 +1914,7 @@ public static class ConfigTab
                             {
                                 ReaderTripleTriadCoinExchange exchange = new(exchangeAddon);
 
-                                ImGuiEx.Text($"Cnt: {exchange.EntryCount}");
+                                ImGuiEx.Text(Loc.F("Cnt: {0}", exchange.EntryCount));
                                 foreach (ReaderTripleTriadCoinExchange.CardEntry? x in exchange.Entries)
                                 {
                                     ImGuiEx.Text($"({x.Id}) {x.Name} | {x.Count} | {x.Value} | {x.InDeck}");
@@ -1926,12 +1926,12 @@ public static class ConfigTab
                             }
                     }
 
-                if (ImGui.CollapsingHeader("Partycheck##DevPartyInfo"))
+                if (ImGui.CollapsingHeader(Loc.T("Partycheck##DevPartyInfo")))
                 {
                     ImGui.Indent();
                     unsafe
                     {
-                        ImGui.Text("Party Size: " + Svc.Party.Count);
+                        ImGui.Text(Loc.T("Party Size: ") + Svc.Party.Count);
                     
                         bool healer   = false;
                         bool tank     = false;
@@ -1957,7 +1957,7 @@ public static class ConfigTab
                             }
                         }
                         ImGui.NewLine();
-                        ImGui.Text($"valid: {tank && healer && dpsCount > 1}");
+                        ImGui.Text(Loc.F("valid: {0}", tank && healer && dpsCount > 1));
                         ImGui.NewLine();
                         foreach (UniversalPartyMember member in UniversalParty.Members)
                         {
@@ -1990,7 +1990,7 @@ public static class ConfigTab
                     ImGui.Unindent();
                 }
 
-                if (ImGui.CollapsingHeader("BLU loadout##DevBlueLoadout"))
+                if (ImGui.CollapsingHeader(Loc.T("BLU loadout##DevBlueLoadout")))
                 {
                     unsafe
                     {
@@ -2004,15 +2004,15 @@ public static class ConfigTab
                                     ImGui.AlignTextToFramePadding();
                                     ImGui.Text($"{u}: {BLUHelper.NormalToAoz(u)} {spell.Entry} {spell.Name}");
                                     ImGui.SameLine();
-                                    if (ImGui.Button($"Unload##DevBlueLoadoutUnload_{u}"))
+                                    if (ImGui.Button(Loc.F("Unload##DevBlueLoadoutUnload_{0}", u)))
                                         BLUHelper.SpellLoadoutOut(spell.Entry);
                                 }
 
                             } else
                             {
-                                ImGui.Text("Nothing loaded");
+                                ImGui.Text(Loc.T("Nothing loaded"));
                                 ImGui.SameLine();
-                                if (ImGui.Button($"Load##DevBlueLoadoutLoad"))
+                                if (ImGui.Button(Loc.T("Load##DevBlueLoadoutLoad")))
                                 {
                                     BLUHelper.SpellLoadoutIn((byte)Random.Shared.Next(1, 124));
                                     return;
@@ -2064,17 +2064,17 @@ public static class ConfigTab
                             ImGui.NextColumn();
                         }
                         ImGui.Columns(1);
-                        ImGui.Text($"Party {Svc.Party.Length}");
-                        ImGui.Text($"Party {PartyHelper.GetPartyMembers().Count}");
-                        ImGui.Text($"Party {PartyHelper.GetPartyMembers().Skip(1).FirstOrDefault()?.ObjectKind}");
-                        ImGui.Text($"Party {PartyHelper.GetPartyMembers().Skip(1).FirstOrDefault()?.DataId}");
-                        ImGui.Text($"Party {PartyHelper.GetPartyMembers().Skip(2).FirstOrDefault()?.DataId}");
-                        ImGui.Text($"Party {PartyHelper.GetPartyMembers().Skip(3).FirstOrDefault()?.DataId}");
-                        ImGui.Text($"Buddies: {Svc.Buddies.Length}");
-                        ImGui.Text($"Buddies: {Svc.Buddies.Count}");
-                        ImGui.Text($"Pet: {Svc.Buddies.PetBuddy?.GameObject?.Name}");
-                        ImGui.Text($"Pet: {Svc.Buddies.PetBuddy?.GameObject?.Name}");
-                        ImGui.Text($"Companion: {Svc.Buddies.CompanionBuddy?.GameObject?.Name}");
+                        ImGui.Text(Loc.F("Party {0}", Svc.Party.Length));
+                        ImGui.Text(Loc.F("Party {0}", PartyHelper.GetPartyMembers().Count));
+                        ImGui.Text(Loc.F("Party {0}", PartyHelper.GetPartyMembers().Skip(1).FirstOrDefault()?.ObjectKind));
+                        ImGui.Text(Loc.F("Party {0}", PartyHelper.GetPartyMembers().Skip(1).FirstOrDefault()?.DataId));
+                        ImGui.Text(Loc.F("Party {0}", PartyHelper.GetPartyMembers().Skip(2).FirstOrDefault()?.DataId));
+                        ImGui.Text(Loc.F("Party {0}", PartyHelper.GetPartyMembers().Skip(3).FirstOrDefault()?.DataId));
+                        ImGui.Text(Loc.F("Buddies: {0}", Svc.Buddies.Length));
+                        ImGui.Text(Loc.F("Buddies: {0}", Svc.Buddies.Count));
+                        ImGui.Text(Loc.F("Pet: {0}", Svc.Buddies.PetBuddy?.GameObject?.Name));
+                        ImGui.Text(Loc.F("Pet: {0}", Svc.Buddies.PetBuddy?.GameObject?.Name));
+                        ImGui.Text(Loc.F("Companion: {0}", Svc.Buddies.CompanionBuddy?.GameObject?.Name));
                     }
                 }
 
@@ -2091,18 +2091,18 @@ public static class ConfigTab
                         Svc.Log.Warning(ActionManager.Instance()->GetActionStatus(ActionType.Action, 23277).ToString());
                     }
 
-                if (ImGui.Button("Return?##DevReturnButton"))
+                if (ImGui.Button(Loc.T("Return?##DevReturnButton")))
                     unsafe
                     {
                         VNavmesh_IPCSubscriber.Path_Stop();
                         ActionManager.Instance()->UseAction(ActionType.Action, 6);
                     }
 
-                if (ImGui.Button("Turn on rotation##DevRotationOn")) 
+                if (ImGui.Button(Loc.T("Turn on rotation##DevRotationOn"))) 
                     Plugin.SetRotationPluginSettings(true, ignoreConfig: true, ignoreTimer: true);
 
                 ImGui.SameLine();
-                if (ImGui.Button("Turn off rotation##DevRotationoff"))
+                if (ImGui.Button(Loc.T("Turn off rotation##DevRotationoff")))
                 {
                     Plugin.SetRotationPluginSettings(false, ignoreConfig: true, ignoreTimer: true);
                     if(Wrath_IPCSubscriber.IsEnabled)
@@ -2123,10 +2123,10 @@ public static class ConfigTab
                     Svc.Log.Debug(treasures.Count() + "\n" + string.Join("\n", treasures.Select(igo => igo.Position.ToString())));
                 }
 
-                if (ImGui.CollapsingHeader("teleport playthings##DevTPPlay"))
+                if (ImGui.CollapsingHeader(Loc.T("teleport playthings##DevTPPlay")))
                 {
                     ImGui.Indent();
-                    if (ImGui.CollapsingHeader("Warps##DevWarps"))
+                    if (ImGui.CollapsingHeader(Loc.T("Warps##DevWarps")))
                     {
                         ImGui.Indent();
                         foreach (Warp warp in Svc.Data.GameData.GetExcelSheet<Warp>())
@@ -2134,10 +2134,10 @@ public static class ConfigTab
                             if (warp.TerritoryType.RowId != 152)
                                 continue;
 
-                            if (ImGui.CollapsingHeader($"{warp.Name} {warp.Question} to {warp.TerritoryType.ValueNullable?.PlaceName.ValueNullable?.Name.ToString()}##{warp.RowId}"))
+                            if (ImGui.CollapsingHeader(Loc.F("{0} {1} to {2}##{3}", warp.Name, warp.Question, warp.TerritoryType.ValueNullable?.PlaceName.ValueNullable?.Name.ToString(), warp.RowId)))
                                 if (warp.PopRange.ValueNullable is { } level)
                                 {
-                                    ImGui.Text($"{level.X} {level.Y} {level.Z} in {level.Territory.ValueNullable?.PlaceName.ValueNullable?.Name.ToString()}");
+                                    ImGui.Text(Loc.F("{0} {1} {2} in {3}", level.X, level.Y, level.Z, level.Territory.ValueNullable?.PlaceName.ValueNullable?.Name.ToString()));
                                     ImGui.Text($"{(new Vector3(level.X, level.Y, level.Z) - Player.Position)}");
                                 }
                         }
@@ -2154,7 +2154,7 @@ public static class ConfigTab
                     ImGuiEx.Text($"{typeof(Achievement).Assembly.GetTypes().Where(x => x.FullName.StartsWith("Lumina.Excel.Sheets")).
                                                         Select(x => (x, x.GetProperties().Where(f => f.PropertyType.Name == "RowRef`1" && f.PropertyType.GenericTypeArguments[0].FullName == typeof(Map).FullName))).
                                                         Where(x => x.Item2.Any()).
-                                                        Select(x => $"{x.Item1} references {x.Item2.Select(x => x.Name).Print(", ")}").Print("\n")}");
+                                                        Select(x => Loc.F("{0} references {1}", x.Item1, x.Item2.Select(x => x.Name).Print(", "))).Print("\n")}");
                     ImGui.Unindent();
                 }
             }
@@ -2162,7 +2162,7 @@ public static class ConfigTab
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-        bool dutyConfigHeader = ImGui.Selectable("Duty Config Settings", dutyConfigHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+        bool dutyConfigHeader = ImGui.Selectable(Loc.T("Duty Config Settings"), dutyConfigHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
         ImGui.PopStyleVar();
         if (ImGui.IsItemHovered())
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2172,17 +2172,17 @@ public static class ConfigTab
         if (dutyConfigHeaderSelected == true)
         {
             ImGui.Columns(2, "##DutyConfigHeaderColumns");
-            if (ImGui.Checkbox("Auto Leave Duty in last loop", ref Configuration.AutoExitDuty))
+            if (ImGui.Checkbox(Loc.T("Auto Leave Duty in last loop"), ref Configuration.AutoExitDuty))
                 Configuration.Save();
-            ImGuiComponents.HelpMarker("Will automatically exit the dungeon upon completion of the path.");
+            ImGuiComponents.HelpMarker(Loc.T("Will automatically exit the dungeon upon completion of the path."));
             ImGui.NextColumn();
-            if (ImGui.Checkbox("Block leaving duty until it's complete", ref Configuration.OnlyExitWhenDutyDone))
+            if (ImGui.Checkbox(Loc.T("Block leaving duty until it's complete"), ref Configuration.OnlyExitWhenDutyDone))
                 Configuration.Save();
             //ImGuiComponents.HelpMarker("Blocks leaving dungeon before duty is completed");
             ImGui.Columns(1);
-            if (ImGui.Checkbox("Auto Manage Rotation Plugin State", ref Configuration.AutoManageRotationPluginState))
+            if (ImGui.Checkbox(Loc.T("Auto Manage Rotation Plugin State"), ref Configuration.AutoManageRotationPluginState))
                 Configuration.Save();
-            ImGuiComponents.HelpMarker("Autoduty will enable the Rotation Plugin at the start of each duty\n*AutoDuty will try to use them in list order");
+            ImGuiComponents.HelpMarker(Loc.T("Autoduty will enable the Rotation Plugin at the start of each duty\n*AutoDuty will try to use them in list order"));
 
             using (ImRaii.Disabled(!Configuration.AutoManageRotationPluginState))
             {
@@ -2218,7 +2218,7 @@ public static class ConfigTab
                     {
                         ImGui.Indent();
                         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-                        bool wrathSettingHeader = ImGui.Selectable("> Wrath Combo Config Options <", wrathSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+                        bool wrathSettingHeader = ImGui.Selectable(Loc.T("> Wrath Combo Config Options <"), wrathSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
                         ImGui.PopStyleVar();
                         if (ImGui.IsItemHovered())
                             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2228,16 +2228,16 @@ public static class ConfigTab
                         if (wrathSettingHeaderSelected)
                         {
                             bool wrath_AutoSetupJobs = Configuration.Wrath_AutoSetupJobs;
-                            if (ImGui.Checkbox("Auto setup jobs for autorotation", ref wrath_AutoSetupJobs))
+                            if (ImGui.Checkbox(Loc.T("Auto setup jobs for autorotation"), ref wrath_AutoSetupJobs))
                             {
                                 Configuration.Wrath_AutoSetupJobs = wrath_AutoSetupJobs;
                                 Configuration.Save();
                             }
 
-                            ImGuiComponents.HelpMarker("If this is not enabled and a job is not setup in Wrath Combo, AD will instead use RSR or bm AutoRotation");
+                            ImGuiComponents.HelpMarker(Loc.T("If this is not enabled and a job is not setup in Wrath Combo, AD will instead use RSR or bm AutoRotation"));
 
                             ImGui.AlignTextToFramePadding();
-                            ImGui.Text("Targeting | Tank: ");
+                            ImGui.Text(Loc.T("Targeting | Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
                             if (ImGui.BeginCombo("##ConfigWrathTargetingTank", Configuration.Wrath_TargetingTank.ToCustomString()))
@@ -2258,7 +2258,7 @@ public static class ConfigTab
                             }
 
                             ImGui.AlignTextToFramePadding();
-                            ImGui.Text("Targeting | Non-Tank: ");
+                            ImGui.Text(Loc.T("Targeting | Non-Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
                             if (ImGui.BeginCombo("##ConfigWrathTargetingNonTank", Configuration.Wrath_TargetingNonTank.ToCustomString()))
@@ -2284,7 +2284,7 @@ public static class ConfigTab
                     {
                         ImGui.Indent();
                         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-                        bool rsrSettingHeader = ImGui.Selectable("> RSR Config Options <", rsrSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+                        bool rsrSettingHeader = ImGui.Selectable(Loc.T("> RSR Config Options <"), rsrSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
                         ImGui.PopStyleVar();
                         if (ImGui.IsItemHovered())
                             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2294,7 +2294,7 @@ public static class ConfigTab
                         if (rsrSettingHeaderSelected)
                         {
                             ImGui.AlignTextToFramePadding();
-                            ImGui.Text("Engage Settings: ");
+                            ImGui.Text(Loc.T("Engage Settings: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X * ImGuiHelpers.GlobalScale);
                             if (ImGui.BeginCombo("##ConfigRSREngage", RSR_IPCSubscriber.GetHostileTypeDescription(Configuration.RSR_TargetHostileType)))
@@ -2311,7 +2311,7 @@ public static class ConfigTab
 
 
                             ImGui.AlignTextToFramePadding();
-                            ImGui.Text("Targeting | Tank: ");
+                            ImGui.Text(Loc.T("Targeting | Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X * ImGuiHelpers.GlobalScale);
                             if (ImGui.BeginCombo("##ConfigRSRTargetTank", Configuration.RSR_TargetingTypeTank.ToCustomString()))
@@ -2327,7 +2327,7 @@ public static class ConfigTab
                             }
 
                             ImGui.AlignTextToFramePadding();
-                            ImGui.Text("Targeting | Non-Tank: ");
+                            ImGui.Text(Loc.T("Targeting | Non-Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X * ImGuiHelpers.GlobalScale);
                             if (ImGui.BeginCombo("##ConfigRSRTargetNonTank", Configuration.RSR_TargetingTypeNonTank.ToCustomString()))
@@ -2349,15 +2349,15 @@ public static class ConfigTab
                     }
             }
 
-            if (ImGui.Checkbox("Auto Manage BossMod AI Settings", ref Configuration.autoManageBossModAISettings))
+            if (ImGui.Checkbox(Loc.T("Auto Manage BossMod AI Settings"), ref Configuration.autoManageBossModAISettings))
                 Configuration.Save();
-            ImGuiComponents.HelpMarker("Autoduty will enable BMAI and any options you configure at the start of each duty.");
+            ImGuiComponents.HelpMarker(Loc.T("Autoduty will enable BMAI and any options you configure at the start of each duty."));
 
             if (Configuration.autoManageBossModAISettings)
             {
                 ImGui.Indent();
                 ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-                bool bmaiSettingHeader = ImGui.Selectable("> BMAI Config Options <", bmaiSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+                bool bmaiSettingHeader = ImGui.Selectable(Loc.T("> BMAI Config Options <"), bmaiSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
                 ImGui.PopStyleVar();
                 if (ImGui.IsItemHovered())
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2366,14 +2366,14 @@ public static class ConfigTab
             
                 if (bmaiSettingHeaderSelected == true)
                 {
-                    if (ImGui.Button("Update Presets"))
+                    if (ImGui.Button(Loc.T("Update Presets")))
                     {
                         BossMod_IPCSubscriber.RefreshPreset("AutoDuty", Resources.AutoDutyPreset);
                         BossMod_IPCSubscriber.RefreshPreset("AutoDuty Passive", Resources.AutoDutyPassivePreset);
                     }
-                    if (ImGui.Checkbox("Update Presets automatically", ref Configuration.BM_UpdatePresetsAutomatically)) 
+                    if (ImGui.Checkbox(Loc.T("Update Presets automatically"), ref Configuration.BM_UpdatePresetsAutomatically)) 
                         Configuration.Save();
-                    if (ImGui.Checkbox("Set Max Distance To Target Based on Player Role", ref Configuration.maxDistanceToTargetRoleBased))
+                    if (ImGui.Checkbox(Loc.T("Set Max Distance To Target Based on Player Role"), ref Configuration.maxDistanceToTargetRoleBased))
                     {
                         Configuration.MaxDistanceToTargetRoleBased = Configuration.maxDistanceToTargetRoleBased;
                         Configuration.Save();
@@ -2381,12 +2381,12 @@ public static class ConfigTab
                     using (ImRaii.Disabled(Configuration.MaxDistanceToTargetRoleBased))
                     {
                         ImGui.PushItemWidth(195 * ImGuiHelpers.GlobalScale);
-                        if (ImGui.SliderFloat("Max Distance To Target", ref Configuration.MaxDistanceToTargetFloat, 1, 30))
+                        if (ImGui.SliderFloat(Loc.T("Max Distance To Target"), ref Configuration.MaxDistanceToTargetFloat, 1, 30))
                         {
                             Configuration.MaxDistanceToTargetFloat = Math.Clamp(Configuration.MaxDistanceToTargetFloat, 1, 30);
                             Configuration.Save();
                         }
-                        if (ImGui.SliderFloat("Max Distance To Target AoE", ref Configuration.MaxDistanceToTargetAoEFloat, 1, 10))
+                        if (ImGui.SliderFloat(Loc.T("Max Distance To Target AoE"), ref Configuration.MaxDistanceToTargetAoEFloat, 1, 10))
                         {
                             Configuration.MaxDistanceToTargetAoEFloat = Math.Clamp(Configuration.MaxDistanceToTargetAoEFloat, 1, 10);
                             Configuration.Save();
@@ -2396,19 +2396,19 @@ public static class ConfigTab
                     using (ImRaii.Disabled(!Configuration.MaxDistanceToTargetRoleBased))
                     {
                         ImGui.PushItemWidth(195 * ImGuiHelpers.GlobalScale);
-                        if (ImGui.SliderFloat("Max Distance To Target | Melee", ref Configuration.MaxDistanceToTargetRoleMelee, 1, 30))
+                        if (ImGui.SliderFloat(Loc.T("Max Distance To Target | Melee"), ref Configuration.MaxDistanceToTargetRoleMelee, 1, 30))
                         {
                             Configuration.MaxDistanceToTargetRoleMelee = Math.Clamp(Configuration.MaxDistanceToTargetRoleMelee, 1, 30);
                             Configuration.Save();
                         }
-                        if (ImGui.SliderFloat("Max Distance To Target | Ranged", ref Configuration.MaxDistanceToTargetRoleRanged, 1, 30))
+                        if (ImGui.SliderFloat(Loc.T("Max Distance To Target | Ranged"), ref Configuration.MaxDistanceToTargetRoleRanged, 1, 30))
                         {
                             Configuration.MaxDistanceToTargetRoleRanged = Math.Clamp(Configuration.MaxDistanceToTargetRoleRanged, 1, 30);
                             Configuration.Save();
                         }
                         ImGui.PopItemWidth();
                     }
-                    if (ImGui.Checkbox("Set Positional Based on Player Role", ref Configuration.positionalRoleBased))
+                    if (ImGui.Checkbox(Loc.T("Set Positional Based on Player Role"), ref Configuration.positionalRoleBased))
                     {
                         Configuration.PositionalRoleBased = Configuration.positionalRoleBased;
                         Plugin.BMRoleChecks();
@@ -2432,29 +2432,29 @@ public static class ConfigTab
                             ImGui.EndPopup();
                         }
                     }
-                    if (ImGui.Button("Use Default BMAI Settings"))
+                    if (ImGui.Button(Loc.T("Use Default BMAI Settings")))
                     {
                         Configuration.maxDistanceToTargetRoleBased = true;
                         Configuration.positionalRoleBased = true;
                         Configuration.Save();
                     }
-                    ImGuiComponents.HelpMarker("Clicking this will reset your BMAI config to the default and *recommended* settings for AD");
+                    ImGuiComponents.HelpMarker(Loc.T("Clicking this will reset your BMAI config to the default and *recommended* settings for AD"));
 
                     ImGui.Separator();
                 }
                 ImGui.Unindent();
             }
-            if (ImGui.Checkbox("Auto Manage Vnav Align Camera", ref Configuration.AutoManageVnavAlignCamera))
+            if (ImGui.Checkbox(Loc.T("Auto Manage Vnav Align Camera"), ref Configuration.AutoManageVnavAlignCamera))
                 Configuration.Save();
-            ImGuiComponents.HelpMarker("Autoduty will enable AlignCamera in VNav at the start of each duty, and disable it when done if it was not set.");
+            ImGuiComponents.HelpMarker(Loc.T("Autoduty will enable AlignCamera in VNav at the start of each duty, and disable it when done if it was not set."));
 
-            if (ImGui.Checkbox("Loot Treasure Coffers", ref Configuration.LootTreasure))
+            if (ImGui.Checkbox(Loc.T("Loot Treasure Coffers"), ref Configuration.LootTreasure))
                 Configuration.Save();
 
             if (Configuration.LootTreasure)
             {
                 ImGui.Indent();
-                ImGui.Text("Select Method: ");
+                ImGui.Text(Loc.T("Select Method: "));
                 ImGui.SameLine(0, 5);
                 ImGui.PushItemWidth(200 * ImGuiHelpers.GlobalScale);
                 if (ImGui.BeginCombo("##ConfigLootMethod", Configuration.LootMethodEnum.ToCustomString()))
@@ -2472,46 +2472,46 @@ public static class ConfigTab
                     ImGui.EndCombo();
                 }
                 
-                if (ImGui.Checkbox("Loot Boss Treasure Only", ref Configuration.LootBossTreasureOnly))
+                if (ImGui.Checkbox(Loc.T("Loot Boss Treasure Only"), ref Configuration.LootBossTreasureOnly))
                         Configuration.Save();
 
-                ImGuiComponents.HelpMarker("AutoDuty will walk around non-boss chests, and only loot boss chests.\nNot all paths may accomodate.");
+                ImGuiComponents.HelpMarker(Loc.T("AutoDuty will walk around non-boss chests, and only loot boss chests.\nNot all paths may accomodate."));
                 ImGui.PopItemWidth();
                 ImGui.Unindent();
             }
             ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
-            if (ImGui.InputInt("Minimum time before declared stuck (in ms)", ref Configuration.MinStuckTime, 10, 100))
+            if (ImGui.InputInt(Loc.T("Minimum time before declared stuck (in ms)"), ref Configuration.MinStuckTime, 10, 100))
             {
                 Configuration.MinStuckTime = Math.Max(250, Configuration.MinStuckTime);
                 Configuration.Save();
             }
             ImGui.Indent();
 
-            if (ImGui.Checkbox("Reset stuck counter only on next step##StuckResetOnStep", ref Configuration.StuckOnStep))
+            if (ImGui.Checkbox(Loc.T("Reset stuck counter only on next step##StuckResetOnStep"), ref Configuration.StuckOnStep))
                 Configuration.Save();
 
-            if (ImGui.Checkbox("Rebuild Navmesh when stuck", ref Configuration.RebuildNavmeshOnStuck))
+            if (ImGui.Checkbox(Loc.T("Rebuild Navmesh when stuck"), ref Configuration.RebuildNavmeshOnStuck))
                 Configuration.Save();
 
             if (Configuration.RebuildNavmeshOnStuck)
             {
                 ImGui.SameLine();
                 int rebuildX = Configuration.RebuildNavmeshAfterStuckXTimes;
-                if(ImGui.InputInt("times##RebuildNavmeshAfterStuckXTimes", ref rebuildX, 1))
+                if(ImGui.InputInt(Loc.T("times##RebuildNavmeshAfterStuckXTimes"), ref rebuildX, 1))
                 {
                     Configuration.RebuildNavmeshAfterStuckXTimes = (byte) Math.Clamp(rebuildX, byte.MinValue+1, byte.MaxValue);
                     Configuration.Save();
                 }
             }
 
-            if (ImGui.Checkbox("Use return when stuck##StuckUseReturn", ref Configuration.stuckReturn))
+            if (ImGui.Checkbox(Loc.T("Use return when stuck##StuckUseReturn"), ref Configuration.stuckReturn))
                 Configuration.Save();
 
             if (Configuration.StuckReturn)
             {
                 ImGui.SameLine();
                 int returnX = Configuration.StuckReturnX;
-                if (ImGui.InputInt("times##StuckUseReturnXTimes", ref returnX, 1))
+                if (ImGui.InputInt(Loc.T("times##StuckUseReturnXTimes"), ref returnX, 1))
                 {
                     Configuration.StuckReturnX = (byte)Math.Clamp(returnX, byte.MinValue + 1, byte.MaxValue);
                     Configuration.Save();
@@ -2520,14 +2520,14 @@ public static class ConfigTab
 
             ImGui.Unindent();
 
-            if(ImGui.Checkbox("Draw next steps in Path", ref Configuration.PathDrawEnabled))
+            if(ImGui.Checkbox(Loc.T("Draw next steps in Path"), ref Configuration.PathDrawEnabled))
                 Configuration.Save();
             ImGui.PopItemWidth();
             if (Configuration.PathDrawEnabled)
             {
                 ImGui.Indent();
                 ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
-                if (ImGui.InputInt("Drawing X steps##PathDrawStepCount", ref Configuration.PathDrawStepCount, 1))
+                if (ImGui.InputInt(Loc.T("Drawing X steps##PathDrawStepCount"), ref Configuration.PathDrawStepCount, 1))
                 {
                     Configuration.PathDrawStepCount = Math.Max(1, Configuration.PathDrawStepCount);
                     Configuration.Save();
@@ -2539,7 +2539,7 @@ public static class ConfigTab
 
 
             ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-            bool w2wSettingHeader = ImGui.Selectable($"> {PathIdentifiers.W2W} Config <", w2wSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+            bool w2wSettingHeader = ImGui.Selectable(Loc.F("> {0} Config <", PathIdentifiers.W2W), w2wSettingHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
             ImGui.PopStyleVar();
             if (ImGui.IsItemHovered())
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2548,9 +2548,9 @@ public static class ConfigTab
 
             if (w2wSettingHeaderSelected)
             {
-                if(ImGui.Checkbox("Treat Unsync as W2W", ref Configuration.TreatUnsyncAsW2W))
+                if(ImGui.Checkbox(Loc.T("Treat Unsync as W2W"), ref Configuration.TreatUnsyncAsW2W))
                     Configuration.Save();
-                ImGuiComponents.HelpMarker("Only works in paths with W2W tags on steps");
+                ImGuiComponents.HelpMarker(Loc.T("Only works in paths with W2W tags on steps"));
 
 
                 ImGui.BeginListBox("##W2WConfig", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 300));
@@ -2558,13 +2558,13 @@ public static class ConfigTab
                 ImGui.EndListBox();
             }
 
-            if (ImGui.Checkbox("Override Party Validation", ref Configuration.OverridePartyValidation))
+            if (ImGui.Checkbox(Loc.T("Override Party Validation"), ref Configuration.OverridePartyValidation))
                 Configuration.Save();
-            ImGuiComponents.HelpMarker("AutoDuty will ignore your party makeup when queueing for duties\nThis is for Multi-Boxing Only\n*AutoDuty is not recommended to be used with other players*");
+            ImGuiComponents.HelpMarker(Loc.T("AutoDuty will ignore your party makeup when queueing for duties\nThis is for Multi-Boxing Only\n*AutoDuty is not recommended to be used with other players*"));
 
 
             ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-            bool advModeHeader = ImGui.Selectable("Advanced Config Options", advModeHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+            bool advModeHeader = ImGui.Selectable(Loc.T("Advanced Config Options"), advModeHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
             ImGui.PopStyleVar();
             if (ImGui.IsItemHovered())
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2573,17 +2573,17 @@ public static class ConfigTab
 
             if (advModeHeaderSelected == true)
             {
-                if (ImGui.Checkbox("Using Alternative Rotation Plugin", ref Configuration.UsingAlternativeRotationPlugin))
+                if (ImGui.Checkbox(Loc.T("Using Alternative Rotation Plugin"), ref Configuration.UsingAlternativeRotationPlugin))
                     Configuration.Save();
-                ImGuiComponents.HelpMarker("You are deciding to use a plugin other than Wrath Combo, Rotation Solver or BossMod AutoRotation.");
+                ImGuiComponents.HelpMarker(Loc.T("You are deciding to use a plugin other than Wrath Combo, Rotation Solver or BossMod AutoRotation."));
 
-                if (ImGui.Checkbox("Using Alternative Movement Plugin", ref Configuration.UsingAlternativeMovementPlugin))
+                if (ImGui.Checkbox(Loc.T("Using Alternative Movement Plugin"), ref Configuration.UsingAlternativeMovementPlugin))
                     Configuration.Save();
-                ImGuiComponents.HelpMarker("You are deciding to use a plugin other than Vnavmesh.");
+                ImGuiComponents.HelpMarker(Loc.T("You are deciding to use a plugin other than Vnavmesh."));
 
-                if (ImGui.Checkbox("Using Alternative Boss Plugin", ref Configuration.UsingAlternativeBossPlugin))
+                if (ImGui.Checkbox(Loc.T("Using Alternative Boss Plugin"), ref Configuration.UsingAlternativeBossPlugin))
                     Configuration.Save();
-                ImGuiComponents.HelpMarker("You are deciding to use a plugin other than BossMod.");
+                ImGuiComponents.HelpMarker(Loc.T("You are deciding to use a plugin other than BossMod."));
             }
         }
 
@@ -2591,7 +2591,7 @@ public static class ConfigTab
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-        bool preLoopHeader = ImGui.Selectable("Pre-Loop Initialization Settings", preLoopHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+        bool preLoopHeader = ImGui.Selectable(Loc.T("Pre-Loop Initialization Settings"), preLoopHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
         ImGui.PopStyleVar();
         if (ImGui.IsItemHovered())
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2600,21 +2600,21 @@ public static class ConfigTab
 
         if (preLoopHeaderSelected == true)
         {
-            if (ImGui.Checkbox("Enable###PreLoopEnable", ref Configuration.EnablePreLoopActions))
+            if (ImGui.Checkbox(Loc.T("Enable###PreLoopEnable"), ref Configuration.EnablePreLoopActions))
                 Configuration.Save();
 
             using (ImRaii.Disabled(!Configuration.EnablePreLoopActions))
             {
                 ImGui.Separator();
-                MakeCommands("Execute commands on start of all loops",
+                MakeCommands(Loc.T("Execute commands on start of all loops"),
                              ref Configuration.ExecuteCommandsPreLoop, ref Configuration.CustomCommandsPreLoop, ref preLoopCommand);
 
                 ImGui.Separator();
 
                 ImGui.TextColored(ImGuiHelper.VersionColor,
-                                  $"The following are also done between loop, if Between Loop is enabled (currently {(Configuration.EnableBetweenLoopActions ? "enabled" : "disabled")})");
+                                  Loc.F("The following are also done between loop, if Between Loop is enabled (currently {0})", (Configuration.EnableBetweenLoopActions ? Loc.T("enabled") : Loc.T("disabled"))));
 
-                if (ImGui.Checkbox("Retire To ", ref Configuration.RetireMode))
+                if (ImGui.Checkbox(Loc.T("Retire To "), ref Configuration.RetireMode))
                     Configuration.Save();
 
                 using (ImRaii.Disabled(!Configuration.RetireMode))
@@ -2635,14 +2635,14 @@ public static class ConfigTab
 
                     if (Configuration is { RetireMode: true, RetireLocationEnum: RetireLocation.Personal_Home })
                     {
-                        if (ImGui.Button("Add Current Position"))
+                        if (ImGui.Button(Loc.T("Add Current Position")))
                         {
                             Configuration.PersonalHomeEntrancePath.Add(Player.Position);
                             Configuration.Save();
                         }
 
                         ImGuiComponents
-                           .HelpMarker("For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position");
+                           .HelpMarker(Loc.T("For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position"));
 
                         using (ImRaii.ListBox("##PersonalHomeVector3List", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X,
                                                                                                        (ImGui.GetTextLineHeightWithSpacing() * Configuration.PersonalHomeEntrancePath.Count) + 5)))
@@ -2670,14 +2670,14 @@ public static class ConfigTab
 
                     if (Configuration is { RetireMode: true, RetireLocationEnum: RetireLocation.FC_Estate })
                     {
-                        if (ImGui.Button("Add Current Position"))
+                        if (ImGui.Button(Loc.T("Add Current Position")))
                         {
                             Configuration.FCEstateEntrancePath.Add(Player.Position);
                             Configuration.Save();
                         }
 
                         ImGuiComponents
-                           .HelpMarker("For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position");
+                           .HelpMarker(Loc.T("For most houses where the door is a straight shot from teleport location this is not needed, in the rare situations where the door needs a path to get to it, you can create that path here, or if your door seems to be further away from the teleport location than your neighbors, simply goto your door and hit Add Current Position"));
 
                         using (ImRaii.ListBox("##FCEstateVector3List", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, (ImGui.GetTextLineHeightWithSpacing() * Configuration.FCEstateEntrancePath.Count) + 5)))
                         {
@@ -2703,7 +2703,7 @@ public static class ConfigTab
                     }
                 }
 
-                if (ImGui.Checkbox("Auto Equip Recommended Gear", ref Configuration.AutoEquipRecommendedGear))
+                if (ImGui.Checkbox(Loc.T("Auto Equip Recommended Gear"), ref Configuration.AutoEquipRecommendedGear))
                     Configuration.Save();
 
                 using (ImRaii.Disabled(!Configuration.AutoEquipRecommendedGear))
@@ -2726,7 +2726,7 @@ public static class ConfigTab
                     }
                 }
 
-                ImGuiComponents.HelpMarker("Vanilla - Uses Gear from Armory Chest Only\nGearsetter - Asks gearsetter, can move old items to inventory\nStylist - Uses your stylist settings");
+                ImGuiComponents.HelpMarker(Loc.T("Vanilla - Uses Gear from Armory Chest Only\nGearsetter - Asks gearsetter, can move old items to inventory\nStylist - Uses your stylist settings"));
 
 
                 if (Configuration.AutoEquipRecommendedGear)
@@ -2736,13 +2736,13 @@ public static class ConfigTab
                         using (ImRaii.Disabled(!Gearsetter_IPCSubscriber.IsEnabled))
                         {
                             ImGui.Indent();
-                            if (ImGui.Checkbox("Move old items to inventory", ref Configuration.AutoEquipRecommendedGearGearsetterOldToInventory))
+                            if (ImGui.Checkbox(Loc.T("Move old items to inventory"), ref Configuration.AutoEquipRecommendedGearGearsetterOldToInventory))
                                 Configuration.Save();
-                            ImGuiComponents.HelpMarker("Except for weapons, this will move the gear to be replaced to the inventory.");
+                            ImGuiComponents.HelpMarker(Loc.T("Except for weapons, this will move the gear to be replaced to the inventory."));
                             ImGui.Unindent();
                         }
 
-                    if (!Gearsetter_IPCSubscriber.IsEnabled && !Stylist_IPCSubscriber.IsEnabled) ImGui.Text("* Items outside the armoury chest requires Gearsetter or Stylist plugin");
+                    if (!Gearsetter_IPCSubscriber.IsEnabled && !Stylist_IPCSubscriber.IsEnabled) ImGui.Text(Loc.T("* Items outside the armoury chest requires Gearsetter or Stylist plugin"));
 
 
                     if (Configuration.AutoEquipRecommendedGearSource == GearsetUpdateSource.Gearsetter && !Gearsetter_IPCSubscriber.IsEnabled ||
@@ -2757,33 +2757,33 @@ public static class ConfigTab
                     ImGui.Unindent();
                 }
 
-                if (ImGui.Checkbox("Auto Repair", ref Configuration.AutoRepair))
+                if (ImGui.Checkbox(Loc.T("Auto Repair"), ref Configuration.AutoRepair))
                     Configuration.Save();
 
                 if (Configuration.AutoRepair)
                 {
                     ImGui.SameLine();
 
-                    if (ImGui.RadioButton("Self", Configuration.AutoRepairSelf))
+                    if (ImGui.RadioButton(Loc.T("Self"), Configuration.AutoRepairSelf))
                     {
                         Configuration.AutoRepairSelf = true;
                         Configuration.Save();
                     }
 
                     ImGui.SameLine();
-                    ImGuiComponents.HelpMarker("Will use DarkMatter to Self Repair (Requires Leveled Crafters!)");
+                    ImGuiComponents.HelpMarker(Loc.T("Will use DarkMatter to Self Repair (Requires Leveled Crafters!)"));
                     ImGui.SameLine();
 
-                    if (ImGui.RadioButton("CityNpc", !Configuration.AutoRepairSelf))
+                    if (ImGui.RadioButton(Loc.T("CityNpc"), !Configuration.AutoRepairSelf))
                     {
                         Configuration.AutoRepairSelf = false;
                         Configuration.Save();
                     }
 
                     ImGui.SameLine();
-                    ImGuiComponents.HelpMarker("Will use preferred repair npc to repair.");
+                    ImGuiComponents.HelpMarker(Loc.T("Will use preferred repair npc to repair."));
                     ImGui.Indent();
-                    ImGui.Text("Trigger @");
+                    ImGui.Text(Loc.T("Trigger @"));
                     ImGui.SameLine();
                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
                     int autoRepairPct = (int)Configuration.AutoRepairPct;
@@ -2796,15 +2796,15 @@ public static class ConfigTab
                     ImGui.PopItemWidth();
                     if (!Configuration.AutoRepairSelf)
                     {
-                        ImGui.Text("Preferred Repair NPC: ");
-                        ImGuiComponents.HelpMarker("It's a good idea to match the Repair NPC with Summoning Bell and if possible Retire Location");
+                        ImGui.Text(Loc.T("Preferred Repair NPC: "));
+                        ImGuiComponents.HelpMarker(Loc.T("It's a good idea to match the Repair NPC with Summoning Bell and if possible Retire Location"));
                         ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
                         if (ImGui.BeginCombo("##PreferredRepair",
                                              Configuration.PreferredRepairNPC != null ?
                                                  $"{CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Configuration.PreferredRepairNPC.Name.ToLowerInvariant())} ({Svc.Data.GetExcelSheet<TerritoryType>()?.GetRowOrDefault(Configuration.PreferredRepairNPC.TerritoryType)?.PlaceName.ValueNullable?.Name.ToString()})  ({MapHelper.ConvertWorldXZToMap(Configuration.PreferredRepairNPC.Position.ToVector2(), Svc.Data.GetExcelSheet<TerritoryType>().GetRow(Configuration.PreferredRepairNPC.TerritoryType).Map.Value!).X.ToString("0.0", CultureInfo.InvariantCulture)}, {MapHelper.ConvertWorldXZToMap(Configuration.PreferredRepairNPC.Position.ToVector2(), Svc.Data.GetExcelSheet<TerritoryType>().GetRow(Configuration.PreferredRepairNPC.TerritoryType).Map.Value).Y.ToString("0.0", CultureInfo.InvariantCulture)})" :
-                                                 "Grand Company Inn"))
+                                                 Loc.T("Grand Company Inn")))
                         {
-                            if (ImGui.Selectable("Grand Company Inn", Configuration.PreferredRepairNPC == null))
+                            if (ImGui.Selectable(Loc.T("Grand Company Inn"), Configuration.PreferredRepairNPC == null))
                             {
                                 Configuration.PreferredRepairNPC = null;
                                 Configuration.Save();
@@ -2838,20 +2838,20 @@ public static class ConfigTab
                     ImGui.Unindent();
                 }
 
-                if (ImGui.Checkbox("Auto Consume", ref Configuration.AutoConsume))
+                if (ImGui.Checkbox(Loc.T("Auto Consume"), ref Configuration.AutoConsume))
                     Configuration.Save();
 
-                ImGuiComponents.HelpMarker("AutoDuty will consume these items on run and between each loop (if status does not exist)");
+                ImGuiComponents.HelpMarker(Loc.T("AutoDuty will consume these items on run and between each loop (if status does not exist)"));
                 if (Configuration.AutoConsume)
                 {
                     ImGui.SameLine();
                     ImGui.Columns(3, "##AutoConsumeColumns");
                     //ImGui.SameLine(0, 5);
                     ImGui.NextColumn();
-                    if (ImGui.Checkbox("Ignore Status", ref Configuration.AutoConsumeIgnoreStatus))
+                    if (ImGui.Checkbox(Loc.T("Ignore Status"), ref Configuration.AutoConsumeIgnoreStatus))
                         Configuration.Save();
 
-                    ImGuiComponents.HelpMarker("AutoDuty will consume these items on run and between each loop every time (even if status does exists)");
+                    ImGuiComponents.HelpMarker(Loc.T("AutoDuty will consume these items on run and between each loop every time (even if status does exists)"));
                     ImGui.NextColumn();
                     //ImGui.SameLine(0, 5);
 
@@ -2859,13 +2859,13 @@ public static class ConfigTab
 
                     using (ImRaii.Disabled(Configuration.AutoConsumeIgnoreStatus))
                     {
-                        if (ImGui.InputInt("Min time remaining", ref Configuration.AutoConsumeTime, 1))
+                        if (ImGui.InputInt(Loc.T("Min time remaining"), ref Configuration.AutoConsumeTime, 1))
                         {
                             Configuration.AutoConsumeTime = Math.Clamp(Configuration.AutoConsumeTime, 0, 59);
                             Configuration.Save();
                         }
 
-                        ImGuiComponents.HelpMarker("If the status has less than this amount of time remaining (in minutes), it will consume these items");
+                        ImGuiComponents.HelpMarker(Loc.T("If the status has less than this amount of time remaining (in minutes), it will consume these items"));
                     }
 
                     ImGui.PopItemWidth();
@@ -2873,7 +2873,7 @@ public static class ConfigTab
                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - 115 * ImGuiHelpers.GlobalScale);
                     if (ImGui.BeginCombo("##SelectAutoConsumeItem", consumableItemsSelectedItem.Name))
                     {
-                        ImGui.InputTextWithHint("Item Name", "Start typing item name to search", ref consumableItemsItemNameInput, 1000);
+                        ImGui.InputTextWithHint(Loc.T("Item Name"), Loc.T("Start typing item name to search"), ref consumableItemsItemNameInput, 1000);
                         foreach (ConsumableItem? item in ConsumableItems.Where(x => x.Name.Contains(consumableItemsItemNameInput, StringComparison.InvariantCultureIgnoreCase))!)
                             if (ImGui.Selectable($"{item.Name}"))
                                 consumableItemsSelectedItem = item;
@@ -2886,7 +2886,7 @@ public static class ConfigTab
                     ImGui.SameLine(0, 5);
                     using (ImRaii.Disabled(consumableItemsSelectedItem == null))
                     {
-                        if (ImGui.Button("Add Item"))
+                        if (ImGui.Button(Loc.T("Add Item")))
                         {
                             if (Configuration.AutoConsumeItemsList.Any(x => x.Key == consumableItemsSelectedItem!.StatusId))
                                 Configuration.AutoConsumeItemsList.RemoveAll(x => x.Key == consumableItemsSelectedItem!.StatusId);
@@ -2925,7 +2925,7 @@ public static class ConfigTab
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-        bool betweenLoopHeader = ImGui.Selectable("Between Loop Settings", betweenLoopHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+        bool betweenLoopHeader = ImGui.Selectable(Loc.T("Between Loop Settings"), betweenLoopHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
         ImGui.PopStyleVar();
         if (ImGui.IsItemHovered())
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -2936,59 +2936,59 @@ public static class ConfigTab
         {
             ImGui.Columns(2, "##BetweenLoopHeaderColumns");
 
-            if (ImGui.Checkbox("Enable###BetweenLoopEnable", ref Configuration.EnableBetweenLoopActions))
+            if (ImGui.Checkbox(Loc.T("Enable###BetweenLoopEnable"), ref Configuration.EnableBetweenLoopActions))
                 Configuration.Save();
 
             using (ImRaii.Disabled(!Configuration.EnableBetweenLoopActions))
             {
                 ImGui.NextColumn();
 
-                if (ImGui.Checkbox("Run on last Loop###BetweenLoopEnableLastLoop", ref Configuration.ExecuteBetweenLoopActionLastLoop))
+                if (ImGui.Checkbox(Loc.T("Run on last Loop###BetweenLoopEnableLastLoop"), ref Configuration.ExecuteBetweenLoopActionLastLoop))
                     Configuration.Save();
 
                 ImGui.Columns(1);
 
                 ImGui.Separator();
                 ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcItemWidth());
-                if (ImGui.InputInt("(s) Wait time between loops", ref Configuration.WaitTimeBeforeAfterLoopActions, 10, 100))
+                if (ImGui.InputInt(Loc.T("(s) Wait time between loops"), ref Configuration.WaitTimeBeforeAfterLoopActions, 10, 100))
                 {
                     if (Configuration.WaitTimeBeforeAfterLoopActions < 0) Configuration.WaitTimeBeforeAfterLoopActions = 0;
                     Configuration.Save();
                 }
                 ImGui.PopItemWidth();
-                ImGuiComponents.HelpMarker("Will delay all AutoDuty between-loop Processes for X seconds.");
+                ImGuiComponents.HelpMarker(Loc.T("Will delay all AutoDuty between-loop Processes for X seconds."));
                 ImGui.Separator();
 
-                MakeCommands("Execute commands in between of all loops", ref Configuration.ExecuteCommandsBetweenLoop, ref Configuration.CustomCommandsBetweenLoop, ref betweenLoopCommand);
+                MakeCommands(Loc.T("Execute commands in between of all loops"), ref Configuration.ExecuteCommandsBetweenLoop, ref Configuration.CustomCommandsBetweenLoop, ref betweenLoopCommand);
 
-                if (ImGui.Checkbox("Auto Extract", ref Configuration.AutoExtract))
+                if (ImGui.Checkbox(Loc.T("Auto Extract"), ref Configuration.AutoExtract))
                     Configuration.Save();
 
                 if (Configuration.AutoExtract)
                 {
                     ImGui.SameLine(0, 10);
-                    if (ImGui.RadioButton("Equipped", !Configuration.autoExtractAll))
+                    if (ImGui.RadioButton(Loc.T("Equipped"), !Configuration.autoExtractAll))
                     {
                         Configuration.AutoExtractAll = false;
                         Configuration.Save();
                     }
                     ImGui.SameLine(0, 5);
-                    if (ImGui.RadioButton("All", Configuration.autoExtractAll))
+                    if (ImGui.RadioButton(Loc.T("All"), Configuration.autoExtractAll))
                     {
                         Configuration.AutoExtractAll = true;
                         Configuration.Save();
                     }
                 }
 
-                if (ImGui.Checkbox("Auto open gear coffers", ref Configuration.AutoOpenCoffers))
+                if (ImGui.Checkbox(Loc.T("Auto open gear coffers"), ref Configuration.AutoOpenCoffers))
                     Configuration.Save();
 
-                ImGuiComponents.HelpMarker("AutoDuty will open gear coffers (like paladin arms) between each loop");
+                ImGuiComponents.HelpMarker(Loc.T("AutoDuty will open gear coffers (like paladin arms) between each loop"));
                 if (Configuration.AutoOpenCoffers)
                     unsafe
                     {
                         ImGui.Indent();
-                        ImGui.Text("Open Coffers with Gearset: ");
+                        ImGui.Text(Loc.T("Open Coffers with Gearset: "));
                         ImGui.AlignTextToFramePadding();
                         ImGui.SameLine();
 
@@ -3001,9 +3001,9 @@ public static class ConfigTab
                         }
 
 
-                        if (ImGui.BeginCombo("##CofferGearsetSelection", Configuration.AutoOpenCoffersGearset != null ? module->GetGearset(Configuration.AutoOpenCoffersGearset.Value)->NameString : "Current Gearset"))
+                        if (ImGui.BeginCombo("##CofferGearsetSelection", Configuration.AutoOpenCoffersGearset != null ? module->GetGearset(Configuration.AutoOpenCoffersGearset.Value)->NameString : Loc.T("Current Gearset")))
                         {
-                            if (ImGui.Selectable("Current Gearset", Configuration.AutoOpenCoffersGearset == null))
+                            if (ImGui.Selectable(Loc.T("Current Gearset"), Configuration.AutoOpenCoffersGearset == null))
                             {
                                 Configuration.AutoOpenCoffersGearset = null;
                                 Configuration.Save();
@@ -3022,15 +3022,15 @@ public static class ConfigTab
                             ImGui.EndCombo();
                         }
 
-                        if (ImGui.Checkbox("Use Blacklist", ref Configuration.AutoOpenCoffersBlacklistUse))
+                        if (ImGui.Checkbox(Loc.T("Use Blacklist"), ref Configuration.AutoOpenCoffersBlacklistUse))
                             Configuration.Save();
 
-                        ImGuiComponents.HelpMarker("Option to disable some coffers from being opened automatically.");
+                        ImGuiComponents.HelpMarker(Loc.T("Option to disable some coffers from being opened automatically."));
                         if (Configuration.AutoOpenCoffersBlacklistUse)
                         {
-                            if (ImGui.BeginCombo("Select Coffer", autoOpenCoffersSelectedItem.Value))
+                            if (ImGui.BeginCombo(Loc.T("Select Coffer"), autoOpenCoffersSelectedItem.Value))
                             {
-                                ImGui.InputTextWithHint("Coffer Name", "Start typing coffer name to search", ref autoOpenCoffersNameInput, 1000);
+                                ImGui.InputTextWithHint(Loc.T("Coffer Name"), Loc.T("Start typing coffer name to search"), ref autoOpenCoffersNameInput, 1000);
                                 foreach (KeyValuePair<uint, Item> item in 
                                          Items.Where(x => CofferHelper.ValidCoffer(x.Value) && x.Value.Name.ToString().Contains(autoOpenCoffersNameInput, StringComparison.InvariantCultureIgnoreCase)))
                                     if (ImGui.Selectable($"{item.Value.Name.ToString()}"))
@@ -3041,7 +3041,7 @@ public static class ConfigTab
                             ImGui.SameLine(0, 5);
                             using (ImRaii.Disabled(autoOpenCoffersSelectedItem.Value.IsNullOrEmpty()))
                             {
-                                if (ImGui.Button("Add Coffer"))
+                                if (ImGui.Button(Loc.T("Add Coffer")))
                                 {
                                     if (!Configuration.AutoOpenCoffersBlacklist.TryAdd(autoOpenCoffersSelectedItem.Key, autoOpenCoffersSelectedItem.Value))
                                     {
@@ -3073,7 +3073,7 @@ public static class ConfigTab
 
                 using (ImGuiHelper.RequiresPlugin(ExternalPlugin.AutoRetainer, "DiscardConfig", inline: true))
                 {
-                    if (ImGui.Checkbox("Discard Items", ref Configuration.DiscardItems)) 
+                    if (ImGui.Checkbox(Loc.T("Discard Items"), ref Configuration.DiscardItems)) 
                         Configuration.Save();
                 }
                 if (!AutoRetainer_IPCSubscriber.IsEnabled)
@@ -3087,7 +3087,7 @@ public static class ConfigTab
                 ImGui.Columns(2, "##DesynthColumns");
                 float columnY = ImGui.GetCursorPosY();
 
-                if (ImGui.Checkbox("Auto Desynth", ref Configuration.autoDesynth))
+                if (ImGui.Checkbox(Loc.T("Auto Desynth"), ref Configuration.autoDesynth))
                 {
                     Configuration.AutoDesynth = Configuration.autoDesynth;
                     Configuration.Save();
@@ -3095,7 +3095,7 @@ public static class ConfigTab
                 if (Configuration.AutoDesynth)
                 {
                     ImGui.Indent();
-                    if (ImGui.Checkbox("Only Skill Ups", ref Configuration.autoDesynthSkillUp))
+                    if (ImGui.Checkbox(Loc.T("Only Skill Ups"), ref Configuration.autoDesynthSkillUp))
                     {
                         Configuration.AutoDesynthSkillUp = Configuration.autoDesynthSkillUp;
                         Configuration.Save();
@@ -3103,8 +3103,8 @@ public static class ConfigTab
                     if (Configuration.AutoDesynthSkillUp)
                     {
                         ImGui.Indent();
-                        ImGui.Text("Item Level Limit");
-                        ImGuiComponents.HelpMarker("Stops desynthesising an item once your desynthesis skill reaches the Item Level + this limit.");
+                        ImGui.Text(Loc.T("Item Level Limit"));
+                        ImGuiComponents.HelpMarker(Loc.T("Stops desynthesising an item once your desynthesis skill reaches the Item Level + this limit."));
                         ImGui.SameLine();
                         ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
                         if (ImGui.SliderInt("##AutoDesynthSkillUpLimit", ref Configuration.AutoDesynthSkillUpLimit, 0, 50))
@@ -3116,10 +3116,10 @@ public static class ConfigTab
                         ImGui.Unindent();
                     }
 
-                    if (ImGui.Checkbox($"Protect Gearsets##Desynth{nameof(Configuration.AutoDesynthNoGearset)}", ref Configuration.AutoDesynthNoGearset)) 
+                    if (ImGui.Checkbox(Loc.F("Protect Gearsets##Desynth{0}", nameof(Configuration.AutoDesynthNoGearset)), ref Configuration.AutoDesynthNoGearset)) 
                         Configuration.Save();
 
-                    if (ImGui.CollapsingHeader("Desynth Categories"))
+                    if (ImGui.CollapsingHeader(Loc.T("Desynth Categories")))
                     {
                         ImGui.Indent();
                         AgentSalvage.SalvageItemCategory[] values = Enum.GetValues<AgentSalvage.SalvageItemCategory>();
@@ -3144,7 +3144,7 @@ public static class ConfigTab
                 //ImGui.SameLine(0, 5);
                 using (ImGuiHelper.RequiresPlugin(ExternalPlugin.AutoRetainer, "GCTurnin"))
                 {
-                    if (ImGui.Checkbox("Auto GC Turnin", ref Configuration.autoGCTurnin))
+                    if (ImGui.Checkbox(Loc.T("Auto GC Turnin"), ref Configuration.autoGCTurnin))
                     {
                         Configuration.AutoGCTurnin = Configuration.autoGCTurnin;
                         Configuration.Save();
@@ -3152,7 +3152,7 @@ public static class ConfigTab
                     if (Configuration.AutoGCTurnin)
                     {
                         ImGui.Indent();
-                        if (ImGui.Checkbox("Inventory Slots Left @", ref Configuration.AutoGCTurninSlotsLeftBool))
+                        if (ImGui.Checkbox(Loc.T("Inventory Slots Left @"), ref Configuration.AutoGCTurninSlotsLeftBool))
                             Configuration.Save();
                         ImGui.SameLine(0);
                         using (ImRaii.Disabled(!Configuration.AutoGCTurninSlotsLeftBool))
@@ -3178,7 +3178,7 @@ public static class ConfigTab
                             }
                             ImGui.PopItemWidth();
                         }
-                        if (ImGui.Checkbox("Use GC Aetheryte Ticket", ref Configuration.AutoGCTurninUseTicket)) 
+                        if (ImGui.Checkbox(Loc.T("Use GC Aetheryte Ticket"), ref Configuration.AutoGCTurninUseTicket)) 
                             Configuration.Save();
                         ImGui.Unindent();
                     }
@@ -3194,10 +3194,10 @@ public static class ConfigTab
 
                 ImGui.Columns(2, "TripleTriadColumns");
                 ImGui.SetColumnWidth(0, 200 * ImGuiHelpers.GlobalScale);
-                if (ImGui.Checkbox("Register Triple Triad Cards", ref Configuration.TripleTriadRegister))
+                if (ImGui.Checkbox(Loc.T("Register Triple Triad Cards"), ref Configuration.TripleTriadRegister))
                     Configuration.Save();
                 ImGui.NextColumn();
-                if (ImGui.Checkbox("Sell Triple Triad Cards", ref Configuration.TripleTriadSell))
+                if (ImGui.Checkbox(Loc.T("Sell Triple Triad Cards"), ref Configuration.TripleTriadSell))
                     Configuration.Save();
 
                 if (Configuration.TripleTriadSell)
@@ -3205,7 +3205,7 @@ public static class ConfigTab
                     ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
 
 
-                    ImGui.Text("Slots occupied");
+                    ImGui.Text(Loc.T("Slots occupied"));
                     ImGui.SameLine();
                     float curX = ImGui.GetCursorPosX();
                     if (Configuration.UseSliderInputs  && ImGui.SliderInt("###TripleTriadSellingMinSlotSlider", ref Configuration.TripleTriadSellMinSlotCount, 1, 5) ||
@@ -3215,7 +3215,7 @@ public static class ConfigTab
                         Configuration.Save();
                     }
 
-                    ImGui.Text("Card count");
+                    ImGui.Text(Loc.T("Card count"));
                     ImGui.SameLine();
                     ImGui.SetCursorPosX(curX);
                     if (Configuration.UseSliderInputs  && ImGui.SliderInt("###TripleTriadSellingMinItemSlider", ref Configuration.TripleTriadSellMinItemCount, 1, 99) ||
@@ -3232,14 +3232,14 @@ public static class ConfigTab
 
                 using (ImGuiHelper.RequiresPlugin(ExternalPlugin.AutoRetainer, "AR", inline: true))
                 {
-                    if (ImGui.Checkbox("Enable AutoRetainer Integration", ref Configuration.EnableAutoRetainer))
+                    if (ImGui.Checkbox(Loc.T("Enable AutoRetainer Integration"), ref Configuration.EnableAutoRetainer))
                         Configuration.Save();
                 }
                 if (Configuration.EnableAutoRetainer)
                 {
                     ImGui.Indent();
-                    ImGui.Text("Preferred Summoning Bell Location: ");
-                    ImGuiComponents.HelpMarker("No matter what location is chosen, if there is a summoning bell in the location you are in when this is invoked it will go there instead");
+                    ImGui.Text(Loc.T("Preferred Summoning Bell Location: "));
+                    ImGuiComponents.HelpMarker(Loc.T("No matter what location is chosen, if there is a summoning bell in the location you are in when this is invoked it will go there instead"));
                     if (ImGui.BeginCombo("##PreferredBell", Configuration.PreferredSummoningBellEnum.ToCustomString()))
                     {
                         foreach (SummoningBellLocations summoningBells in Enum.GetValues(typeof(SummoningBellLocations)))
@@ -3254,7 +3254,7 @@ public static class ConfigTab
 
                     ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
                     ImGui.AlignTextToFramePadding();
-                    ImGui.Text("Waiting up to...");
+                    ImGui.Text(Loc.T("Waiting up to..."));
                     ImGui.SameLine();
                     if (Configuration.UseSliderInputs && ImGui.SliderLong("###AutoRetainerTimeWaitingSlider", ref Configuration.AutoRetainer_RemainingTime, 0L, 300L) ||
                         !Configuration.UseSliderInputs && ImGui.InputLong("###AutoRetainerTimeWaitingInput", ref Configuration.AutoRetainer_RemainingTime, step: 1L, stepFast: 10L))
@@ -3263,7 +3263,7 @@ public static class ConfigTab
                         Configuration.Save();
                     }
                     ImGui.SameLine();
-                    ImGui.Text("seconds");
+                    ImGui.Text(Loc.T("seconds"));
                     ImGui.PopItemWidth();
                     ImGui.Unindent();
                 }
@@ -3280,7 +3280,7 @@ public static class ConfigTab
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-        bool terminationHeader = ImGui.Selectable("Loop Termination Settings", terminationHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
+        bool terminationHeader = ImGui.Selectable(Loc.T("Loop Termination Settings"), terminationHeaderSelected, ImGuiSelectableFlags.DontClosePopups);
         ImGui.PopStyleVar();
         if (ImGui.IsItemHovered())
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -3288,14 +3288,14 @@ public static class ConfigTab
             terminationHeaderSelected = !terminationHeaderSelected;
         if (terminationHeaderSelected == true)
         {
-            if (ImGui.Checkbox("Enable###TerminationEnable", ref Configuration.EnableTerminationActions))
+            if (ImGui.Checkbox(Loc.T("Enable###TerminationEnable"), ref Configuration.EnableTerminationActions))
                 Configuration.Save();
 
             using (ImRaii.Disabled(!Configuration.EnableTerminationActions))
             {
                 ImGui.Separator();
 
-                if (ImGui.Checkbox("Stop Looping @ Level", ref Configuration.StopLevel))
+                if (ImGui.Checkbox(Loc.T("Stop Looping @ Level"), ref Configuration.StopLevel))
                     Configuration.Save();
 
                 if (Configuration.StopLevel)
@@ -3320,21 +3320,21 @@ public static class ConfigTab
                     }
                     ImGui.PopItemWidth();
                 }
-                ImGuiComponents.HelpMarker("Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.");
-                if (ImGui.Checkbox("Stop When No Rested XP", ref Configuration.StopNoRestedXP))
+                ImGuiComponents.HelpMarker(Loc.T("Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated."));
+                if (ImGui.Checkbox(Loc.T("Stop When No Rested XP"), ref Configuration.StopNoRestedXP))
                     Configuration.Save();
 
-                ImGuiComponents.HelpMarker("Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.");
-                if (ImGui.Checkbox("Stop Looping When Reach Item Qty", ref Configuration.StopItemQty))
+                ImGuiComponents.HelpMarker(Loc.T("Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated."));
+                if (ImGui.Checkbox(Loc.T("Stop Looping When Reach Item Qty"), ref Configuration.StopItemQty))
                     Configuration.Save();
 
-                ImGuiComponents.HelpMarker("Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated.");
+                ImGuiComponents.HelpMarker(Loc.T("Looping will stop when these conditions are reached, so long as an adequate number of loops have been allocated."));
                 if (Configuration.StopItemQty)
                 {
                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - 125 * ImGuiHelpers.GlobalScale);
-                    if (ImGui.BeginCombo("Select Item", stopItemQtySelectedItem.Value))
+                    if (ImGui.BeginCombo(Loc.T("Select Item"), stopItemQtySelectedItem.Value))
                     {
-                        ImGui.InputTextWithHint("Item Name", "Start typing item name to search", ref stopItemQtyItemNameInput, 1000);
+                        ImGui.InputTextWithHint(Loc.T("Item Name"), Loc.T("Start typing item name to search"), ref stopItemQtyItemNameInput, 1000);
                         foreach (KeyValuePair<uint, Item> item in Items.Where(x => x.Value.Name.ToString().Contains(stopItemQtyItemNameInput, StringComparison.InvariantCultureIgnoreCase))!)
                             if (ImGui.Selectable($"{item.Value.Name.ToString()}"))
                                 stopItemQtySelectedItem = new KeyValuePair<uint, string>(item.Key, item.Value.Name.ToString());
@@ -3342,13 +3342,13 @@ public static class ConfigTab
                     }
                     ImGui.PopItemWidth();
                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - 220 * ImGuiHelpers.GlobalScale);
-                    if (ImGui.InputInt("Quantity", ref Configuration.StopItemQtyInt, 1, 10))
+                    if (ImGui.InputInt(Loc.T("Quantity"), ref Configuration.StopItemQtyInt, 1, 10))
                         Configuration.Save();
 
                     ImGui.SameLine(0, 5);
                     using (ImRaii.Disabled(stopItemQtySelectedItem.Value.IsNullOrEmpty()))
                     {
-                        if (ImGui.Button("Add Item"))
+                        if (ImGui.Button(Loc.T("Add Item")))
                         {
                             if (!Configuration.StopItemQtyItemDictionary.TryAdd(stopItemQtySelectedItem.Key, new KeyValuePair<string, int>(stopItemQtySelectedItem.Value, Configuration.StopItemQtyInt)))
                             {
@@ -3364,7 +3364,7 @@ public static class ConfigTab
 
                     foreach (KeyValuePair<uint, KeyValuePair<string, int>> item in Configuration.StopItemQtyItemDictionary)
                     {
-                        ImGui.Selectable($"{item.Value.Key} (Qty: {item.Value.Value})");
+                        ImGui.Selectable(Loc.F("{0} (Qty: {1})", item.Value.Key, item.Value.Value));
                         if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
                         {
                             Configuration.StopItemQtyItemDictionary.Remove(item);
@@ -3372,18 +3372,18 @@ public static class ConfigTab
                         }
                     }
                     ImGui.EndListBox();
-                    if (ImGui.Checkbox("Stop Looping Only When All Items Obtained", ref Configuration.StopItemAll))
+                    if (ImGui.Checkbox(Loc.T("Stop Looping Only When All Items Obtained"), ref Configuration.StopItemAll))
                         Configuration.Save();
                 }
 
-                if (ImGui.Checkbox("Stop Looping when BLU spell unlocked", ref Configuration.TerminationBLUSpellsEnabled))
+                if (ImGui.Checkbox(Loc.T("Stop Looping when BLU spell unlocked"), ref Configuration.TerminationBLUSpellsEnabled))
                     Configuration.Save();
 
                 if (Configuration.TerminationBLUSpellsEnabled)
                 {
                     ImGui.Indent();
 
-                    if(ImGui.BeginCombo("##TerminationBlueSpell", "Select BLU spell"))
+                    if(ImGui.BeginCombo("##TerminationBlueSpell", Loc.T("Select BLU spell")))
                     {
                         foreach (BLUHelper.BLUSpell bluSpell in BLUHelper.spells)
                         {
@@ -3414,16 +3414,16 @@ public static class ConfigTab
                         }
                         ImGui.EndListBox();
                     }
-                    if (ImGui.Checkbox("Stop Looping Only When All Spells Unlocked", ref Configuration.TerminationBLUSpellsAll))
+                    if (ImGui.Checkbox(Loc.T("Stop Looping Only When All Spells Unlocked"), ref Configuration.TerminationBLUSpellsAll))
                         Configuration.Save();
 
                     ImGui.Unindent();
                 }
 
-                MakeCommands("Execute commands on termination of all loops",
+                MakeCommands(Loc.T("Execute commands on termination of all loops"),
                              ref Configuration.ExecuteCommandsTermination,  ref Configuration.CustomCommandsTermination, ref terminationCommand);
 
-                if (ImGui.Checkbox("Play Sound on Completion of All Loops: ", ref Configuration.PlayEndSound)) //Heavily Inspired by ChatAlerts
+                if (ImGui.Checkbox(Loc.T("Play Sound on Completion of All Loops: "), ref Configuration.PlayEndSound)) //Heavily Inspired by ChatAlerts
                         Configuration.Save();
                 if (Configuration.PlayEndSound)
                 {
@@ -3433,7 +3433,7 @@ public static class ConfigTab
                     DrawGameSound();
                 }
 
-                ImGui.Text("On Completion of All Loops: ");
+                ImGui.Text(Loc.T("On Completion of All Loops: "));
                 ImGui.SameLine(0, 10);
                 ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
                 if (ImGui.BeginCombo("##ConfigTerminationMethod", Configuration.TerminationMethodEnum.ToCustomString()))
@@ -3452,7 +3452,7 @@ public static class ConfigTab
                 if (Configuration.TerminationMethodEnum is TerminationMode.Kill_Client or TerminationMode.Kill_PC or TerminationMode.Logout)
                 {
                     ImGui.Indent();
-                    if (ImGui.Checkbox("Keep Termination option after execution ", ref Configuration.TerminationKeepActive))
+                    if (ImGui.Checkbox(Loc.T("Keep Termination option after execution "), ref Configuration.TerminationKeepActive))
                         Configuration.Save();
                     ImGui.Unindent();
                 }
@@ -3464,7 +3464,7 @@ public static class ConfigTab
         ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
 
         ImGui.SetItemAllowOverlap();
-        if (ImGui.Selectable("Multiboxing", multiboxHeaderSelected, ImGuiSelectableFlags.DontClosePopups))
+        if (ImGui.Selectable(Loc.T("Multiboxing"), multiboxHeaderSelected, ImGuiSelectableFlags.DontClosePopups))
             multiboxHeaderSelected = !multiboxHeaderSelected;
 
         ImGui.PopStyleVar();
@@ -3473,11 +3473,11 @@ public static class ConfigTab
 
         if (multiboxHeaderSelected)
         {
-            ImGui.TextColored(GradientColor.Get(ImGuiHelper.ExperimentalColor, ImGuiHelper.ExperimentalColor2, 500), "EXTREMELY EXPERIMENTAL");
+            ImGui.TextColored(GradientColor.Get(ImGuiHelper.ExperimentalColor, ImGuiHelper.ExperimentalColor2, 500), Loc.T("EXTREMELY EXPERIMENTAL"));
 
-            ImGuiEx.TextWrapped("Step 1: Have 4 clients logged in and ready with AD open on the same data center not in a party");
-            ImGuiEx.TextWrapped("Step 2: One of the clients becomes the host. The host will lead the others. Select host below on the client you want to become host");
-            ImGuiEx.TextWrapped("Step 3: Select if you want to use Named Pipes or TCP to connect. While both works in either case, Pipes are recommended when all clients are on the same pc. TCP if not.");
+            ImGuiEx.TextWrapped(Loc.T("Step 1: Have 4 clients logged in and ready with AD open on the same data center not in a party"));
+            ImGuiEx.TextWrapped(Loc.T("Step 2: One of the clients becomes the host. The host will lead the others. Select host below on the client you want to become host"));
+            ImGuiEx.TextWrapped(Loc.T("Step 3: Select if you want to use Named Pipes or TCP to connect. While both works in either case, Pipes are recommended when all clients are on the same pc. TCP if not."));
             ImGui.Separator();
 
             uint text     = ImGui.GetColorU32(ImGuiCol.Text);
@@ -3485,24 +3485,24 @@ public static class ConfigTab
 
             using (ImRaii.PushColor(ImGuiCol.Text, ConfigurationMain.MultiboxUtility.transportType == TransportType.NamedPipe ? text : disabled))
             {
-                ImGui.TextWrapped("Named Pipes");
-                ImGuiEx.TextWrapped("Step 4: The pipe name needs to match between clients and host");
-                ImGuiEx.TextWrapped("Step 5: On the clients, the server name can be used to connect to hosts on other computers. The default of \".\" is the local computer.");
+                ImGui.TextWrapped(Loc.T("Named Pipes"));
+                ImGuiEx.TextWrapped(Loc.T("Step 4: The pipe name needs to match between clients and host"));
+                ImGuiEx.TextWrapped(Loc.T("Step 5: On the clients, the server name can be used to connect to hosts on other computers. The default of \".\" is the local computer."));
             }
             ImGui.Separator();
             using (ImRaii.PushColor(ImGuiCol.Text, ConfigurationMain.MultiboxUtility.transportType == TransportType.Tcp ? text : disabled))
             {
-                ImGui.TextWrapped("TCP");
-                ImGuiEx.TextWrapped("Step 4: The port needs to match between clients and host");
-                ImGuiEx.TextWrapped("Step 5: On the clients, the server address can be changed to connect to hosts on other computers.");
+                ImGui.TextWrapped(Loc.T("TCP"));
+                ImGuiEx.TextWrapped(Loc.T("Step 4: The port needs to match between clients and host"));
+                ImGuiEx.TextWrapped(Loc.T("Step 5: On the clients, the server address can be changed to connect to hosts on other computers."));
                 if(OperatingSystem.IsWindows())
-                    ImGui.TextWrapped("UAC might ask you to allow network access");
+                    ImGui.TextWrapped(Loc.T("UAC might ask you to allow network access"));
             }
 
             ImGui.Separator();
-            ImGuiEx.TextWrapped("Step 6: Select Multibox on the host");
-            ImGuiEx.TextWrapped("Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says \"no info\" they are not connected");
-            ImGuiEx.TextWrapped("Step 8: On the host, select which dungeon you want to run and how often. Click run");
+            ImGuiEx.TextWrapped(Loc.T("Step 6: Select Multibox on the host"));
+            ImGuiEx.TextWrapped(Loc.T("Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says \"no info\" they are not connected"));
+            ImGuiEx.TextWrapped(Loc.T("Step 8: On the host, select which dungeon you want to run and how often. Click run"));
 
             bool multiBox = ConfigurationMain.Instance.multiBox;
             if (ImGui.Checkbox(nameof(ConfigurationMain.MultiBox), ref multiBox))
@@ -3514,18 +3514,18 @@ public static class ConfigTab
             using(ImRaii.Disabled(ConfigurationMain.Instance.MultiBox))
             {
                 ImGui.Indent();
-                if(ImGuiEx.EnumCombo("Transport Type", ref ConfigurationMain.MultiboxUtility.transportType))
+                if(ImGuiEx.EnumCombo(Loc.T("Transport Type"), ref ConfigurationMain.MultiboxUtility.transportType))
                     Configuration.Save();
-                ImGuiComponents.HelpMarker("Named Pipe: Network connectivity depends on system settings.\nTCP: Network connectivity depends on firewall settings.\nIn most cases Named Pipe should work with no changes.");
+                ImGuiComponents.HelpMarker(Loc.T("Named Pipe: Network connectivity depends on system settings.\nTCP: Network connectivity depends on firewall settings.\nIn most cases Named Pipe should work with no changes."));
 
                 switch (ConfigurationMain.MultiboxUtility.transportType)
                 {
                     case TransportType.NamedPipe:
                     {
-                        if(ImGui.InputText("Pipe Name", ref ConfigurationMain.MultiboxUtility.pipeName))
+                        if(ImGui.InputText(Loc.T("Pipe Name"), ref ConfigurationMain.MultiboxUtility.pipeName))
                             Configuration.Save();
                         ImGui.SameLine();
-                        if (ImGui.Button("Reset##MultiboxResetPipeName"))
+                        if (ImGui.Button(Loc.T("Reset##MultiboxResetPipeName")))
                         {
                             ConfigurationMain.MultiboxUtility.pipeName = "AutoDutyPipe";
                             Configuration.Save();
@@ -3533,10 +3533,10 @@ public static class ConfigTab
 
                         if (!ConfigurationMain.Instance.host)
                         {
-                            if (ImGui.InputText("Server Name", ref ConfigurationMain.MultiboxUtility.serverName))
+                            if (ImGui.InputText(Loc.T("Server Name"), ref ConfigurationMain.MultiboxUtility.serverName))
                                 Configuration.Save();
                             ImGui.SameLine();
-                            if (ImGui.Button("Reset##MultiboxResetServerName"))
+                            if (ImGui.Button(Loc.T("Reset##MultiboxResetServerName")))
                             {
                                 ConfigurationMain.MultiboxUtility.serverName = ".";
                                 Configuration.Save();
@@ -3549,20 +3549,20 @@ public static class ConfigTab
                     {
                         if (!ConfigurationMain.Instance.host)
                         {
-                            if (ImGui.InputText("Server Address", ref ConfigurationMain.MultiboxUtility.serverAddress))
+                            if (ImGui.InputText(Loc.T("Server Address"), ref ConfigurationMain.MultiboxUtility.serverAddress))
                                 Configuration.Save();
                             ImGui.SameLine();
-                            if (ImGui.Button("Reset##MultiboxResetServerAddress"))
+                            if (ImGui.Button(Loc.T("Reset##MultiboxResetServerAddress")))
                             {
                                 ConfigurationMain.MultiboxUtility.serverAddress = "127.0.0.1";
                                 Configuration.Save();
                             }
                         }
 
-                        if (ImGui.InputInt("Server Port", ref ConfigurationMain.MultiboxUtility.serverPort))
+                        if (ImGui.InputInt(Loc.T("Server Port"), ref ConfigurationMain.MultiboxUtility.serverPort))
                             Configuration.Save();
                         ImGui.SameLine();
-                        if (ImGui.Button("Reset##MultiboxResetServerPort"))
+                        if (ImGui.Button(Loc.T("Reset##MultiboxResetServerPort")))
                         {
                             ConfigurationMain.MultiboxUtility.serverPort = 12345;
                             Configuration.Save();
@@ -3574,20 +3574,20 @@ public static class ConfigTab
                         throw new ArgumentOutOfRangeException();
                 }
 
-                if (ImGui.Checkbox($"Host##MultiboxHost", ref ConfigurationMain.Instance.host))
+                if (ImGui.Checkbox(Loc.T("Host##MultiboxHost"), ref ConfigurationMain.Instance.host))
                     Configuration.Save();
 
                 ImGui.Unindent();
             }
 
-            if (ImGui.Checkbox("Synchronize Paths##MultiboxSynchronizePaths", ref ConfigurationMain.Instance.multiBoxSynchronizePath))
+            if (ImGui.Checkbox(Loc.T("Synchronize Paths##MultiboxSynchronizePaths"), ref ConfigurationMain.Instance.multiBoxSynchronizePath))
                 Configuration.Save();
-            ImGuiComponents.HelpMarker($"Sends the path from the host to the clients");
+            ImGuiComponents.HelpMarker(Loc.T("Sends the path from the host to the clients"));
 
             if (ConfigurationMain.Instance.MultiBox)
             {
                 ImGui.Indent();
-                ImGuiEx.Text($"Blocking: {ConfigurationMain.MultiboxUtility.stepBlock}");
+                ImGuiEx.Text(Loc.F("Blocking: {0}", ConfigurationMain.MultiboxUtility.stepBlock));
 
                 if(ConfigurationMain.Instance.host)
                 {
@@ -3595,20 +3595,20 @@ public static class ConfigTab
                     {
                         ImGui.Separator();
 
-                        if (ImGui.Checkbox("Scramble names", ref ConfigurationMain.Instance.multiBoxScrambleNames))
+                        if (ImGui.Checkbox(Loc.T("Scramble names"), ref ConfigurationMain.Instance.multiBoxScrambleNames))
                             Configuration.Save();
 
                         ImGui.Columns(5);
 
-                        ImGuiEx.Text("Name");
+                        ImGuiEx.Text(Loc.T("Name"));
                         ImGui.NextColumn();
-                        ImGuiEx.Text("In Party?");
+                        ImGuiEx.Text(Loc.T("In Party?"));
                         ImGui.NextColumn();
-                        ImGuiEx.Text("Job");
+                        ImGuiEx.Text(Loc.T("Job"));
                         ImGui.NextColumn();
-                        ImGuiEx.Text("Blocking?");
+                        ImGuiEx.Text(Loc.T("Blocking?"));
                         ImGui.NextColumn();
-                        ImGuiEx.Text("Last heard");
+                        ImGuiEx.Text(Loc.T("Last heard"));
                         ImGui.Separator();
                         ImGui.NextColumn();
 
@@ -3623,7 +3623,7 @@ public static class ConfigTab
                                 ImGuiEx.Text(ConfigurationMain.Instance.multiBoxScrambleNames ? i.ToString() : info.CName);
                                 ImGui.NextColumn();
                                 bool inParty = PartyHelper.IsPartyMember(info.CID);
-                                ImGuiEx.Text(inParty ? ImGuiHelper.StateGoodColor : ImGuiHelper.StateBadColor, inParty ? "in party" : "no party");
+                                ImGuiEx.Text(inParty ? ImGuiHelper.StateGoodColor : ImGuiHelper.StateBadColor, inParty ? Loc.T("in party") : Loc.T("no party"));
                                 ImGui.NextColumn();
                                 if(partyMembers != null)
                                 {
@@ -3645,12 +3645,12 @@ public static class ConfigTab
                                 ImGuiEx.Text(ConfigurationMain.MultiboxUtility.Server.stepConfirms[i].ToString());
                                 ImGui.NextColumn();
                                 double totalSeconds = DateTime.Now.Subtract(ConfigurationMain.MultiboxUtility.Server.keepAlives[i]).TotalSeconds;
-                                ImGuiEx.Text(totalSeconds < 10 ? ImGuiHelper.StateGoodColor : ImGuiHelper.StateBadColor, $"{totalSeconds:F3}s ago");
+                                ImGuiEx.Text(totalSeconds < 10 ? ImGuiHelper.StateGoodColor : ImGuiHelper.StateBadColor, Loc.F("{0:F3}s ago", totalSeconds));
                                 ImGui.NextColumn();
                             }
                             else
                             {
-                                ImGui.Text($"{i}: No Info");
+                                ImGui.Text(Loc.F("{0}: No Info", i));
                                 for (int j = 0; j < 5; j++)
                                     ImGui.NextColumn();
                             }
@@ -3659,7 +3659,7 @@ public static class ConfigTab
 
                         using(ImRaii.Disabled(!Plugin.InDungeon))
                         {
-                            if(ImGui.Button("Resynchronize Step##MultiboxSynchronizeStep"))
+                            if(ImGui.Button(Loc.T("Resynchronize Step##MultiboxSynchronizeStep")))
                                 ConfigurationMain.MultiboxUtility.Server.SendStepStart();
                         }
                         ImGui.Separator();
@@ -3675,13 +3675,13 @@ public static class ConfigTab
             if (ImGui.Checkbox($"{checkbox}{(execute ? ":" : string.Empty)} ", ref execute))
                 Configuration.Save();
 
-            ImGuiComponents.HelpMarker($"{checkbox}.\nFor example, /echo test");
+            ImGuiComponents.HelpMarker(Loc.F("{0}.\nFor example, /echo test", checkbox));
 
             if (execute)
             {
                 ImGui.Indent();
                 ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X - 185 * ImGuiHelpers.GlobalScale);
-                if (ImGui.InputTextWithHint($"##Commands{checkbox}", "enter command starting with /", ref curCommand, 500, ImGuiInputTextFlags.EnterReturnsTrue))
+                if (ImGui.InputTextWithHint($"##Commands{checkbox}", Loc.T("enter command starting with /"), ref curCommand, 500, ImGuiInputTextFlags.EnterReturnsTrue))
                     if (!curCommand.IsNullOrEmpty() && curCommand[0] == '/' && (ImGui.IsKeyDown(ImGuiKey.Enter) || ImGui.IsKeyDown(ImGuiKey.KeypadEnter)))
                     {
                         Configuration.CustomCommandsPreLoop.Add(curCommand);
@@ -3694,7 +3694,7 @@ public static class ConfigTab
                 ImGui.SameLine(0, 5);
                 using (ImRaii.Disabled(curCommand.IsNullOrEmpty() || curCommand[0] != '/'))
                 {
-                    if (ImGui.Button($"Add Command##CommandButton{checkbox}"))
+                    if (ImGui.Button(Loc.F("Add Command##CommandButton{0}", checkbox)))
                     {
                         commands.Add(curCommand);
                         Configuration.Save();
