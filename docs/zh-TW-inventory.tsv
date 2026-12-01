@@ -462,19 +462,21 @@ d1923d6cde	AutoDuty/Data/EnumNames.cs	139	translate	P1	Squadron	Squadron=冒險�
 d4e4aeebde	AutoDuty/Data/EnumNames.cs	141	translate	P1	Trial	Trials=討伐殲滅戰#ContentType:4:0	討伐殲滅戰	
 57aca0ff06	AutoDuty/Data/EnumNames.cs	142	translate	P1	Raid	Raids=大型任務#ContentType:5:0	大型任務	
 9d3cb594b3	AutoDuty/Data/EnumNames.cs	143	translate	P1	Variant	Variant Dungeons=多變迷宮#Addon:15402:0	多變迷宮	
-4a83aeac5b	AutoDuty/Data/EnumNames.cs	148	translate	P1	None		無	
-1bdb489569	AutoDuty/Data/EnumNames.cs	149	translate	P1	Synced	Synced=等級同步#Addon:1145:0	等級同步	
-bf3ae1ac7c	AutoDuty/Data/EnumNames.cs	150	translate	P1	Unsynced	Unsynced=解除等級同步#glossary	解除等級同步	
-efe2b3a9c7	AutoDuty/Data/EnumNames.cs	151	translate	P1	Treasure	Treasure Coffer=寶箱#Addon:395:0	寶箱	
-a760b6db9c	AutoDuty/Data/EnumNames.cs	156	translate	P1	Moving		移動中	
-40cea03e0f	AutoDuty/Data/EnumNames.cs	157	translate	P1	Waiting For Combat		等待進入戰鬥	
-1c6df3acfd	AutoDuty/Data/EnumNames.cs	158	translate	P1	Paused		已暫停	
-158eb925cc	AutoDuty/Data/EnumNames.cs	159	translate	P1	Dead		死亡	
-ed233cef31	AutoDuty/Data/EnumNames.cs	160	translate	P1	Revived		已復活	
-93cf8f3a28	AutoDuty/Data/EnumNames.cs	161	translate	P1	Interactable		可互動	
-2a66df5284	AutoDuty/Data/EnumNames.cs	162	translate	P1	Idle		閒置	
-e87753ae5e	AutoDuty/Data/EnumNames.cs	165	preserve	-	、			
-f543fb8429	AutoDuty/Data/EnumNames.cs	165	preserve	-	, 			
+f543fb8429	AutoDuty/Data/EnumNames.cs	146	preserve	-	, 			
+6340bc07f7	AutoDuty/Data/EnumNames.cs	146	preserve	-	, 			
+4a83aeac5b	AutoDuty/Data/EnumNames.cs	149	translate	P1	None		無	
+1bdb489569	AutoDuty/Data/EnumNames.cs	150	translate	P1	Synced	Synced=等級同步#Addon:1145:0	等級同步	
+bf3ae1ac7c	AutoDuty/Data/EnumNames.cs	151	translate	P1	Unsynced	Unsynced=解除等級同步#glossary	解除等級同步	
+efe2b3a9c7	AutoDuty/Data/EnumNames.cs	152	translate	P1	Treasure	Treasure Coffer=寶箱#Addon:395:0	寶箱	
+a760b6db9c	AutoDuty/Data/EnumNames.cs	157	translate	P1	Moving		移動中	
+40cea03e0f	AutoDuty/Data/EnumNames.cs	158	translate	P1	Waiting For Combat		等待進入戰鬥	
+1c6df3acfd	AutoDuty/Data/EnumNames.cs	159	translate	P1	Paused		已暫停	
+158eb925cc	AutoDuty/Data/EnumNames.cs	160	translate	P1	Dead		死亡	
+ed233cef31	AutoDuty/Data/EnumNames.cs	161	translate	P1	Revived		已復活	
+93cf8f3a28	AutoDuty/Data/EnumNames.cs	162	translate	P1	Interactable		可互動	
+2a66df5284	AutoDuty/Data/EnumNames.cs	163	translate	P1	Idle		閒置	
+e87753ae5e	AutoDuty/Data/EnumNames.cs	166	preserve	-	、			
+0691b64473	AutoDuty/Data/EnumNames.cs	166	preserve	-	, 			
 a43913f0e0	AutoDuty/Data/Enums.cs	476	translate	P1	All	All=全部#Addon:1296:0	全部	
 02c766e33f	AutoDuty/Data/Enums.cs	477	translate	P1	Tanks	!Tanks=儲罐似的結構#EObjName:2012430:0;Tank=防護職業#Addon:2784:0	防護職業	The plural game-object match refers to storage tanks.
 08367beade	AutoDuty/Data/Enums.cs	478	translate	P1	Healers	Healer=治療職業#Addon:2785:0	治療職業	
@@ -2164,7 +2166,7 @@ bedce9539c	AutoDuty/Windows/Config.cs	2673	translate	P1	Add Current Position	Cur
 bf5d829c46	AutoDuty/Windows/Config.cs	2706	translate	P1	Auto Equip Recommended Gear	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0;Recommended Gear=最強#Addon:3190:0	自動裝備最強裝備	
 b1f39f41c0	AutoDuty/Windows/Config.cs	2713	internal-id	-				
 47497a3778	AutoDuty/Windows/Config.cs	2716	preserve	-	GearSet			
-c63f21103d	AutoDuty/Windows/Config.cs	2729	translate	P1	Vanilla - Uses Gear from Armory Chest Only\nGearsetter - Asks gearsetter, can move old items to inventory\nStylist - Uses your stylist settings	Gear=選擇裝備#Addon:852:0;Gear=裝備#Addon:3272:0;Gear=所選裝備#Addon:4762:0;Gear=通常裝備#Addon:16031:0;!Chest=儲物櫃#Addon:776:0;Armory Chest=兵裝庫#Addon:1370:0;!vanilla=原生#glossary	Vanilla - 只使用兵裝庫中的裝備\nGearsetter - 詢問 Gearsetter，可將舊道具移到物品欄\nStylist - 使用你的 Stylist 設定	!vanilla: names the AutoEquip option Vanilla, which stays English in its combo
+c63f21103d	AutoDuty/Windows/Config.cs	2729	translate	P1	Vanilla - Uses Gear from Armory Chest Only\nGearsetter - Asks gearsetter, can move old items to inventory\nStylist - Uses your stylist settings	Gear=選擇裝備#Addon:852:0;Gear=裝備#Addon:3272:0;Gear=所選裝備#Addon:4762:0;Gear=通常裝備#Addon:16031:0;!Chest=儲物櫃#Addon:776:0;Armory Chest=兵裝庫#Addon:1370:0;!vanilla=原生#glossary	原生 - 只使用兵裝庫中的裝備\nGearsetter - 詢問 Gearsetter，可將舊道具移到物品欄\nStylist - 使用你的 Stylist 設定	!vanilla: names the AutoEquip option Vanilla, which stays English in its combo
 9514af422e	AutoDuty/Windows/Config.cs	2739	translate	P1	Move old items to inventory		將舊道具移到物品欄	
 a63b2f92e4	AutoDuty/Windows/Config.cs	2741	translate	P1	Except for weapons, this will move the gear to be replaced to the inventory.		除武器外，會將被替換的裝備移到物品欄。	
 c44151cfdf	AutoDuty/Windows/Config.cs	2745	translate	P1	* Items outside the armoury chest requires Gearsetter or Stylist plugin	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0;Armoury Chest=兵裝庫#Addon:1370:0;plugin=插件#glossary	* 兵裝庫以外的道具需要 Gearsetter 或 Stylist 插件	

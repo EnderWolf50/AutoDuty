@@ -143,6 +143,7 @@ internal static class EnumNames
                 DutyMode.Variant => Loc.T("Variant"),
                 _ => null
             },
+            ActionTag v when v != 0 && (v & (v - 1)) != 0 => string.Join(", ", v.ToString().Split(", ").Select(name => Of(Enum.Parse<ActionTag>(name)))),
             ActionTag v => v switch
             {
                 ActionTag.None => Loc.T("None"),
