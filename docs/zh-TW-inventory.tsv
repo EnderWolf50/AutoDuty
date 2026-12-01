@@ -706,10 +706,10 @@ b09a9a5fc5	AutoDuty/Helpers/ExtractHelper.cs	103	parser	-
 209e5e84c9	AutoDuty/Helpers/ExtractHelper.cs	105	log	-	AutoExtract - Extracting Materia			
 b4798ab0cc	AutoDuty/Helpers/ExtractHelper.cs	118	log	-	Extract Materia Finished			
 9098d9369a	AutoDuty/Helpers/FollowHelper.cs	59	preserve	-	FollowUpdate			
-9272220e5d	AutoDuty/Helpers/GCTurninHelper.cs	13	translate	P1	GC Turnin	GC=軍隊#Addon:295:0	軍隊道具遞交	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
+9272220e5d	AutoDuty/Helpers/GCTurninHelper.cs	13	translate	P1	GC Turnin	GC=軍隊#Addon:295:0	軍隊道具繳交	wrapped at use: AutoDuty/Helpers/ActiveHelperBase.cs:110 Plugin.Action via ActiveHelperBase
 163883673f	AutoDuty/Helpers/GCTurninHelper.cs	15	internal-id	-	turnin			
 ecb3a2b343	AutoDuty/Helpers/GCTurninHelper.cs	15	internal-id	-	gcturnin			
-3accdd6889	AutoDuty/Helpers/GCTurninHelper.cs	16	translate	P0	Automatically turns in items into the Grand Company Supply	Grand Company=軍隊#Addon:337:0;Grand Company=大國防聯軍#ContentType:11:0;Grand Company=參加軍隊#CustomTalk:720942:64;!Supply=籌備軍需品#Addon:4572:0;!Supply=目前市場需求#Addon:15169:0	自動向軍隊遞交道具	wrapped at use: HelpMessage
+3accdd6889	AutoDuty/Helpers/GCTurninHelper.cs	16	translate	P0	Automatically turns in items into the Grand Company Supply	Grand Company=軍隊#Addon:337:0;Grand Company=大國防聯軍#ContentType:11:0;Grand Company=參加軍隊#CustomTalk:720942:64;!Supply=籌備軍需品#Addon:4572:0;!Supply=目前市場需求#Addon:15169:0	自動向軍隊繳交道具	wrapped at use: HelpMessage
 5f67aaf3c9	AutoDuty/Helpers/GCTurninHelper.cs	18	preserve	-	GrandCompanySupplyReward			
 f2e8b7f840	AutoDuty/Helpers/GCTurninHelper.cs	18	preserve	-	SelectYesno			
 e908241337	AutoDuty/Helpers/GCTurninHelper.cs	18	preserve	-	SelectString			
@@ -720,7 +720,7 @@ d924c1ab66	AutoDuty/Helpers/GCTurninHelper.cs	27	log	-	GC Turnin requires GC Ran
 fe2665cfc0	AutoDuty/Helpers/GCTurninHelper.cs	70	log	-	TurnIn has Started			
 dc497db473	AutoDuty/Helpers/GCTurninHelper.cs	76	log	-	TurnIn is Complete	Complete=已完成#Addon:453:0;Complete=完成#Addon:472:0;Complete=圓滿達成#Addon:3930:0;Complete=結束#Addon:6167:0;Complete=已達成#Addon:8909:0;Complete=達成#Addon:12441:0		
 7a25ae83b2	AutoDuty/Helpers/GCTurninHelper.cs	81	internal-id	-	Turnin			
-5d0c723336	AutoDuty/Helpers/GCTurninHelper.cs	87	translate	P1	GC Turning In	GC=軍隊#Addon:295:0	正在向軍隊遞交道具	Plugin.Action, overlay
+5d0c723336	AutoDuty/Helpers/GCTurninHelper.cs	87	translate	P1	GC Turning In	GC=軍隊#Addon:295:0	正在向軍隊繳交道具	Plugin.Action, overlay
 4d3304e487	AutoDuty/Helpers/GCTurninHelper.cs	91	log	-	Moving to GC Supply	GC=軍隊#Addon:295:0;Supply=籌備軍需品#Addon:4572:0;Supply=目前市場需求#Addon:15169:0		
 c1c4a81f81	AutoDuty/Helpers/GCTurninHelper.cs	107	log	-	Setting Move to Personnel Officer	personnel officer=雙蛇黨人事負責人#ENpcResident:1018163:0;personnel officer=黑渦團人事負責人#ENpcResident:1018169:0;personnel officer=不滅隊人事負責人#ENpcResident:1018175:0		
 7125098b9a	AutoDuty/Helpers/GCTurninHelper.cs	113	log	-	Moving to Personnel Officer	personnel officer=雙蛇黨人事負責人#ENpcResident:1018163:0;personnel officer=黑渦團人事負責人#ENpcResident:1018169:0;personnel officer=不滅隊人事負責人#ENpcResident:1018175:0		
@@ -1884,7 +1884,7 @@ c26651ce33	AutoDuty/Windows/Config.cs	1651	translate	P1	Delete Config\nHold ctrl
 02f2caedf2	AutoDuty/Windows/Config.cs	1654	translate	P1	The bare profile is for just running a duty, and nothing else. You can duplicate it to make edits.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;profile=設定檔#glossary	bare 設定檔只用於執行任務，不做其他事。可以複製後再編輯。	glossary: profile=設定檔
 56fedb99d1	AutoDuty/Windows/Config.cs	1661	translate	P1	Window & Overlay Settings	overlay=覆蓋層#glossary	視窗與覆蓋層設定	
 add6c7d1ae	AutoDuty/Windows/Config.cs	1670	translate	P1	Show Overlay	overlay=覆蓋層#glossary	顯示覆蓋層	
-6c865bc45a	AutoDuty/Windows/Config.cs	1675	translate	P1	Note that the quickaction buttons (TurnIn/Desynth/etc) require their respective configs to be enabled!\nOr Override Overlay Buttons to be Enabled	overlay=覆蓋層#glossary;Desynth=分解#GeneralAction:5:0	注意：快捷動作按鈕（遞交／分解等）需要啟用各自的設定！\n或啟用「覆寫覆蓋層按鈕」	
+6c865bc45a	AutoDuty/Windows/Config.cs	1675	translate	P1	Note that the quickaction buttons (TurnIn/Desynth/etc) require their respective configs to be enabled!\nOr Override Overlay Buttons to be Enabled	overlay=覆蓋層#glossary;Desynth=分解#GeneralAction:5:0	注意：快捷動作按鈕（繳交／分解等）需要啟用各自的設定！\n或啟用「覆寫覆蓋層按鈕」	
 e90af7eb56	AutoDuty/Windows/Config.cs	1679	internal-id	-				
 bcbe63a5aa	AutoDuty/Windows/Config.cs	1682	translate	P1	Hide When Stopped		停止時隱藏	
 2c01a621be	AutoDuty/Windows/Config.cs	1688	translate	P1	Lock Overlay	overlay=覆蓋層#glossary	鎖定覆蓋層	
@@ -1896,7 +1896,7 @@ f7be421e10	AutoDuty/Windows/Config.cs	1705	translate	P1	Show AD Action Text		顯
 a93f25a14a	AutoDuty/Windows/Config.cs	1713	translate	P1	Overlay buttons by default are enabled if their config is enabled\nThis will allow you to chose which buttons are enabled	overlay=覆蓋層#glossary	預設情況下，覆蓋層按鈕會在對應設定啟用時啟用\n此選項可讓你自行選擇要啟用哪些按鈕	
 4618390096	AutoDuty/Windows/Config.cs	1717	internal-id	-				
 0c9a8f926f	AutoDuty/Windows/Config.cs	1718	translate	P1	Goto		前往	
-d5f2f6d545	AutoDuty/Windows/Config.cs	1721	translate	P1	Turnin		遞交	
+d5f2f6d545	AutoDuty/Windows/Config.cs	1721	translate	P1	Turnin		繳交	
 9351fd8d5c	AutoDuty/Windows/Config.cs	1724	translate	P1	Desynth	Desynth=分解#GeneralAction:5:0	分解	
 459120d9d3	AutoDuty/Windows/Config.cs	1727	translate	P1	Extract	Extract=精製#Addon:4435:0	精製	
 e1591702d1	AutoDuty/Windows/Config.cs	1730	translate	P1	Repair	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0	修理	
@@ -2156,7 +2156,7 @@ dbfbc4bfc7	AutoDuty/Windows/Config.cs	3110	internal-id	-
 fac5aa538b	AutoDuty/Windows/Config.cs	3122	translate	P1	Desynth Categories	Desynth=分解#GeneralAction:5:0	分解分類	
 af91fc632c	AutoDuty/Windows/Config.cs	3130	internal-id	-				
 156536a7b4	AutoDuty/Windows/Config.cs	3145	internal-id	-	GCTurnin			
-8dd4f7b87e	AutoDuty/Windows/Config.cs	3147	translate	P1	Auto GC Turnin	GC=軍隊#Addon:295:0	自動向軍隊遞交道具	
+8dd4f7b87e	AutoDuty/Windows/Config.cs	3147	translate	P1	Auto GC Turnin	GC=軍隊#Addon:295:0	自動向軍隊繳交道具	
 277185f53a	AutoDuty/Windows/Config.cs	3155	translate	P1	Inventory Slots Left @	Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0	物品欄剩餘格數	
 5baea34b80	AutoDuty/Windows/Config.cs	3163	internal-id	-				
 6967b470a7	AutoDuty/Windows/Config.cs	3173	internal-id	-				
@@ -2302,7 +2302,7 @@ f5c9203fcc	AutoDuty/Windows/InfoTab.cs	90	translate	P1	Reborn's rotation plugin	
 a2cbb03e73	AutoDuty/Windows/InfoTab.cs	102	translate	P1	can be triggered, does GC delivery and discarding	GC=軍隊#Addon:295:0	可觸發此插件，讓它向軍隊遞交或捨棄道具	
 1e05d94d65	AutoDuty/Windows/InfoTab.cs	103	translate	P1	is read for positionals		讀取身位資訊	glossary: positional=身位
 e3fb8d0f96	AutoDuty/Windows/InfoTab.cs	104	translate	P1	incredibly extensive teleporting		極為全面的傳送	
-c1b827f190	AutoDuty/Windows/InfoTab.cs	105	translate	P1	chest looting + tankstance		拾取寶箱＋盾姿	glossary: tank stance=盾姿
+c1b827f190	AutoDuty/Windows/InfoTab.cs	105	translate	P1	chest looting + tankstance		拾取寶箱＋坦姿	glossary: tank stance=坦姿
 65cba83634	AutoDuty/Windows/InfoTab.cs	106	translate	P1	recommend items to equip		推薦要裝備的道具	
 70915f9491	AutoDuty/Windows/InfoTab.cs	107	translate	P1	recommend items to equip		推薦要裝備的道具	
 09f3a388b4	AutoDuty/Windows/LogTab.cs	26	external-schema	-	[Bug] 			
@@ -2478,11 +2478,11 @@ a1aff4af33	AutoDuty/Windows/MainWindow.cs	147	translate	P1	Apartment	Apartment=�
 45318068c6	AutoDuty/Windows/MainWindow.cs	148	translate	P1	Personal Home	Personal Home=個人房屋#Addon:6538:0	個人房屋	
 f26aef5b63	AutoDuty/Windows/MainWindow.cs	149	translate	P1	FC Estate	Estate=房屋#Addon:6173:0;FC Estate=公會房屋#Addon:6470:0	公會房屋	
 08d3541fec	AutoDuty/Windows/MainWindow.cs	151	translate	P1	Triple Triad Trader	Triple Triad trader=卡片兌換員#ENpcResident:1010478:0	卡片兌換員	
-7fa3eaa135	AutoDuty/Windows/MainWindow.cs	162	translate	P1	TurnIn		遞交	
+7fa3eaa135	AutoDuty/Windows/MainWindow.cs	162	translate	P1	TurnIn		繳交	
 ef6bf5bff0	AutoDuty/Windows/MainWindow.cs	167	translate	P1	Missing Plugin	plugin=插件#glossary	缺少插件	
-2effe26e81	AutoDuty/Windows/MainWindow.cs	167	translate	P1	GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json	GC=軍隊#Addon:295:0;plugin=插件#glossary	軍隊遞交需要 AutoRetainer 插件。取得位址：https://love.puni.sh/ment.json	
-c28e9a5ca8	AutoDuty/Windows/MainWindow.cs	170	translate	P1	Click to Goto GC Turnin and Invoke AutoRetainer's GC Turnin	GC=軍隊#Addon:295:0	點選後前往軍隊的遞交地點，並呼叫 AutoRetainer 執行道具遞交	
-696492e2aa	AutoDuty/Windows/MainWindow.cs	172	translate	P1	GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json	GC=軍隊#Addon:295:0;plugin=插件#glossary	軍隊遞交需要 AutoRetainer 插件。取得位址：https://love.puni.sh/ment.json	
+2effe26e81	AutoDuty/Windows/MainWindow.cs	167	translate	P1	GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json	GC=軍隊#Addon:295:0;plugin=插件#glossary	軍隊繳交需要 AutoRetainer 插件。取得位址：https://love.puni.sh/ment.json	
+c28e9a5ca8	AutoDuty/Windows/MainWindow.cs	170	translate	P1	Click to Goto GC Turnin and Invoke AutoRetainer's GC Turnin	GC=軍隊#Addon:295:0	點選後前往軍隊的繳交地點，並呼叫 AutoRetainer 執行道具繳交	
+696492e2aa	AutoDuty/Windows/MainWindow.cs	172	translate	P1	GC Turnin Requires AutoRetainer plugin. Get @ https://love.puni.sh/ment.json	GC=軍隊#Addon:295:0;plugin=插件#glossary	軍隊繳交需要 AutoRetainer 插件。取得位址：https://love.puni.sh/ment.json	
 d32ac19138	AutoDuty/Windows/MainWindow.cs	180	translate	P1	Desynth	Desynth=分解#GeneralAction:5:0	分解	
 18d63b694a	AutoDuty/Windows/MainWindow.cs	182	translate	P1	Click to Desynth all Items in Inventory	Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0;Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0;Desynth=分解#GeneralAction:5:0	點選以分解物品欄中的所有道具	
 e9293c5736	AutoDuty/Windows/MainWindow.cs	191	translate	P1	Extract	Extract=精製#Addon:4435:0	精製	
