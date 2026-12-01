@@ -37,12 +37,12 @@ namespace AutoDuty.Helpers
                 Svc.Log.Info($"Queueing: {dutyMode}: {content.Name}");
 
                 Instance.Start();
-                Plugin.Action = Loc.F("Queueing {0}: {1}", _dutyMode, content.Name);
+                Plugin.Action = Loc.F("Queueing {0}: {1}", Data.EnumNames.Of(_dutyMode), content.Name);
             }
         }
 
         protected override string Name        => nameof(QueueHelper);
-        protected override string DisplayName => Loc.F("Queueing {0}: {1}", _dutyMode, _content?.Name);
+        protected override string DisplayName => Loc.F("Queueing {0}: {1}", Data.EnumNames.Of(_dutyMode), _content?.Name);
 
         internal override void Stop()
         {

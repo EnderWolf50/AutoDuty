@@ -18,6 +18,7 @@
 - Build condition fields, the multibox checkbox, the Create Issue button and popup, and the condition, property, location, transport and log-level option names use `Loc.Label`, so English labels and IDs are upstream's again (`itemId`, `MultiBox`, `Create Issue`, ...) and `tw` IDs stay the English. Job filter checkboxes use upstream's `Dark Knight`-style label in English and `name###Dark_Knight` only under `tw`.
 
 - Traditional Chinese (Taiwan) interface localization: added `AutoDuty/Loc.cs` and `AutoDuty/Localization/zh-TW.json` (561 catalog entries, embedded in `AutoDuty.csproj`), recorded the string audit in `docs/zh-TW-inventory.tsv`, and wrapped the player-facing strings (windows, tabs, tooltips, popups, the overlay action text, `/autoduty` help) with `Loc.T`/`Loc.F`. `Loc.Init` runs first in the `AutoDuty` constructor and `Loc.Dispose` in `Dispose`; Chinese shows only while Dalamud's `UiLanguage` is `tw`. Strings that flow through a field are translated where they are shown: command descriptions in the `HelpMessage`, helper `DisplayName`s in `ActiveHelperBase`, the `ActionsList` argument hints and descriptions in `BuildTab`, `_addActionButton`, and the main window tab names (label `Loc.T(name)###name`, so the tab ID stays the English name). Path step names, command keywords, path JSON values and profile names stay English. Hard-coded: `Description` in `AutoDuty/AutoDuty.json`; `Punchline` is the plugin name and stays.
+- Duty mode in the queue text (2026-12-01): `Helpers/QueueHelper.cs` passes `Data.EnumNames.Of(_dutyMode)` instead of the `DutyMode` value to 「Queueing {0}: {1}」 (the overlay action text and the helper's display name), so `tw` shows 「正在申請劇情輔助器：…」 rather than 「正在申請Support：…」; `EnumNames.Of` returns the enum's English name outside `tw`. The log line and `_dutyMode` itself stay English. No new catalog keys.
 
 ## Build and package
 
@@ -53,6 +54,8 @@ Confirmed in game: Not recorded.
 Pending: plugin load in the Taiwan client.
 
 Pending, localization: with Dalamud language `tw`, open `/autoduty` and check the Main, Build, Paths, Config, Info and Logs tabs, the overlay action text while a helper runs, and `/xlhelp` for `/autoduty` show Traditional Chinese; then switch Dalamud to English and check they revert to English (the `/autoduty` help text keeps the language it had at load).
+
+Pending (duty mode in the queue text): with `tw`, queue a duty from the Main tab in Support, Trust or Regular mode and check the overlay reads 「正在申請劇情輔助器：<duty>」 (親信戰友, 一般); in English it reads `Queueing Support: <duty>` as before.
 
 ## Rebase policy
 
