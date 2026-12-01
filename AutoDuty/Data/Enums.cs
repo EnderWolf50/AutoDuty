@@ -493,7 +493,8 @@ namespace AutoDuty.Data
             
             using(ImRaii.Disabled(!allowRemoval && config.HasFlag(jwr)))
             {
-                if (ImGui.CheckboxFlags($"{DisplayName(jwr)}###{jwr}", ref flag, (int)jwr))
+                string label = Loc.IsTraditionalChinese ? $"{DisplayName(jwr)}###{jwr}" : jwr.ToString().Replace('_', ' ');
+                if (ImGui.CheckboxFlags(label, ref flag, (int)jwr))
                 {
                     config = (JobWithRole)flag;
                     Plugin.Configuration.Save();

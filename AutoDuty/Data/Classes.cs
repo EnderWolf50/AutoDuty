@@ -182,7 +182,7 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.EnumCombo(Loc.T("Action Type"), ref this.type);
+                ImGuiEx.EnumCombo(Loc.Label("Action Type"), ref this.type);
                 ImGui.SameLine();
                 ImGui.InputUInt(Loc.T("Action ID"), ref this.id);
                 ImGui.SameLine();
@@ -206,7 +206,7 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.InputUint(Loc.T("itemId") + "###itemId", ref this.itemId);
+                ImGuiEx.InputUint(Loc.Label("itemId"), ref this.itemId);
                 ImGui.SameLine();
                 ImGuiEx.Combo(Loc.T("Operation"), ref this.operatorValue, operations.Keys);
                 ImGui.SameLine();
@@ -243,12 +243,12 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.InputUint(Loc.T("BaseId") + "###BaseId", ref this.baseId);
+                ImGuiEx.InputUint(Loc.Label("BaseId"), ref this.baseId);
                 ImGui.SameLine();
-                ImGuiEx.EnumCombo(Loc.T("Property"), ref this.property, new Dictionary<ObjectDataProperty, string>
+                ImGuiEx.EnumCombo(Loc.Label("Property"), ref this.property, new Dictionary<ObjectDataProperty, string>
                 {
-                    [ObjectDataProperty.EventState] = Loc.T("EventState"),
-                    [ObjectDataProperty.IsTargetable] = Loc.T("IsTargetable"),
+                    [ObjectDataProperty.EventState] = Loc.Label("EventState"),
+                    [ObjectDataProperty.IsTargetable] = Loc.Label("IsTargetable"),
                 });
                 ImGui.SameLine();
                 ImGui.InputInt(Loc.T("Value"), ref this.value);
@@ -301,29 +301,29 @@ namespace AutoDuty.Data
             {
                 var locationNames = new Dictionary<DistanceLocationTypes, string>
                 {
-                    [DistanceLocationTypes.Player] = Loc.T("Player"),
-                    [DistanceLocationTypes.Object] = Loc.T("Object"),
-                    [DistanceLocationTypes.Location] = Loc.T("Location"),
+                    [DistanceLocationTypes.Player] = Loc.Label("Player"),
+                    [DistanceLocationTypes.Object] = Loc.Label("Object"),
+                    [DistanceLocationTypes.Location] = Loc.Label("Location"),
                 };
-                ImGuiEx.EnumCombo(Loc.T("origin"), ref this.origin, locationNames);
+                ImGuiEx.EnumCombo(Loc.Label("origin"), ref this.origin, locationNames);
                 
                 switch (this.origin)
                 {
                     case DistanceLocationTypes.Object:
                         ImGui.SameLine();
-                        ImGuiEx.InputUint(Loc.T("origin_baseID") + "###origin_baseID", ref this.originId);
+                        ImGuiEx.InputUint(Loc.Label("origin_baseID"), ref this.originId);
                         break;
                     case DistanceLocationTypes.Location:
                         ImGui.SameLine();
                         ImGui.PushItemWidth(50f);
                         float x = this.originLoc.X;
-                        ImGui.InputFloat(Loc.T("origin_X") + "###origin_X", ref x);
+                        ImGui.InputFloat(Loc.Label("origin_X"), ref x);
                         ImGui.SameLine();
                         float y = this.originLoc.Y;
-                        ImGui.InputFloat(Loc.T("origin_Y") + "###origin_Y", ref y);
+                        ImGui.InputFloat(Loc.Label("origin_Y"), ref y);
                         ImGui.SameLine();
                         float z = this.originLoc.Z;
-                        ImGui.InputFloat(Loc.T("origin_Z") + "###origin_Z", ref z);
+                        ImGui.InputFloat(Loc.Label("origin_Z"), ref z);
                         this.originLoc = new Vector3(x, y, z);
                         ImGui.PopItemWidth();
                         break;
@@ -333,25 +333,25 @@ namespace AutoDuty.Data
                 }
                 
 
-                ImGuiEx.EnumCombo(Loc.T("target"), ref this.target, locationNames);
+                ImGuiEx.EnumCombo(Loc.Label("target"), ref this.target, locationNames);
                 
                 switch (this.target)
                 {
                     case DistanceLocationTypes.Object:
                         ImGui.SameLine();
-                        ImGuiEx.InputUint(Loc.T("target_baseID") + "###target_baseID", ref this.targetId);
+                        ImGuiEx.InputUint(Loc.Label("target_baseID"), ref this.targetId);
                         break;
                     case DistanceLocationTypes.Location:
                         ImGui.PushItemWidth(50f);
                         ImGui.SameLine();
                         float x = this.targetLoc.X;
-                        ImGui.InputFloat(Loc.T("target_X") + "###target_X", ref x);
+                        ImGui.InputFloat(Loc.Label("target_X"), ref x);
                         ImGui.SameLine();
                         float y = this.targetLoc.Y;
-                        ImGui.InputFloat(Loc.T("target_Y") + "###target_Y", ref y);
+                        ImGui.InputFloat(Loc.Label("target_Y"), ref y);
                         ImGui.SameLine();
                         float z = this.targetLoc.Z;
-                        ImGui.InputFloat(Loc.T("target_Z") + "###target_Z", ref z);
+                        ImGui.InputFloat(Loc.Label("target_Z"), ref z);
                         this.targetLoc = new Vector3(x, y, z);
                         ImGui.PopItemWidth();
                         break;

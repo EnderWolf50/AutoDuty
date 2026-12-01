@@ -3505,7 +3505,7 @@ public static class ConfigTab
             ImGuiEx.TextWrapped(Loc.T("Step 8: On the host, select which dungeon you want to run and how often. Click run"));
 
             bool multiBox = ConfigurationMain.Instance.multiBox;
-            if (ImGui.Checkbox(Loc.T("MultiBox") + "###MultiBox", ref multiBox))
+            if (ImGui.Checkbox(Loc.Label("MultiBox"), ref multiBox))
             {
                 ConfigurationMain.Instance.MultiBox = multiBox;
                 Configuration.Save();
@@ -3514,9 +3514,9 @@ public static class ConfigTab
             using(ImRaii.Disabled(ConfigurationMain.Instance.MultiBox))
             {
                 ImGui.Indent();
-                if(ImGuiEx.EnumCombo(Loc.T("Transport Type"), ref ConfigurationMain.MultiboxUtility.transportType, new Dictionary<TransportType, string>
+                if(ImGuiEx.EnumCombo(Loc.Label("Transport Type"), ref ConfigurationMain.MultiboxUtility.transportType, new Dictionary<TransportType, string>
                 {
-                    [TransportType.NamedPipe] = Loc.T("NamedPipe"),
+                    [TransportType.NamedPipe] = Loc.Label("NamedPipe"),
                     [TransportType.Tcp] = nameof(TransportType.Tcp),
                 }))
                     Configuration.Save();

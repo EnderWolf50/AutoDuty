@@ -339,11 +339,9 @@ e3de1b0221	AutoDuty/Data/Classes.cs	185	translate	P1	Action Type		技能類型
 61f8eccd74	AutoDuty/Data/Classes.cs	187	translate	P1	Action ID	ID=編號#Addon:1897:0	技能編號	
 bd38b03ffd	AutoDuty/Data/Classes.cs	189	translate	P1	Status Code	Status=狀態#Addon:2570:0	狀態代碼	
 e70138436d	AutoDuty/Data/Classes.cs	209	translate	P1	itemId		物品 ID	
-38298fa4b0	AutoDuty/Data/Classes.cs	209	internal-id	-				
 3d87f05479	AutoDuty/Data/Classes.cs	211	translate	P1	Operation		運算	
 57e46dd6b7	AutoDuty/Data/Classes.cs	213	translate	P1	Quantity	Quantity=購買數#Addon:356:0;Quantity=數量#Addon:1899:0;Quantity=持有數量#Addon:5860:0;Quantity=所持數量#Addon:6748:0;Quantity=回收數量#Addon:9517:0;Quantity=預定製作數#Addon:14302:0	數量	
 846c751584	AutoDuty/Data/Classes.cs	246	translate	P1	BaseId		基礎 ID	
-cbb4396767	AutoDuty/Data/Classes.cs	246	internal-id	-				
 d631acec2d	AutoDuty/Data/Classes.cs	248	translate	P1	Property		屬性	
 3dd2791251	AutoDuty/Data/Classes.cs	250	translate	P1	EventState		事件狀態	
 cd456c54b8	AutoDuty/Data/Classes.cs	251	translate	P1	IsTargetable		可選為目標	
@@ -353,22 +351,14 @@ c094398014	AutoDuty/Data/Classes.cs	304	translate	P1	Player	Player=玩家#Addon:
 445b7ecfd9	AutoDuty/Data/Classes.cs	306	translate	P1	Location	Location=位置#Addon:12208:0	位置	
 4b434f23c5	AutoDuty/Data/Classes.cs	308	translate	P1	origin		起點	
 f96d9993f2	AutoDuty/Data/Classes.cs	314	translate	P1	origin_baseID		起點基礎 ID	
-488f55ec1c	AutoDuty/Data/Classes.cs	314	internal-id	-				
 5d5c1574ec	AutoDuty/Data/Classes.cs	320	translate	P1	origin_X		起點 X	
-1ac625eb37	AutoDuty/Data/Classes.cs	320	internal-id	-				
 3d3fb5f4fa	AutoDuty/Data/Classes.cs	323	translate	P1	origin_Y		起點 Y	
-80e2ddb7f0	AutoDuty/Data/Classes.cs	323	internal-id	-				
 a790e44d7f	AutoDuty/Data/Classes.cs	326	translate	P1	origin_Z		起點 Z	
-552feac6fc	AutoDuty/Data/Classes.cs	326	internal-id	-				
 3b4b979248	AutoDuty/Data/Classes.cs	336	translate	P1	target		目標	
 c2e479a864	AutoDuty/Data/Classes.cs	342	translate	P1	target_baseID		目標基礎 ID	
-bf4a7c44a6	AutoDuty/Data/Classes.cs	342	internal-id	-				
 8d3d33f3cc	AutoDuty/Data/Classes.cs	348	translate	P1	target_X		目標 X	
-7174e99908	AutoDuty/Data/Classes.cs	348	internal-id	-				
 6864e9273f	AutoDuty/Data/Classes.cs	351	translate	P1	target_Y		目標 Y	
-91ac089453	AutoDuty/Data/Classes.cs	351	internal-id	-				
 3859846085	AutoDuty/Data/Classes.cs	354	translate	P1	target_Z		目標 Z	
-35abfc886b	AutoDuty/Data/Classes.cs	354	internal-id	-				
 e5185b9757	AutoDuty/Data/Classes.cs	363	translate	P1	Operation		運算	
 82eb1e07c7	AutoDuty/Data/Classes.cs	365	translate	P1	Distance	Distance=距離#Addon:6691:0	距離	
 55241344a1	AutoDuty/Data/Classes.cs	372	external-schema	-	createdAt			
@@ -412,8 +402,8 @@ c374a84f35	AutoDuty/Data/Enums.cs	480	translate	P1	Melee	Melee=近戰職業#Addo
 1430b13e89	AutoDuty/Data/Enums.cs	483	translate	P1	Scouting	Scouting=游擊#Item:9467:0	游擊	
 1900321cf2	AutoDuty/Data/Enums.cs	484	translate	P1	Aiming	Aiming=精準#Item:2937:0	精準	
 0352c90d6e	AutoDuty/Data/Enums.cs	485	translate	P1	Casters	Casters=遠程魔法職業#Addon:1086:0	遠程魔法職業	
-014a6c95c0	AutoDuty/Data/Enums.cs	496	preserve	-	{0}			
-bf55877792	AutoDuty/Data/Enums.cs	509	internal-id	-				
+af74a038f0	AutoDuty/Data/Enums.cs	496	preserve	-	{0}###{1}			
+bf55877792	AutoDuty/Data/Enums.cs	510	internal-id	-				
 a6364c4f26	AutoDuty/Data/Extensions.cs	24	parser	-	<--			
 ae3e8c00ac	AutoDuty/Data/Extensions.cs	33	preserve	-	{0}			
 da60312785	AutoDuty/Data/Extensions.cs	34	preserve	-	 | 			
@@ -924,7 +914,7 @@ f284a861d8	AutoDuty/Helpers/ReflectionHelper.cs	37	internal-id	-	Enabled
 7ee9208d82	AutoDuty/Helpers/ReflectionHelper.cs	55	preserve	-	BossMod.AI.AIConfig			
 9d080d6405	AutoDuty/Helpers/ReflectionHelper.cs	56	preserve	-	MaxDistanceToTarget			
 f7ccf4e56a	AutoDuty/Helpers/ReflectionHelper.cs	58	preserve	-	BossMod.AI.AIManager			
-6ab44a93dc	AutoDuty/Helpers/ReflectionHelper.cs	59	internal-id	-	Instance	instance=分線#glossary		
+6ab44a93dc	AutoDuty/Helpers/ReflectionHelper.cs	59	internal-id	-	Instance	instance=分流#glossary		
 df62b2743e	AutoDuty/Helpers/ReflectionHelper.cs	60	preserve	-	_config			
 d56634c5ed	AutoDuty/Helpers/ReflectionHelper.cs	105	preserve	-	Avarice.PositionalStatus			
 aa318c4cf9	AutoDuty/Helpers/ReflectionHelper.cs	127	internal-id	-	Avarice			
@@ -2237,7 +2227,6 @@ fda8eb0156	AutoDuty/Windows/Config.cs	3499	translate	P1	UAC might ask you to all
 9b0de48ade	AutoDuty/Windows/Config.cs	3504	translate	P1	"Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says ""no info"" they are not connected"	multibox=多開#glossary	步驟 7：在 3 個用戶端上勾選多開，每個用戶端都應會被邀請加入小隊。下方會顯示它們目前的資訊，若顯示「無資訊」代表未連線	glossary: multibox=多開
 b170ad30af	AutoDuty/Windows/Config.cs	3505	translate	P1	Step 8: On the host, select which dungeon you want to run and how often. Click run		步驟 8：在主機上選擇要執行的迷宮與次數，然後點選執行	
 9d38cd9c41	AutoDuty/Windows/Config.cs	3508	translate	P1	MultiBox	multibox=多開#glossary	多開	
-58e6b4b7a4	AutoDuty/Windows/Config.cs	3508	internal-id	-				
 94ed31be30	AutoDuty/Windows/Config.cs	3517	translate	P1	Transport Type		傳輸類型	
 0afd06ff28	AutoDuty/Windows/Config.cs	3519	translate	P1	NamedPipe		具名管道	
 590b6ec837	AutoDuty/Windows/Config.cs	3523	translate	P1	Named Pipe: Network connectivity depends on system settings.\nTCP: Network connectivity depends on firewall settings.\nIn most cases Named Pipe should work with no changes.		具名管道：網路連線取決於系統設定。\nTCP：網路連線取決於防火牆設定。\n大多數情況下，具名管道不需更改即可運作。	
@@ -2270,10 +2259,10 @@ d9ba6732c9	AutoDuty/Windows/Config.cs	3652	translate	P1	{0:F3}s ago		{0:F3} 秒�
 44e85adc7f	AutoDuty/Windows/Config.cs	3679	preserve	-	{0}{1} 			
 34ea480200	AutoDuty/Windows/Config.cs	3679	preserve	-	:			
 44f93da6c8	AutoDuty/Windows/Config.cs	3682	translate	P1	{0}.\nFor example, /echo test		{0}。\n例如：/echo test	
-cf3e2af05e	AutoDuty/Windows/Config.cs	3688	internal-id	-				
+58e6b4b7a4	AutoDuty/Windows/Config.cs	3688	internal-id	-				
 1c429975e4	AutoDuty/Windows/Config.cs	3688	translate	P1	enter command starting with /		輸入以 / 開頭的指令	
 dc066afa85	AutoDuty/Windows/Config.cs	3701	translate	P1	Add Command	Command=項目#Addon:1783:0;Command=指令#Addon:4965:0	新增指令	
-e671461b6c	AutoDuty/Windows/Config.cs	3707	internal-id	-				
+cf3e2af05e	AutoDuty/Windows/Config.cs	3707	internal-id	-				
 761f4ce7d6	AutoDuty/Windows/Config.cs	3715	preserve	-	{0}			
 4552e2bae5	AutoDuty/Windows/Config.cs	3737	internal-id	-				
 088d8155d8	AutoDuty/Windows/InfoTab.cs	12	preserve	-	https://docs.google.com/spreadsheets/d/151RlpqRcCpiD_VbQn6Duf-u-S71EP7d0mx3j1PDNoNA			
@@ -2325,11 +2314,9 @@ d4c4536baf	AutoDuty/Windows/LogTab.cs	59	translate	P1	Clear log		清除日誌
 97b969ff18	AutoDuty/Windows/LogTab.cs	64	translate	P1	Copy entire log to clipboard		將整份日誌複製到剪貼簿	
 ced9fdab89	AutoDuty/Windows/LogTab.cs	68	translate	P1	Create Issue		建立 Issue	
 3699777331	AutoDuty/Windows/LogTab.cs	83	internal-id	-	Create Issue			
-ac9b824115	AutoDuty/Windows/LogTab.cs	83	internal-id	-				
 2f0f13eeb1	AutoDuty/Windows/LogTab.cs	92	translate	P1	Create Issue		建立 Issue	
-ecc459051b	AutoDuty/Windows/LogTab.cs	92	internal-id	-				
 2c7e08d811	AutoDuty/Windows/LogTab.cs	102	translate	P1	Click to open the Create Issue popup (after authenticating with github) to fill in the form and submit and issue to the Repo		點選以開啟建立 Issue 視窗（通過 GitHub 驗證後），填寫表單並向儲存庫提交 issue	
-7ef9aaf985	AutoDuty/Windows/LogTab.cs	105	internal-id	-				
+ac9b824115	AutoDuty/Windows/LogTab.cs	105	internal-id	-				
 dddd207e63	AutoDuty/Windows/LogTab.cs	107	translate	P1	Verbose		詳細	
 8616ccaf7c	AutoDuty/Windows/LogTab.cs	108	translate	P1	Debug		除錯	
 c675767689	AutoDuty/Windows/LogTab.cs	109	translate	P1	Information		資訊	

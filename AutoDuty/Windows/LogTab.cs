@@ -65,7 +65,7 @@ namespace AutoDuty.Windows
             ImGui.SameLine();
             using (ImRaii.Disabled(!_taskUserCode?.IsCompletedSuccessfully ?? false))
             {
-            if (ImGui.Button(Loc.T("Create Issue")))
+                if (ImGui.Button(Loc.Label("Create Issue")))
                 {
                     if (_pollResponse == null || _pollResponse.Access_Token.IsNullOrEmpty())
                     {
@@ -80,7 +80,7 @@ namespace AutoDuty.Windows
                     }
                     _popupOpen = true;
                     ImGui.SetNextWindowPos(ImGui.GetMainViewport().GetCenter(), ImGuiCond.None, new Vector2(0.5f, 0.5f));
-                    ImGui.OpenPopup(Loc.T("Create Issue") + "###Create Issue");
+                    ImGui.OpenPopup(Loc.Label("Create Issue"));
                 }
             }
             if (_pollResponse != null && !_pollResponse.Access_Token.IsNullOrEmpty())
@@ -89,7 +89,7 @@ namespace AutoDuty.Windows
                 ImGui.SetNextWindowPos(ImGui.GetMainViewport().GetCenter(), ImGuiCond.None, new Vector2(0.5f, 0.5f));
                 _imGuiWindowFlags = ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoMove;
             }    
-            if (ImGui.BeginPopupModal(Loc.T("Create Issue") + "###Create Issue", ref _popupOpen, _imGuiWindowFlags))
+            if (ImGui.BeginPopupModal(Loc.Label("Create Issue"), ref _popupOpen, _imGuiWindowFlags))
             {
                 _clearedDataAfterPopupClose = false;
                 if (_pollResponse == null || _pollResponse.Access_Token.IsNullOrEmpty())
@@ -104,12 +104,12 @@ namespace AutoDuty.Windows
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
             if (ImGuiEx.EnumCombo("##LogEventLevel", ref Plugin.Configuration.LogEventLevel, new Dictionary<LogEventLevel, string>
             {
-                [LogEventLevel.Verbose] = Loc.T("Verbose"),
-                [LogEventLevel.Debug] = Loc.T("Debug"),
-                [LogEventLevel.Information] = Loc.T("Information"),
-                [LogEventLevel.Warning] = Loc.T("Warning"),
-                [LogEventLevel.Error] = Loc.T("Error"),
-                [LogEventLevel.Fatal] = Loc.T("Fatal"),
+                [LogEventLevel.Verbose] = Loc.Label("Verbose"),
+                [LogEventLevel.Debug] = Loc.Label("Debug"),
+                [LogEventLevel.Information] = Loc.Label("Information"),
+                [LogEventLevel.Warning] = Loc.Label("Warning"),
+                [LogEventLevel.Error] = Loc.Label("Error"),
+                [LogEventLevel.Fatal] = Loc.Label("Fatal"),
             }))
             {
                 if(Svc.Log.MinimumLogLevel > Plugin.Configuration.LogEventLevel)
