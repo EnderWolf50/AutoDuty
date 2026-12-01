@@ -338,58 +338,82 @@ a4e8a2f606	AutoDuty/Data/Classes.cs	140	preserve	-	!=
 e3de1b0221	AutoDuty/Data/Classes.cs	185	translate	P1	Action Type		技能類型	
 61f8eccd74	AutoDuty/Data/Classes.cs	187	translate	P1	Action ID	ID=編號#Addon:1897:0	技能編號	
 bd38b03ffd	AutoDuty/Data/Classes.cs	189	translate	P1	Status Code	Status=狀態#Addon:2570:0	狀態代碼	
-e70138436d	AutoDuty/Data/Classes.cs	209	preserve	-	itemId			
+e70138436d	AutoDuty/Data/Classes.cs	209	translate	P1	itemId		物品 ID	
+38298fa4b0	AutoDuty/Data/Classes.cs	209	internal-id	-				
 3d87f05479	AutoDuty/Data/Classes.cs	211	translate	P1	Operation		運算	
 57e46dd6b7	AutoDuty/Data/Classes.cs	213	translate	P1	Quantity	Quantity=購買數#Addon:356:0;Quantity=數量#Addon:1899:0;Quantity=持有數量#Addon:5860:0;Quantity=所持數量#Addon:6748:0;Quantity=回收數量#Addon:9517:0;Quantity=預定製作數#Addon:14302:0	數量	
-846c751584	AutoDuty/Data/Classes.cs	246	preserve	-	BaseId			
+846c751584	AutoDuty/Data/Classes.cs	246	translate	P1	BaseId		基礎 ID	
+cbb4396767	AutoDuty/Data/Classes.cs	246	internal-id	-				
 d631acec2d	AutoDuty/Data/Classes.cs	248	translate	P1	Property		屬性	
-07818931cd	AutoDuty/Data/Classes.cs	250	translate	P1	Value		數值	
-4b434f23c5	AutoDuty/Data/Classes.cs	298	translate	P1	origin		起點	
-f96d9993f2	AutoDuty/Data/Classes.cs	304	preserve	-	origin_baseID			
-5d5c1574ec	AutoDuty/Data/Classes.cs	310	preserve	-	origin_X			
-3d3fb5f4fa	AutoDuty/Data/Classes.cs	313	preserve	-	origin_Y			
-a790e44d7f	AutoDuty/Data/Classes.cs	316	preserve	-	origin_Z			
-3b4b979248	AutoDuty/Data/Classes.cs	326	translate	P1	target		目標	
-c2e479a864	AutoDuty/Data/Classes.cs	332	preserve	-	target_baseID			
-8d3d33f3cc	AutoDuty/Data/Classes.cs	338	preserve	-	target_X			
-6864e9273f	AutoDuty/Data/Classes.cs	341	preserve	-	target_Y			
-3859846085	AutoDuty/Data/Classes.cs	344	preserve	-	target_Z			
-e5185b9757	AutoDuty/Data/Classes.cs	353	translate	P1	Operation		運算	
-82eb1e07c7	AutoDuty/Data/Classes.cs	355	translate	P1	Distance	Distance=距離#Addon:6691:0	距離	
-55241344a1	AutoDuty/Data/Classes.cs	362	external-schema	-	createdAt			
-25f57db65a	AutoDuty/Data/Classes.cs	365	external-schema	-	changelog			
-22e5bb1769	AutoDuty/Data/Classes.cs	371	external-schema	-	notes			
-c779e8dc66	AutoDuty/Data/Classes.cs	377	external-schema	-	version			
-305309a670	AutoDuty/Data/Classes.cs	380	external-schema	-	change			
-734bc7019c	AutoDuty/Data/Classes.cs	386	external-schema	-	interval			
-134164b6e2	AutoDuty/Data/Classes.cs	389	external-schema	-	error			
-d4e1a26343	AutoDuty/Data/Classes.cs	392	external-schema	-	error_description			
-bc10226209	AutoDuty/Data/Classes.cs	395	external-schema	-	error_uri			
-39966c3e1d	AutoDuty/Data/Classes.cs	398	external-schema	-	access_token			
-8e5c6e0542	AutoDuty/Data/Classes.cs	401	external-schema	-	expires_in			
-2e6da39e5a	AutoDuty/Data/Classes.cs	404	external-schema	-	refresh_token			
-6e08db7ee5	AutoDuty/Data/Classes.cs	407	external-schema	-	refresh_token_expires_in			
-9ca9b13855	AutoDuty/Data/Classes.cs	410	external-schema	-	token_type			
-5606f15441	AutoDuty/Data/Classes.cs	413	external-schema	-	scope			
-b69462ffc3	AutoDuty/Data/Classes.cs	419	external-schema	-	device_code			
-a97d4f68e2	AutoDuty/Data/Classes.cs	422	external-schema	-	expires_in			
-34aed2ed48	AutoDuty/Data/Classes.cs	425	external-schema	-	user_code			
-a6a346b97b	AutoDuty/Data/Classes.cs	428	external-schema	-	verification_uri			
-5686b554fa	AutoDuty/Data/Classes.cs	431	external-schema	-	interval			
-e00df8239f	AutoDuty/Data/Classes.cs	437	external-schema	-	title			
-e0ac0a8562	AutoDuty/Data/Classes.cs	438	external-schema	-	[Bug] 			
-a26bf28d7c	AutoDuty/Data/Classes.cs	440	external-schema	-	body			
-d92308d6e3	AutoDuty/Data/Classes.cs	443	external-schema	-	labels			
-6ca1085838	AutoDuty/Data/Classes.cs	444	external-schema	-	bug			
-d8ab0a3d46	AutoDuty/Data/Classes.cs	444	external-schema	-	unconfirmed			
-1b4a52afe4	AutoDuty/Data/Classes.cs	446	preserve	-	{0}			
-9934eaaf03	AutoDuty/Data/Classes.cs	448	preserve	-	\n			
-585402a289	AutoDuty/Data/Classes.cs	450	external-schema	-	{0}, Version= {1}			GitHub issue body
-e4d63924db	AutoDuty/Data/Classes.cs	450	preserve	-	\n			
-15737a462b	AutoDuty/Data/Classes.cs	452	preserve	-	\n			
-50fdd62f8f	AutoDuty/Data/Enums.cs	468	parser	-	_			
-6810aab13e	AutoDuty/Data/Enums.cs	468	parser	-	 			
-bf55877792	AutoDuty/Data/Enums.cs	481	internal-id	-				
+3dd2791251	AutoDuty/Data/Classes.cs	250	translate	P1	EventState		事件狀態	
+cd456c54b8	AutoDuty/Data/Classes.cs	251	translate	P1	IsTargetable		可選為目標	
+07818931cd	AutoDuty/Data/Classes.cs	254	translate	P1	Value		數值	
+c094398014	AutoDuty/Data/Classes.cs	304	translate	P1	Player	Player=玩家#Addon:973:0	玩家	
+39ea7dfcd7	AutoDuty/Data/Classes.cs	305	translate	P1	Object		物件	
+445b7ecfd9	AutoDuty/Data/Classes.cs	306	translate	P1	Location	Location=位置#Addon:12208:0	位置	
+4b434f23c5	AutoDuty/Data/Classes.cs	308	translate	P1	origin		起點	
+f96d9993f2	AutoDuty/Data/Classes.cs	314	translate	P1	origin_baseID		起點基礎 ID	
+488f55ec1c	AutoDuty/Data/Classes.cs	314	internal-id	-				
+5d5c1574ec	AutoDuty/Data/Classes.cs	320	translate	P1	origin_X		起點 X	
+1ac625eb37	AutoDuty/Data/Classes.cs	320	internal-id	-				
+3d3fb5f4fa	AutoDuty/Data/Classes.cs	323	translate	P1	origin_Y		起點 Y	
+80e2ddb7f0	AutoDuty/Data/Classes.cs	323	internal-id	-				
+a790e44d7f	AutoDuty/Data/Classes.cs	326	translate	P1	origin_Z		起點 Z	
+552feac6fc	AutoDuty/Data/Classes.cs	326	internal-id	-				
+3b4b979248	AutoDuty/Data/Classes.cs	336	translate	P1	target		目標	
+c2e479a864	AutoDuty/Data/Classes.cs	342	translate	P1	target_baseID		目標基礎 ID	
+bf4a7c44a6	AutoDuty/Data/Classes.cs	342	internal-id	-				
+8d3d33f3cc	AutoDuty/Data/Classes.cs	348	translate	P1	target_X		目標 X	
+7174e99908	AutoDuty/Data/Classes.cs	348	internal-id	-				
+6864e9273f	AutoDuty/Data/Classes.cs	351	translate	P1	target_Y		目標 Y	
+91ac089453	AutoDuty/Data/Classes.cs	351	internal-id	-				
+3859846085	AutoDuty/Data/Classes.cs	354	translate	P1	target_Z		目標 Z	
+35abfc886b	AutoDuty/Data/Classes.cs	354	internal-id	-				
+e5185b9757	AutoDuty/Data/Classes.cs	363	translate	P1	Operation		運算	
+82eb1e07c7	AutoDuty/Data/Classes.cs	365	translate	P1	Distance	Distance=距離#Addon:6691:0	距離	
+55241344a1	AutoDuty/Data/Classes.cs	372	external-schema	-	createdAt			
+25f57db65a	AutoDuty/Data/Classes.cs	375	external-schema	-	changelog			
+22e5bb1769	AutoDuty/Data/Classes.cs	381	external-schema	-	notes			
+c779e8dc66	AutoDuty/Data/Classes.cs	387	external-schema	-	version			
+305309a670	AutoDuty/Data/Classes.cs	390	external-schema	-	change			
+734bc7019c	AutoDuty/Data/Classes.cs	396	external-schema	-	interval			
+134164b6e2	AutoDuty/Data/Classes.cs	399	external-schema	-	error			
+d4e1a26343	AutoDuty/Data/Classes.cs	402	external-schema	-	error_description			
+bc10226209	AutoDuty/Data/Classes.cs	405	external-schema	-	error_uri			
+39966c3e1d	AutoDuty/Data/Classes.cs	408	external-schema	-	access_token			
+8e5c6e0542	AutoDuty/Data/Classes.cs	411	external-schema	-	expires_in			
+2e6da39e5a	AutoDuty/Data/Classes.cs	414	external-schema	-	refresh_token			
+6e08db7ee5	AutoDuty/Data/Classes.cs	417	external-schema	-	refresh_token_expires_in			
+9ca9b13855	AutoDuty/Data/Classes.cs	420	external-schema	-	token_type			
+5606f15441	AutoDuty/Data/Classes.cs	423	external-schema	-	scope			
+b69462ffc3	AutoDuty/Data/Classes.cs	429	external-schema	-	device_code			
+a97d4f68e2	AutoDuty/Data/Classes.cs	432	external-schema	-	expires_in			
+34aed2ed48	AutoDuty/Data/Classes.cs	435	external-schema	-	user_code			
+a6a346b97b	AutoDuty/Data/Classes.cs	438	external-schema	-	verification_uri			
+5686b554fa	AutoDuty/Data/Classes.cs	441	external-schema	-	interval			
+e00df8239f	AutoDuty/Data/Classes.cs	447	external-schema	-	title			
+e0ac0a8562	AutoDuty/Data/Classes.cs	448	external-schema	-	[Bug] 			
+a26bf28d7c	AutoDuty/Data/Classes.cs	450	external-schema	-	body			
+d92308d6e3	AutoDuty/Data/Classes.cs	453	external-schema	-	labels			
+6ca1085838	AutoDuty/Data/Classes.cs	454	external-schema	-	bug			
+d8ab0a3d46	AutoDuty/Data/Classes.cs	454	external-schema	-	unconfirmed			
+1b4a52afe4	AutoDuty/Data/Classes.cs	456	preserve	-	{0}			
+9934eaaf03	AutoDuty/Data/Classes.cs	458	preserve	-	\n			
+585402a289	AutoDuty/Data/Classes.cs	460	external-schema	-	{0}, Version= {1}			GitHub issue body
+e4d63924db	AutoDuty/Data/Classes.cs	460	preserve	-	\n			
+15737a462b	AutoDuty/Data/Classes.cs	462	preserve	-	\n			
+a43913f0e0	AutoDuty/Data/Enums.cs	476	translate	P1	All	All=全部#Addon:1296:0	全部	
+02c766e33f	AutoDuty/Data/Enums.cs	477	translate	P1	Tanks	!Tanks=儲罐似的結構#EObjName:2012430:0;Tank=防護職業#Addon:2784:0	防護職業	The plural game-object match refers to storage tanks.
+08367beade	AutoDuty/Data/Enums.cs	478	translate	P1	Healers	Healer=治療職業#Addon:2785:0	治療職業	
+a0cecae32d	AutoDuty/Data/Enums.cs	479	translate	P1	DPS	DPS=進攻職業#Addon:2786:0	進攻職業	
+c374a84f35	AutoDuty/Data/Enums.cs	480	translate	P1	Melee	Melee=近戰職業#Addon:1621:0	近戰職業	
+3dfb46f79e	AutoDuty/Data/Enums.cs	481	translate	P1	Striking	Striking=強襲#Item:2936:0	強襲	
+60865b5760	AutoDuty/Data/Enums.cs	482	translate	P1	Maiming	Maiming=制敵#Item:4179:0	制敵	
+1430b13e89	AutoDuty/Data/Enums.cs	483	translate	P1	Scouting	Scouting=游擊#Item:9467:0	游擊	
+1900321cf2	AutoDuty/Data/Enums.cs	484	translate	P1	Aiming	Aiming=精準#Item:2937:0	精準	
+0352c90d6e	AutoDuty/Data/Enums.cs	485	translate	P1	Casters	Casters=遠程魔法職業#Addon:1086:0	遠程魔法職業	
+014a6c95c0	AutoDuty/Data/Enums.cs	496	preserve	-	{0}			
+bf55877792	AutoDuty/Data/Enums.cs	509	internal-id	-				
 a6364c4f26	AutoDuty/Data/Extensions.cs	24	parser	-	<--			
 ae3e8c00ac	AutoDuty/Data/Extensions.cs	33	preserve	-	{0}			
 da60312785	AutoDuty/Data/Extensions.cs	34	preserve	-	 | 			
@@ -1704,27 +1728,33 @@ d265bc931f	AutoDuty/Windows/BuildTab.cs	391	internal-id	-
 015bd56c12	AutoDuty/Windows/BuildTab.cs	409	translate	P1	Conditions:	Conditions=條件#Addon:6692:0;Conditions=招募條件#Addon:10932:0	條件：	
 6f1b13250a	AutoDuty/Windows/BuildTab.cs	419	translate	P1	Condition: 	Condition=狀態#Addon:215:0;Condition=耐久度#Addon:498:0;Condition=條件#Addon:3625:0	條件：	
 0c0072da73	AutoDuty/Windows/BuildTab.cs	430	translate	P1	Add new Condition	Condition=狀態#Addon:215:0;Condition=耐久度#Addon:498:0;Condition=條件#Addon:3625:0	新增條件	
-622e347140	AutoDuty/Windows/BuildTab.cs	451	internal-id	-				
-c13faa8e89	AutoDuty/Windows/BuildTab.cs	462	parser	-	<--			
-516cd98fa3	AutoDuty/Windows/BuildTab.cs	466	preserve	-	{0}: 			
-2cfafe24b1	AutoDuty/Windows/BuildTab.cs	474	parser	-	<-- Comment -->			
-6bf192085a	AutoDuty/Windows/BuildTab.cs	475	parser	-	{0}			
-63225a7919	AutoDuty/Windows/BuildTab.cs	476	parser	-	false			
-4ef2e0b49d	AutoDuty/Windows/BuildTab.cs	485	preserve	-				
-d8551d8fe0	AutoDuty/Windows/BuildTab.cs	485	preserve	-				
-b4faac2d5e	AutoDuty/Windows/BuildTab.cs	485	preserve	-				
-1f0f5dbfed	AutoDuty/Windows/BuildTab.cs	486	translate	P1	Modify		修改	wrapped at use
-1866717ada	AutoDuty/Windows/BuildTab.cs	555	translate	P1	You must enter a dungeon to Build a Path	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	必須進入迷宮才能建立路徑	glossary: path=路徑
-e36252b63e	AutoDuty/Windows/BuildTab.cs	577	translate	P1	Add		新增	wrapped at use
-b22849164d	AutoDuty/Windows/BuildTab.cs	593	parser	-	<--			
-cb7fa59464	AutoDuty/Windows/BuildTab.cs	593	parser	-	-->			
-ec59346073	AutoDuty/Windows/BuildTab.cs	593	preserve	-	<-- {0} -->			
-62056f2255	AutoDuty/Windows/BuildTab.cs	614	preserve	-	+Z			
-0e16295d11	AutoDuty/Windows/BuildTab.cs	615	preserve	-	-Z			
-baba409880	AutoDuty/Windows/BuildTab.cs	617	preserve	-	+X			
-a3f18d1c48	AutoDuty/Windows/BuildTab.cs	618	preserve	-	-X			
-670bb05e95	AutoDuty/Windows/BuildTab.cs	626	translate	P1	Y-Diff: 		Y 差：	
-ffca9c9e17	AutoDuty/Windows/BuildTab.cs	626	preserve	-	F3			
+591e7ed759	AutoDuty/Windows/BuildTab.cs	432	translate	P1	None		無	
+48622f8553	AutoDuty/Windows/BuildTab.cs	433	translate	P1	Distance	Distance=距離#Addon:6691:0	距離	
+8436809a70	AutoDuty/Windows/BuildTab.cs	434	translate	P1	ItemCount		物品數量	
+2a533a6b26	AutoDuty/Windows/BuildTab.cs	435	translate	P1	ObjectData		物件資料	
+c2174afd7d	AutoDuty/Windows/BuildTab.cs	436	translate	P1	Job	Job=特職#Addon:804:0	特職	
+786f0ae5f5	AutoDuty/Windows/BuildTab.cs	437	translate	P1	ActionStatus		技能狀態	
+622e347140	AutoDuty/Windows/BuildTab.cs	459	internal-id	-				
+c13faa8e89	AutoDuty/Windows/BuildTab.cs	470	parser	-	<--			
+516cd98fa3	AutoDuty/Windows/BuildTab.cs	474	preserve	-	{0}: 			
+2cfafe24b1	AutoDuty/Windows/BuildTab.cs	482	parser	-	<-- Comment -->			
+6bf192085a	AutoDuty/Windows/BuildTab.cs	483	parser	-	{0}			
+63225a7919	AutoDuty/Windows/BuildTab.cs	484	parser	-	false			
+4ef2e0b49d	AutoDuty/Windows/BuildTab.cs	493	preserve	-				
+d8551d8fe0	AutoDuty/Windows/BuildTab.cs	493	preserve	-				
+b4faac2d5e	AutoDuty/Windows/BuildTab.cs	493	preserve	-				
+1f0f5dbfed	AutoDuty/Windows/BuildTab.cs	494	translate	P1	Modify		修改	wrapped at use
+1866717ada	AutoDuty/Windows/BuildTab.cs	563	translate	P1	You must enter a dungeon to Build a Path	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	必須進入迷宮才能建立路徑	glossary: path=路徑
+e36252b63e	AutoDuty/Windows/BuildTab.cs	585	translate	P1	Add		新增	wrapped at use
+b22849164d	AutoDuty/Windows/BuildTab.cs	601	parser	-	<--			
+cb7fa59464	AutoDuty/Windows/BuildTab.cs	601	parser	-	-->			
+ec59346073	AutoDuty/Windows/BuildTab.cs	601	preserve	-	<-- {0} -->			
+62056f2255	AutoDuty/Windows/BuildTab.cs	622	preserve	-	+Z			
+0e16295d11	AutoDuty/Windows/BuildTab.cs	623	preserve	-	-Z			
+baba409880	AutoDuty/Windows/BuildTab.cs	625	preserve	-	+X			
+a3f18d1c48	AutoDuty/Windows/BuildTab.cs	626	preserve	-	-X			
+670bb05e95	AutoDuty/Windows/BuildTab.cs	634	translate	P1	Y-Diff: 		Y 差：	
+ffca9c9e17	AutoDuty/Windows/BuildTab.cs	634	preserve	-	F3			
 1c8699219f	AutoDuty/Windows/Config.cs	61	internal-id	-	Bare			
 c11f9731e5	AutoDuty/Windows/Config.cs	91	preserve	-	{0}@{1}			
 5cd0489603	AutoDuty/Windows/Config.cs	128	preserve	-	AutoDutyPipe			
@@ -2206,43 +2236,46 @@ fda8eb0156	AutoDuty/Windows/Config.cs	3499	translate	P1	UAC might ask you to all
 041c2275d0	AutoDuty/Windows/Config.cs	3503	translate	P1	Step 6: Select Multibox on the host	multibox=多開#glossary	步驟 6：在主機上勾選多開	glossary: multibox=多開
 9b0de48ade	AutoDuty/Windows/Config.cs	3504	translate	P1	"Step 7: Select Multibox on the 3 clients. Each of them should be invited to the party. Below will be current information about them. if it says ""no info"" they are not connected"	multibox=多開#glossary	步驟 7：在 3 個用戶端上勾選多開，每個用戶端都應會被邀請加入小隊。下方會顯示它們目前的資訊，若顯示「無資訊」代表未連線	glossary: multibox=多開
 b170ad30af	AutoDuty/Windows/Config.cs	3505	translate	P1	Step 8: On the host, select which dungeon you want to run and how often. Click run		步驟 8：在主機上選擇要執行的迷宮與次數，然後點選執行	
+9d38cd9c41	AutoDuty/Windows/Config.cs	3508	translate	P1	MultiBox	multibox=多開#glossary	多開	
+58e6b4b7a4	AutoDuty/Windows/Config.cs	3508	internal-id	-				
 94ed31be30	AutoDuty/Windows/Config.cs	3517	translate	P1	Transport Type		傳輸類型	
-590b6ec837	AutoDuty/Windows/Config.cs	3519	translate	P1	Named Pipe: Network connectivity depends on system settings.\nTCP: Network connectivity depends on firewall settings.\nIn most cases Named Pipe should work with no changes.		具名管道：網路連線取決於系統設定。\nTCP：網路連線取決於防火牆設定。\n大多數情況下，具名管道不需更改即可運作。	
-212732e7af	AutoDuty/Windows/Config.cs	3525	translate	P1	Pipe Name		管道名稱	
-580fbf23c6	AutoDuty/Windows/Config.cs	3528	translate	P1	Reset		重設	
-7045057cca	AutoDuty/Windows/Config.cs	3530	preserve	-	AutoDutyPipe			
-664616535c	AutoDuty/Windows/Config.cs	3536	translate	P1	Server Name		伺服器名稱	
-47ea406587	AutoDuty/Windows/Config.cs	3539	translate	P1	Reset		重設	
-a2f6c2fbf4	AutoDuty/Windows/Config.cs	3541	preserve	-	.			
-a4f95a85e9	AutoDuty/Windows/Config.cs	3552	translate	P1	Server Address	!Address=地址#Addon:6369:0	伺服器位址	
-6e5a892cc6	AutoDuty/Windows/Config.cs	3555	translate	P1	Reset		重設	
-e26884844b	AutoDuty/Windows/Config.cs	3557	preserve	-	127.0.0.1			
-bff270feb0	AutoDuty/Windows/Config.cs	3562	translate	P1	Server Port		伺服器連接埠	
-56a6f6a877	AutoDuty/Windows/Config.cs	3565	translate	P1	Reset		重設	
-274dcc3b46	AutoDuty/Windows/Config.cs	3577	translate	P1	Host		主機	
-f01318a6e8	AutoDuty/Windows/Config.cs	3583	translate	P1	Synchronize Paths	!Paths=道路#Addon:15243:0	同步路徑	glossary: path=路徑
-d8c55a8118	AutoDuty/Windows/Config.cs	3585	translate	P1	Sends the path from the host to the clients	!The Path=引導步廊#PlaceName:4174:0	將路徑從主機傳送到用戶端	glossary: path=路徑
-760ba5102b	AutoDuty/Windows/Config.cs	3590	translate	P1	Blocking: {0}		阻擋中：{0}	
-f16915e79c	AutoDuty/Windows/Config.cs	3598	translate	P1	Scramble names		隱藏名稱	
-228a740246	AutoDuty/Windows/Config.cs	3603	translate	P1	Name		名稱	
-8df5c26cf8	AutoDuty/Windows/Config.cs	3605	translate	P1	In Party?	Party=組隊#Addon:176:0;Party=小隊#Addon:310:0	在小隊中？	
-b9b91c605e	AutoDuty/Windows/Config.cs	3607	translate	P1	Job	Job=特職技能#Addon:684:0;Job=特職#Addon:804:0	特職	
-3e62a2892e	AutoDuty/Windows/Config.cs	3609	translate	P1	Blocking?		阻擋中？	
-1b52ea73c8	AutoDuty/Windows/Config.cs	3611	translate	P1	Last heard		最後回應	
-69fc5db38d	AutoDuty/Windows/Config.cs	3626	translate	P1	in party		在小隊中	
-2c03322bcc	AutoDuty/Windows/Config.cs	3626	translate	P1	no party		不在小隊	
-d9ba6732c9	AutoDuty/Windows/Config.cs	3648	translate	P1	{0:F3}s ago		{0:F3} 秒前	
-7c6d66c0bc	AutoDuty/Windows/Config.cs	3653	translate	P1	{0}: No Info		{0}：無資訊	
-5b2a68204e	AutoDuty/Windows/Config.cs	3662	translate	P1	Resynchronize Step		重新同步步驟	
-44e85adc7f	AutoDuty/Windows/Config.cs	3675	preserve	-	{0}{1} 			
-34ea480200	AutoDuty/Windows/Config.cs	3675	preserve	-	:			
-44f93da6c8	AutoDuty/Windows/Config.cs	3678	translate	P1	{0}.\nFor example, /echo test		{0}。\n例如：/echo test	
-58e6b4b7a4	AutoDuty/Windows/Config.cs	3684	internal-id	-				
-1c429975e4	AutoDuty/Windows/Config.cs	3684	translate	P1	enter command starting with /		輸入以 / 開頭的指令	
-dc066afa85	AutoDuty/Windows/Config.cs	3697	translate	P1	Add Command	Command=項目#Addon:1783:0;Command=指令#Addon:4965:0	新增指令	
-cf3e2af05e	AutoDuty/Windows/Config.cs	3703	internal-id	-				
-761f4ce7d6	AutoDuty/Windows/Config.cs	3711	preserve	-	{0}			
-4552e2bae5	AutoDuty/Windows/Config.cs	3733	internal-id	-				
+0afd06ff28	AutoDuty/Windows/Config.cs	3519	translate	P1	NamedPipe		具名管道	
+590b6ec837	AutoDuty/Windows/Config.cs	3523	translate	P1	Named Pipe: Network connectivity depends on system settings.\nTCP: Network connectivity depends on firewall settings.\nIn most cases Named Pipe should work with no changes.		具名管道：網路連線取決於系統設定。\nTCP：網路連線取決於防火牆設定。\n大多數情況下，具名管道不需更改即可運作。	
+212732e7af	AutoDuty/Windows/Config.cs	3529	translate	P1	Pipe Name		管道名稱	
+580fbf23c6	AutoDuty/Windows/Config.cs	3532	translate	P1	Reset		重設	
+7045057cca	AutoDuty/Windows/Config.cs	3534	preserve	-	AutoDutyPipe			
+664616535c	AutoDuty/Windows/Config.cs	3540	translate	P1	Server Name		伺服器名稱	
+47ea406587	AutoDuty/Windows/Config.cs	3543	translate	P1	Reset		重設	
+a2f6c2fbf4	AutoDuty/Windows/Config.cs	3545	preserve	-	.			
+a4f95a85e9	AutoDuty/Windows/Config.cs	3556	translate	P1	Server Address	!Address=地址#Addon:6369:0	伺服器位址	
+6e5a892cc6	AutoDuty/Windows/Config.cs	3559	translate	P1	Reset		重設	
+e26884844b	AutoDuty/Windows/Config.cs	3561	preserve	-	127.0.0.1			
+bff270feb0	AutoDuty/Windows/Config.cs	3566	translate	P1	Server Port		伺服器連接埠	
+56a6f6a877	AutoDuty/Windows/Config.cs	3569	translate	P1	Reset		重設	
+274dcc3b46	AutoDuty/Windows/Config.cs	3581	translate	P1	Host		主機	
+f01318a6e8	AutoDuty/Windows/Config.cs	3587	translate	P1	Synchronize Paths	!Paths=道路#Addon:15243:0	同步路徑	glossary: path=路徑
+d8c55a8118	AutoDuty/Windows/Config.cs	3589	translate	P1	Sends the path from the host to the clients	!The Path=引導步廊#PlaceName:4174:0	將路徑從主機傳送到用戶端	glossary: path=路徑
+760ba5102b	AutoDuty/Windows/Config.cs	3594	translate	P1	Blocking: {0}		阻擋中：{0}	
+f16915e79c	AutoDuty/Windows/Config.cs	3602	translate	P1	Scramble names		隱藏名稱	
+228a740246	AutoDuty/Windows/Config.cs	3607	translate	P1	Name		名稱	
+8df5c26cf8	AutoDuty/Windows/Config.cs	3609	translate	P1	In Party?	Party=組隊#Addon:176:0;Party=小隊#Addon:310:0	在小隊中？	
+b9b91c605e	AutoDuty/Windows/Config.cs	3611	translate	P1	Job	Job=特職技能#Addon:684:0;Job=特職#Addon:804:0	特職	
+3e62a2892e	AutoDuty/Windows/Config.cs	3613	translate	P1	Blocking?		阻擋中？	
+1b52ea73c8	AutoDuty/Windows/Config.cs	3615	translate	P1	Last heard		最後回應	
+69fc5db38d	AutoDuty/Windows/Config.cs	3630	translate	P1	in party		在小隊中	
+2c03322bcc	AutoDuty/Windows/Config.cs	3630	translate	P1	no party		不在小隊	
+d9ba6732c9	AutoDuty/Windows/Config.cs	3652	translate	P1	{0:F3}s ago		{0:F3} 秒前	
+7c6d66c0bc	AutoDuty/Windows/Config.cs	3657	translate	P1	{0}: No Info		{0}：無資訊	
+5b2a68204e	AutoDuty/Windows/Config.cs	3666	translate	P1	Resynchronize Step		重新同步步驟	
+44e85adc7f	AutoDuty/Windows/Config.cs	3679	preserve	-	{0}{1} 			
+34ea480200	AutoDuty/Windows/Config.cs	3679	preserve	-	:			
+44f93da6c8	AutoDuty/Windows/Config.cs	3682	translate	P1	{0}.\nFor example, /echo test		{0}。\n例如：/echo test	
+cf3e2af05e	AutoDuty/Windows/Config.cs	3688	internal-id	-				
+1c429975e4	AutoDuty/Windows/Config.cs	3688	translate	P1	enter command starting with /		輸入以 / 開頭的指令	
+dc066afa85	AutoDuty/Windows/Config.cs	3701	translate	P1	Add Command	Command=項目#Addon:1783:0;Command=指令#Addon:4965:0	新增指令	
+e671461b6c	AutoDuty/Windows/Config.cs	3707	internal-id	-				
+761f4ce7d6	AutoDuty/Windows/Config.cs	3715	preserve	-	{0}			
+4552e2bae5	AutoDuty/Windows/Config.cs	3737	internal-id	-				
 088d8155d8	AutoDuty/Windows/InfoTab.cs	12	preserve	-	https://docs.google.com/spreadsheets/d/151RlpqRcCpiD_VbQn6Duf-u-S71EP7d0mx3j1PDNoNA			
 01ac162aa2	AutoDuty/Windows/InfoTab.cs	13	preserve	-	https://github.com/erdelf/AutoDuty/issues			
 0995c45125	AutoDuty/Windows/InfoTab.cs	14	preserve	-	https://discord.com/channels/1001823907193552978/1236757595738476725			
@@ -2292,44 +2325,52 @@ d4c4536baf	AutoDuty/Windows/LogTab.cs	59	translate	P1	Clear log		清除日誌
 97b969ff18	AutoDuty/Windows/LogTab.cs	64	translate	P1	Copy entire log to clipboard		將整份日誌複製到剪貼簿	
 ced9fdab89	AutoDuty/Windows/LogTab.cs	68	translate	P1	Create Issue		建立 Issue	
 3699777331	AutoDuty/Windows/LogTab.cs	83	internal-id	-	Create Issue			
+ac9b824115	AutoDuty/Windows/LogTab.cs	83	internal-id	-				
 2f0f13eeb1	AutoDuty/Windows/LogTab.cs	92	translate	P1	Create Issue		建立 Issue	
+ecc459051b	AutoDuty/Windows/LogTab.cs	92	internal-id	-				
 2c7e08d811	AutoDuty/Windows/LogTab.cs	102	translate	P1	Click to open the Create Issue popup (after authenticating with github) to fill in the form and submit and issue to the Repo		點選以開啟建立 Issue 視窗（通過 GitHub 驗證後），填寫表單並向儲存庫提交 issue	
-ac9b824115	AutoDuty/Windows/LogTab.cs	105	internal-id	-				
-000364f56b	AutoDuty/Windows/LogTab.cs	113	translate	P1	Filter log event level		篩選日誌事件等級	
-99f4773c0a	AutoDuty/Windows/LogTab.cs	116	translate	P1	"AutoDuty can't change the log level dalamud uses. To see debug related things, you have to go in the dalamud log ""/xllog"" and set the appropriate level in the top left."	Dalamud=Dalamud#glossary	AutoDuty 無法變更 Dalamud 使用的日誌等級。若要查看除錯相關內容，請開啟 Dalamud 日誌「/xllog」並在左上角設定適當的等級。	
-510bc60714	AutoDuty/Windows/LogTab.cs	119	internal-id	-	scrolling			
-19d735f596	AutoDuty/Windows/LogTab.cs	123	preserve	-	AddLogEntries			
-7cd4c4bcba	AutoDuty/Windows/LogTab.cs	152	internal-id	-	Polling			
-7e116cb46c	AutoDuty/Windows/LogTab.cs	155	translate	P1	Polling Github for User Authorization: {0}	Authorization=授權#Addon:2603:0	正在向 GitHub 查詢使用者授權：{0}	
-a58a49d5da	AutoDuty/Windows/LogTab.cs	155	preserve	-	{0}			
-f7c0175d93	AutoDuty/Windows/LogTab.cs	155	preserve	-	{0}			
-344aeac37c	AutoDuty/Windows/LogTab.cs	155	preserve	-				
-b7c802d486	AutoDuty/Windows/LogTab.cs	160	translate	P1	Waiting for Response from GitHub		正在等待 GitHub 回應	
-e7ec5713dc	AutoDuty/Windows/LogTab.cs	171	translate	P1	Click Here		點選此處	
-1291f1c345	AutoDuty/Windows/LogTab.cs	177	translate	P1	 to Copy 		 以複製 	
-a451b4400a	AutoDuty/Windows/LogTab.cs	187	translate	P1	 to the ClipBoard and:		 到剪貼簿，然後：	
-0e078c2d56	AutoDuty/Windows/LogTab.cs	190	translate	P1	Open GitHub		開啟 GitHub	
-3771b941f3	AutoDuty/Windows/LogTab.cs	192	preserve	-	https://github.com/login/device			
-c2bc7331d0	AutoDuty/Windows/LogTab.cs	193	internal-id	-	Polling			
-83c66fe211	AutoDuty/Windows/LogTab.cs	198	translate	P1	 in your browser and Paste it		 在瀏覽器中貼上	
-67877e2736	AutoDuty/Windows/LogTab.cs	207	translate	P1	Submitting Issue		正在提交 Issue	
-6b5a71ee09	AutoDuty/Windows/LogTab.cs	216	translate	P1	Issue: Bug Report	!Bug Report=強行採集：進行生物調查所需的修剪#Leve:1650:0	Issue：錯誤回報	
-b209926ced	AutoDuty/Windows/LogTab.cs	218	translate	P1	Add a title		新增標題	
-be5d9c1c7d	AutoDuty/Windows/LogTab.cs	220	preserve	-	*			
-607e322744	AutoDuty/Windows/LogTab.cs	222	internal-id	-				
-e2d0288b02	AutoDuty/Windows/LogTab.cs	225	translate	P1	Please make sure someone else hasn't reported the same bug by going to the issues page and searching for a similar issue. If you find a similar issue, please react to the initial post with 👍 to increase its priority.		請先到 issues 頁面搜尋類似的 issue，確認沒有其他人回報過相同的錯誤。如果找到類似的 issue，請在第一則貼文按 👍 以提高其優先度。	
-8b424e5a27	AutoDuty/Windows/LogTab.cs	227	preserve	-	https://github.com/erdelf/AutoDuty/issues			
-0045d3ee37	AutoDuty/Windows/LogTab.cs	229	translate	P1	What Happened?		發生了什麼事？	
-33196baa6f	AutoDuty/Windows/LogTab.cs	231	preserve	-	*			
-ff904d4380	AutoDuty/Windows/LogTab.cs	232	translate	P1	Also, what did you expect to happen? Please put any screenshots you can share here as well.		另外，你原本預期會發生什麼？也請在這裡附上可以分享的截圖。	
-7e5bf36efa	AutoDuty/Windows/LogTab.cs	233	internal-id	-				
-0d43201547	AutoDuty/Windows/LogTab.cs	235	translate	P1	Steps to reproduce the error		重現錯誤的步驟	
-243e10e68d	AutoDuty/Windows/LogTab.cs	237	preserve	-	*			
-7a250ffd48	AutoDuty/Windows/LogTab.cs	238	translate	P1	List all of the steps we can take to reproduce this error.		列出我們重現此錯誤所需的所有步驟。	
-74410311ef	AutoDuty/Windows/LogTab.cs	239	internal-id	-				
-53876d6a58	AutoDuty/Windows/LogTab.cs	239	translate	P1	Submit Issue		提交 Issue	
-96b8b9e0d3	AutoDuty/Windows/LogTab.cs	241	parser	-	[Bug] 			
-f968beb3bd	AutoDuty/Windows/LogTab.cs	243	translate	P1	Submit Issue		提交 Issue	
+7ef9aaf985	AutoDuty/Windows/LogTab.cs	105	internal-id	-				
+dddd207e63	AutoDuty/Windows/LogTab.cs	107	translate	P1	Verbose		詳細	
+8616ccaf7c	AutoDuty/Windows/LogTab.cs	108	translate	P1	Debug		除錯	
+c675767689	AutoDuty/Windows/LogTab.cs	109	translate	P1	Information		資訊	
+52a7278d1e	AutoDuty/Windows/LogTab.cs	110	translate	P1	Warning		警告	
+09d39c4b8a	AutoDuty/Windows/LogTab.cs	111	translate	P1	Error		錯誤	
+74196e32a2	AutoDuty/Windows/LogTab.cs	112	translate	P1	Fatal		嚴重錯誤	
+000364f56b	AutoDuty/Windows/LogTab.cs	121	translate	P1	Filter log event level		篩選日誌事件等級	
+99f4773c0a	AutoDuty/Windows/LogTab.cs	124	translate	P1	"AutoDuty can't change the log level dalamud uses. To see debug related things, you have to go in the dalamud log ""/xllog"" and set the appropriate level in the top left."	Dalamud=Dalamud#glossary	AutoDuty 無法變更 Dalamud 使用的日誌等級。若要查看除錯相關內容，請開啟 Dalamud 日誌「/xllog」並在左上角設定適當的等級。	
+510bc60714	AutoDuty/Windows/LogTab.cs	127	internal-id	-	scrolling			
+19d735f596	AutoDuty/Windows/LogTab.cs	131	preserve	-	AddLogEntries			
+7cd4c4bcba	AutoDuty/Windows/LogTab.cs	160	internal-id	-	Polling			
+7e116cb46c	AutoDuty/Windows/LogTab.cs	163	translate	P1	Polling Github for User Authorization: {0}	Authorization=授權#Addon:2603:0	正在向 GitHub 查詢使用者授權：{0}	
+a58a49d5da	AutoDuty/Windows/LogTab.cs	163	preserve	-	{0}			
+f7c0175d93	AutoDuty/Windows/LogTab.cs	163	preserve	-	{0}			
+344aeac37c	AutoDuty/Windows/LogTab.cs	163	preserve	-				
+b7c802d486	AutoDuty/Windows/LogTab.cs	168	translate	P1	Waiting for Response from GitHub		正在等待 GitHub 回應	
+e7ec5713dc	AutoDuty/Windows/LogTab.cs	179	translate	P1	Click Here		點選此處	
+1291f1c345	AutoDuty/Windows/LogTab.cs	185	translate	P1	 to Copy 		 以複製 	
+a451b4400a	AutoDuty/Windows/LogTab.cs	195	translate	P1	 to the ClipBoard and:		 到剪貼簿，然後：	
+0e078c2d56	AutoDuty/Windows/LogTab.cs	198	translate	P1	Open GitHub		開啟 GitHub	
+3771b941f3	AutoDuty/Windows/LogTab.cs	200	preserve	-	https://github.com/login/device			
+c2bc7331d0	AutoDuty/Windows/LogTab.cs	201	internal-id	-	Polling			
+83c66fe211	AutoDuty/Windows/LogTab.cs	206	translate	P1	 in your browser and Paste it		 在瀏覽器中貼上	
+67877e2736	AutoDuty/Windows/LogTab.cs	215	translate	P1	Submitting Issue		正在提交 Issue	
+6b5a71ee09	AutoDuty/Windows/LogTab.cs	224	translate	P1	Issue: Bug Report	!Bug Report=強行採集：進行生物調查所需的修剪#Leve:1650:0	Issue：錯誤回報	
+b209926ced	AutoDuty/Windows/LogTab.cs	226	translate	P1	Add a title		新增標題	
+be5d9c1c7d	AutoDuty/Windows/LogTab.cs	228	preserve	-	*			
+607e322744	AutoDuty/Windows/LogTab.cs	230	internal-id	-				
+e2d0288b02	AutoDuty/Windows/LogTab.cs	233	translate	P1	Please make sure someone else hasn't reported the same bug by going to the issues page and searching for a similar issue. If you find a similar issue, please react to the initial post with 👍 to increase its priority.		請先到 issues 頁面搜尋類似的 issue，確認沒有其他人回報過相同的錯誤。如果找到類似的 issue，請在第一則貼文按 👍 以提高其優先度。	
+8b424e5a27	AutoDuty/Windows/LogTab.cs	235	preserve	-	https://github.com/erdelf/AutoDuty/issues			
+0045d3ee37	AutoDuty/Windows/LogTab.cs	237	translate	P1	What Happened?		發生了什麼事？	
+33196baa6f	AutoDuty/Windows/LogTab.cs	239	preserve	-	*			
+ff904d4380	AutoDuty/Windows/LogTab.cs	240	translate	P1	Also, what did you expect to happen? Please put any screenshots you can share here as well.		另外，你原本預期會發生什麼？也請在這裡附上可以分享的截圖。	
+7e5bf36efa	AutoDuty/Windows/LogTab.cs	241	internal-id	-				
+0d43201547	AutoDuty/Windows/LogTab.cs	243	translate	P1	Steps to reproduce the error		重現錯誤的步驟	
+243e10e68d	AutoDuty/Windows/LogTab.cs	245	preserve	-	*			
+7a250ffd48	AutoDuty/Windows/LogTab.cs	246	translate	P1	List all of the steps we can take to reproduce this error.		列出我們重現此錯誤所需的所有步驟。	
+74410311ef	AutoDuty/Windows/LogTab.cs	247	internal-id	-				
+53876d6a58	AutoDuty/Windows/LogTab.cs	247	translate	P1	Submit Issue		提交 Issue	
+96b8b9e0d3	AutoDuty/Windows/LogTab.cs	249	parser	-	[Bug] 			
+f968beb3bd	AutoDuty/Windows/LogTab.cs	251	translate	P1	Submit Issue		提交 Issue	
 9771eb35bf	AutoDuty/Windows/MainTab.cs	28	preserve	-	0123456789			
 b685788f32	AutoDuty/Windows/MainTab.cs	28	preserve	-				
 0255f7b794	AutoDuty/Windows/MainTab.cs	31	preserve	-	https://github.com/erdelf/AutoDuty/tree/master/AutoDuty/Paths			

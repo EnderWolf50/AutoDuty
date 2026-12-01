@@ -5,9 +5,11 @@ namespace AutoDuty.Data
     using System.Collections.Generic;
     using System.Linq;
     using System.Numerics;
+    using ECommons.DalamudServices;
     using Dalamud.Interface.Utility.Raii;
     using ECommons.ExcelServices;
     using Dalamud.Bindings.ImGui;
+    using Lumina.Excel.Sheets;
 
     public static class Enums
     {
@@ -412,6 +414,10 @@ namespace AutoDuty.Data
     public static class JobWithRoleHelper
     {
         private static readonly List<JobWithRole> enumVals = Enum.GetValues<JobWithRole>().Skip(1).ToList();
+        private static readonly Dictionary<JobWithRole, uint> classJobRowIds = Enum.GetValues<Job>()
+            .GroupBy(job => job.JobToJobWithRole())
+            .Where(group => group.Key != JobWithRole.None)
+            .ToDictionary(group => group.Key, group => (uint)group.Last());
 
         public static Dictionary<JobWithRole, IEnumerable<JobWithRole>> categories = enumVals.Select(jwr => (jwr, enumVals.Where(jwrr => jwr != jwrr && jwr.HasFlag(jwrr)))).Where(j => j.Item2.Any())
                                                                                              .ToDictionary(j => j.jwr, j => j.Item2);
@@ -459,13 +465,35 @@ namespace AutoDuty.Data
         public static IEnumerable<Job> ContainedJobs(this JobWithRole jwr) =>
             Enum.GetValuesAsUnderlyingType<Job>().Cast<Job>().Where(job => jwr.HasJob(job));
 
+        private static string DisplayName(JobWithRole role)
+        {
+            if (Loc.IsTraditionalChinese && classJobRowIds.TryGetValue(role, out var rowId)
+                && Svc.Data.GetExcelSheet<ClassJob>().TryGetRow(rowId, out var job))
+                return job.Name.ToString();
+
+            return role switch
+            {
+                JobWithRole.All => Loc.T("All"),
+                JobWithRole.Tanks => Loc.T("Tanks"),
+                JobWithRole.Healers => Loc.T("Healers"),
+                JobWithRole.DPS => Loc.T("DPS"),
+                JobWithRole.Melee => Loc.T("Melee"),
+                JobWithRole.Striking => Loc.T("Striking"),
+                JobWithRole.Maiming => Loc.T("Maiming"),
+                JobWithRole.Scouting => Loc.T("Scouting"),
+                JobWithRole.Aiming => Loc.T("Aiming"),
+                JobWithRole.Casters => Loc.T("Casters"),
+                _ => role.ToString().Replace('_', ' '),
+            };
+        }
+
         public static void DrawSelectable(JobWithRole jwr, ref JobWithRole config, bool allowRemoval = true)
         {
             int flag = (int)config;
             
             using(ImRaii.Disabled(!allowRemoval && config.HasFlag(jwr)))
             {
-                if (ImGui.CheckboxFlags(jwr.ToString().Replace("_", " "), ref flag, (int)jwr))
+                if (ImGui.CheckboxFlags($"{DisplayName(jwr)}###{jwr}", ref flag, (int)jwr))
                 {
                     config = (JobWithRole)flag;
                     Plugin.Configuration.Save();

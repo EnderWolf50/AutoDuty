@@ -206,7 +206,7 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.InputUint("itemId", ref this.itemId);
+                ImGuiEx.InputUint(Loc.T("itemId") + "###itemId", ref this.itemId);
                 ImGui.SameLine();
                 ImGuiEx.Combo(Loc.T("Operation"), ref this.operatorValue, operations.Keys);
                 ImGui.SameLine();
@@ -243,9 +243,13 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.InputUint("BaseId", ref this.baseId);
+                ImGuiEx.InputUint(Loc.T("BaseId") + "###BaseId", ref this.baseId);
                 ImGui.SameLine();
-                ImGuiEx.EnumCombo(Loc.T("Property"), ref this.property);
+                ImGuiEx.EnumCombo(Loc.T("Property"), ref this.property, new Dictionary<ObjectDataProperty, string>
+                {
+                    [ObjectDataProperty.EventState] = Loc.T("EventState"),
+                    [ObjectDataProperty.IsTargetable] = Loc.T("IsTargetable"),
+                });
                 ImGui.SameLine();
                 ImGui.InputInt(Loc.T("Value"), ref this.value);
             }
@@ -295,25 +299,31 @@ namespace AutoDuty.Data
 
             public override void DrawConfig()
             {
-                ImGuiEx.EnumCombo(Loc.T("origin"), ref this.origin);
+                var locationNames = new Dictionary<DistanceLocationTypes, string>
+                {
+                    [DistanceLocationTypes.Player] = Loc.T("Player"),
+                    [DistanceLocationTypes.Object] = Loc.T("Object"),
+                    [DistanceLocationTypes.Location] = Loc.T("Location"),
+                };
+                ImGuiEx.EnumCombo(Loc.T("origin"), ref this.origin, locationNames);
                 
                 switch (this.origin)
                 {
                     case DistanceLocationTypes.Object:
                         ImGui.SameLine();
-                        ImGuiEx.InputUint("origin_baseID", ref this.originId);
+                        ImGuiEx.InputUint(Loc.T("origin_baseID") + "###origin_baseID", ref this.originId);
                         break;
                     case DistanceLocationTypes.Location:
                         ImGui.SameLine();
                         ImGui.PushItemWidth(50f);
                         float x = this.originLoc.X;
-                        ImGui.InputFloat("origin_X", ref x);
+                        ImGui.InputFloat(Loc.T("origin_X") + "###origin_X", ref x);
                         ImGui.SameLine();
                         float y = this.originLoc.Y;
-                        ImGui.InputFloat("origin_Y", ref y);
+                        ImGui.InputFloat(Loc.T("origin_Y") + "###origin_Y", ref y);
                         ImGui.SameLine();
                         float z = this.originLoc.Z;
-                        ImGui.InputFloat("origin_Z", ref z);
+                        ImGui.InputFloat(Loc.T("origin_Z") + "###origin_Z", ref z);
                         this.originLoc = new Vector3(x, y, z);
                         ImGui.PopItemWidth();
                         break;
@@ -323,25 +333,25 @@ namespace AutoDuty.Data
                 }
                 
 
-                ImGuiEx.EnumCombo(Loc.T("target"), ref this.target);
+                ImGuiEx.EnumCombo(Loc.T("target"), ref this.target, locationNames);
                 
                 switch (this.target)
                 {
                     case DistanceLocationTypes.Object:
                         ImGui.SameLine();
-                        ImGuiEx.InputUint("target_baseID", ref this.targetId);
+                        ImGuiEx.InputUint(Loc.T("target_baseID") + "###target_baseID", ref this.targetId);
                         break;
                     case DistanceLocationTypes.Location:
                         ImGui.PushItemWidth(50f);
                         ImGui.SameLine();
                         float x = this.targetLoc.X;
-                        ImGui.InputFloat("target_X", ref x);
+                        ImGui.InputFloat(Loc.T("target_X") + "###target_X", ref x);
                         ImGui.SameLine();
                         float y = this.targetLoc.Y;
-                        ImGui.InputFloat("target_Y", ref y);
+                        ImGui.InputFloat(Loc.T("target_Y") + "###target_Y", ref y);
                         ImGui.SameLine();
                         float z = this.targetLoc.Z;
-                        ImGui.InputFloat("target_Z", ref z);
+                        ImGui.InputFloat(Loc.T("target_Z") + "###target_Z", ref z);
                         this.targetLoc = new Vector3(x, y, z);
                         ImGui.PopItemWidth();
                         break;

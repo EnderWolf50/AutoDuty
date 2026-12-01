@@ -65,7 +65,7 @@ namespace AutoDuty.Windows
             ImGui.SameLine();
             using (ImRaii.Disabled(!_taskUserCode?.IsCompletedSuccessfully ?? false))
             {
-                if (ImGui.Button(Loc.T("Create Issue")))
+            if (ImGui.Button(Loc.T("Create Issue")))
                 {
                     if (_pollResponse == null || _pollResponse.Access_Token.IsNullOrEmpty())
                     {
@@ -80,7 +80,7 @@ namespace AutoDuty.Windows
                     }
                     _popupOpen = true;
                     ImGui.SetNextWindowPos(ImGui.GetMainViewport().GetCenter(), ImGuiCond.None, new Vector2(0.5f, 0.5f));
-                    ImGui.OpenPopup($"Create Issue");
+                    ImGui.OpenPopup(Loc.T("Create Issue") + "###Create Issue");
                 }
             }
             if (_pollResponse != null && !_pollResponse.Access_Token.IsNullOrEmpty())
@@ -89,7 +89,7 @@ namespace AutoDuty.Windows
                 ImGui.SetNextWindowPos(ImGui.GetMainViewport().GetCenter(), ImGuiCond.None, new Vector2(0.5f, 0.5f));
                 _imGuiWindowFlags = ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoMove;
             }    
-            if (ImGui.BeginPopupModal(Loc.T("Create Issue"), ref _popupOpen, _imGuiWindowFlags))
+            if (ImGui.BeginPopupModal(Loc.T("Create Issue") + "###Create Issue", ref _popupOpen, _imGuiWindowFlags))
             {
                 _clearedDataAfterPopupClose = false;
                 if (_pollResponse == null || _pollResponse.Access_Token.IsNullOrEmpty())
@@ -102,7 +102,15 @@ namespace AutoDuty.Windows
                 ImGui.SetTooltip(Loc.T("Click to open the Create Issue popup (after authenticating with github) to fill in the form and submit and issue to the Repo"));
             ImGui.SameLine();
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-            if (ImGuiEx.EnumCombo("##LogEventLevel", ref Plugin.Configuration.LogEventLevel))
+            if (ImGuiEx.EnumCombo("##LogEventLevel", ref Plugin.Configuration.LogEventLevel, new Dictionary<LogEventLevel, string>
+            {
+                [LogEventLevel.Verbose] = Loc.T("Verbose"),
+                [LogEventLevel.Debug] = Loc.T("Debug"),
+                [LogEventLevel.Information] = Loc.T("Information"),
+                [LogEventLevel.Warning] = Loc.T("Warning"),
+                [LogEventLevel.Error] = Loc.T("Error"),
+                [LogEventLevel.Fatal] = Loc.T("Fatal"),
+            }))
             {
                 if(Svc.Log.MinimumLogLevel > Plugin.Configuration.LogEventLevel)
                     Svc.Log.MinimumLogLevel = Plugin.Configuration.LogEventLevel;

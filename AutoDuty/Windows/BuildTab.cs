@@ -427,7 +427,15 @@ namespace AutoDuty.Windows
 
 
                 ConditionType newConditionType = ConditionType.None;
-                if (ImGuiEx.EnumCombo(Loc.T("Add new Condition"), ref newConditionType))
+                if (ImGuiEx.EnumCombo(Loc.T("Add new Condition"), ref newConditionType, new Dictionary<ConditionType, string>
+                {
+                    [ConditionType.None] = Loc.T("None"),
+                    [ConditionType.Distance] = Loc.T("Distance"),
+                    [ConditionType.ItemCount] = Loc.T("ItemCount"),
+                    [ConditionType.ObjectData] = Loc.T("ObjectData"),
+                    [ConditionType.Job] = Loc.T("Job"),
+                    [ConditionType.ActionStatus] = Loc.T("ActionStatus"),
+                }))
                 {
                     if (newConditionType != ConditionType.None)
                     {
