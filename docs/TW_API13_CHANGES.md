@@ -12,6 +12,7 @@
 ## Changes
 
 - Localize Build condition and coordinate fields, job filters, multibox transport options and log levels through the `tw` catalog. Read job names from the client’s `ClassJob` sheet and keep a stable ID for each flag. Use the same localized title and stable ImGui ID to open and draw the Create Issue dialog.
+- Enum option names: added `AutoDuty/Data/EnumNames.cs`, which gives each enum value drawn in the interface a `Loc.T` literal and returns exactly `ToCustomString()` outside `tw`; selectables and the positional button use `EnumNames.Label` (`zh###English` under `tw`, English unchanged otherwise). Used at the draw sites only: Config's rotation plugin, Wrath and RSR targeting, positional, loot method, retire location, gear source, desynth categories, summoning bell and loop-termination options; Main's duty mode combo and each playlist entry's duty mode; Build's tag combo; Paths' job and role labels; the overlay stage text. Saved, compared and command values stay English. Left English: `AutoDutyMode` (Looping, Playlist), plugin names (BossMod, RotationSolverReborn, WrathCombo, AutoDuty, Pandora, Gearsetter, Stylist), the `W2W` tag, the leveling-mode `Group`/`Solo` (matching the help text's GROUP/SOLO) and the multibox job abbreviations, which the Taiwan client also writes in Latin letters.
 - Traditional Chinese kept-English decisions (2026-12-01): replaced `BossMod AutoRotation` (`bm AutoRotation`) with `BossMod 自動循環` (`bm 自動循環`) in `AutoDuty/AutoDuty.json` and `AutoDuty/Localization/zh-TW.json`.
 
 - Build condition fields, the multibox checkbox, the Create Issue button and popup, and the condition, property, location, transport and log-level option names use `Loc.Label`, so English labels and IDs are upstream's again (`itemId`, `MultiBox`, `Create Issue`, ...) and `tw` IDs stay the English. Job filter checkboxes use upstream's `Dark Knight`-style label in English and `name###Dark_Knight` only under `tw`.
@@ -42,6 +43,8 @@ Earlier deployed copy (manifest file dated 2026-08-06; not redeployed on 2026-11
 ## Runtime verification
 
 Pending (interface gaps): with Dalamud language `tw`, check Build's condition and coordinate labels, job filters in Build, Paths and Config, Config's multibox and transport options, and Logs' severity filter and Create Issue dialog. Switch to English and check the same controls.
+
+Pending (enum option names): with Dalamud language `tw`, open Config and check that the rotation plugin, Wrath/RSR targeting, positional, loot method, retire location (旅店, 公寓, 個人房屋, 公會房屋, 軍隊軍營), gear source, desynth categories, summoning bell and loop-termination options show Chinese and that choosing one still saves it; on Main check the duty mode combo and a playlist entry's duty mode, on Build the tag combo, on Paths the job labels, and the overlay stage text while a path runs. Switch to English and check the same options read as before.
 
 Pending (kept-English decisions): with Dalamud language `tw`, check that the plugin installer Description, Main tab warning, and Config rotation hints show `BossMod 自動循環` / `bm 自動循環`, and revert to English under English.
 

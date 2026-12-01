@@ -303,10 +303,10 @@ namespace AutoDuty.Windows
                             ImGui.TextColored(Plugin.Configuration.DutyModeEnum == DutyMode.None ? ImGuiHelper.StateBadColor : ImGuiHelper.StateGoodColor, Loc.T("Select Duty Mode: "));
                             ImGui.SameLine(0);
                             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
-                            if (ImGui.BeginCombo("##DutyModeEnum", Plugin.Configuration.DutyModeEnum.ToCustomString()))
+                            if (ImGui.BeginCombo("##DutyModeEnum", EnumNames.Of(Plugin.Configuration.DutyModeEnum)))
                             {
                                 foreach (DutyMode mode in Enum.GetValues(typeof(DutyMode)))
-                                    if (ImGui.Selectable(mode.ToCustomString(), Plugin.Configuration.DutyModeEnum == mode))
+                                    if (ImGui.Selectable(EnumNames.Label(mode), Plugin.Configuration.DutyModeEnum == mode))
                                     {
                                         Plugin.Configuration.DutyModeEnum = mode;
                                         Plugin.Configuration.Save();
@@ -586,7 +586,7 @@ namespace AutoDuty.Windows
                                             ImGui.SameLine();
 
                                             ImGui.PushItemWidth(80f.Scale());
-                                            if (ImGui.BeginCombo($"##Playlist{i}DutyModeEnum", entry.DutyMode.ToCustomString()))
+                                            if (ImGui.BeginCombo($"##Playlist{i}DutyModeEnum", EnumNames.Of(entry.DutyMode)))
                                             {
                                                 foreach (DutyMode mode in Enum.GetValues(typeof(DutyMode)))
                                                 {
@@ -595,7 +595,7 @@ namespace AutoDuty.Windows
 
                                                     using (ImRaii.PushColor(ImGuiCol.Text, ImGuiHelper.StateGoodColor, entryContent.DutyModes.HasFlag(mode)))
                                                     {
-                                                        if (ImGui.Selectable(mode.ToCustomString(), entry.DutyMode == mode)) 
+                                                        if (ImGui.Selectable(EnumNames.Label(mode), entry.DutyMode == mode)) 
                                                             entry.DutyMode = mode;
                                                     }
                                                 }

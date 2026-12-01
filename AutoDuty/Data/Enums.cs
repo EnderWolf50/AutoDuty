@@ -465,7 +465,7 @@ namespace AutoDuty.Data
         public static IEnumerable<Job> ContainedJobs(this JobWithRole jwr) =>
             Enum.GetValuesAsUnderlyingType<Job>().Cast<Job>().Where(job => jwr.HasJob(job));
 
-        private static string DisplayName(JobWithRole role)
+        internal static string DisplayName(JobWithRole role)
         {
             if (Loc.IsTraditionalChinese && classJobRowIds.TryGetValue(role, out var rowId)
                 && Svc.Data.GetExcelSheet<ClassJob>().TryGetRow(rowId, out var job))

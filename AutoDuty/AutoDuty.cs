@@ -2011,7 +2011,7 @@ public sealed class AutoDuty : IDalamudPlugin
 
         if (this.Indexer >= this.Actions.Count && this.Actions.Count > 0 && this.States.HasFlag(PluginState.Navigating)) this.DoneNavigating();
 
-        if (this.Stage > Stage.Condition && !this.States.HasFlag(PluginState.Other)) this.Action = this.Stage.ToCustomString();
+        if (this.Stage > Stage.Condition && !this.States.HasFlag(PluginState.Other)) this.Action = EnumNames.Of(this.Stage);
     }
 
     public void Framework_Update(IFramework framework)

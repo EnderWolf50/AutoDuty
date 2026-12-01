@@ -2188,7 +2188,7 @@ public static class ConfigTab
             {
                 ImGui.SameLine(0, 5);
                 ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X / 3 * 2);
-                if (ImGui.BeginCombo("##RotationPluginSelection", Configuration.rotationPlugin.ToCustomString()))
+                if (ImGui.BeginCombo("##RotationPluginSelection", EnumNames.Of(Configuration.rotationPlugin)))
                 {
                     foreach (RotationPlugin rotationPlugin in Enum.GetValues(typeof(RotationPlugin)).Cast<RotationPlugin>().Reverse())
                         using (rotationPlugin.HasFlag(RotationPlugin.All) ? _ : ImGuiHelper.RequiresPlugin(rotationPlugin switch
@@ -2199,7 +2199,7 @@ public static class ConfigTab
                                    _ => throw new ArgumentOutOfRangeException()
                                }, "RotationPluginSelection", inline: true))
                         {
-                            if (ImGui.Selectable(rotationPlugin.ToCustomString(), Configuration.rotationPlugin == rotationPlugin, ImGuiSelectableFlags.AllowItemOverlap))
+                            if (ImGui.Selectable(EnumNames.Label(rotationPlugin), Configuration.rotationPlugin == rotationPlugin, ImGuiSelectableFlags.AllowItemOverlap))
                             {
                                 Configuration.rotationPlugin = rotationPlugin;
                                 Plugin.Configuration.Save();
@@ -2240,14 +2240,14 @@ public static class ConfigTab
                             ImGui.Text(Loc.T("Targeting | Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
-                            if (ImGui.BeginCombo("##ConfigWrathTargetingTank", Configuration.Wrath_TargetingTank.ToCustomString()))
+                            if (ImGui.BeginCombo("##ConfigWrathTargetingTank", EnumNames.Of(Configuration.Wrath_TargetingTank)))
                             {
                                 foreach (Wrath_IPCSubscriber.DPSRotationMode targeting in Enum.GetValues(typeof(Wrath_IPCSubscriber.DPSRotationMode)))
                                 {
                                     if (targeting == Wrath_IPCSubscriber.DPSRotationMode.Tank_Target)
                                         continue;
 
-                                    if (ImGui.Selectable(targeting.ToCustomString(), Configuration.Wrath_TargetingTank == targeting))
+                                    if (ImGui.Selectable(EnumNames.Label(targeting), Configuration.Wrath_TargetingTank == targeting))
                                     {
                                         Configuration.Wrath_TargetingTank = targeting;
                                         Configuration.Save();
@@ -2261,10 +2261,10 @@ public static class ConfigTab
                             ImGui.Text(Loc.T("Targeting | Non-Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(150 * ImGuiHelpers.GlobalScale);
-                            if (ImGui.BeginCombo("##ConfigWrathTargetingNonTank", Configuration.Wrath_TargetingNonTank.ToCustomString()))
+                            if (ImGui.BeginCombo("##ConfigWrathTargetingNonTank", EnumNames.Of(Configuration.Wrath_TargetingNonTank)))
                             {
                                 foreach (Wrath_IPCSubscriber.DPSRotationMode targeting in Enum.GetValues(typeof(Wrath_IPCSubscriber.DPSRotationMode)))
-                                    if (ImGui.Selectable(targeting.ToCustomString(), Configuration.Wrath_TargetingNonTank == targeting))
+                                    if (ImGui.Selectable(EnumNames.Label(targeting), Configuration.Wrath_TargetingNonTank == targeting))
                                     {
                                         Configuration.Wrath_TargetingNonTank = targeting;
                                         Configuration.Save();
@@ -2314,10 +2314,10 @@ public static class ConfigTab
                             ImGui.Text(Loc.T("Targeting | Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X * ImGuiHelpers.GlobalScale);
-                            if (ImGui.BeginCombo("##ConfigRSRTargetTank", Configuration.RSR_TargetingTypeTank.ToCustomString()))
+                            if (ImGui.BeginCombo("##ConfigRSRTargetTank", EnumNames.Of(Configuration.RSR_TargetingTypeTank)))
                             {
                                 foreach (RSR_IPCSubscriber.TargetingType targetingType in Enum.GetValues(typeof(RSR_IPCSubscriber.TargetingType)))
-                                    if (ImGui.Selectable(targetingType.ToCustomString(), targetingType == Configuration.RSR_TargetingTypeTank))
+                                    if (ImGui.Selectable(EnumNames.Label(targetingType), targetingType == Configuration.RSR_TargetingTypeTank))
                                     {
                                         Configuration.RSR_TargetingTypeTank = targetingType;
                                         Configuration.Save();
@@ -2330,10 +2330,10 @@ public static class ConfigTab
                             ImGui.Text(Loc.T("Targeting | Non-Tank: "));
                             ImGui.SameLine(0, 5);
                             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X * ImGuiHelpers.GlobalScale);
-                            if (ImGui.BeginCombo("##ConfigRSRTargetNonTank", Configuration.RSR_TargetingTypeNonTank.ToCustomString()))
+                            if (ImGui.BeginCombo("##ConfigRSRTargetNonTank", EnumNames.Of(Configuration.RSR_TargetingTypeNonTank)))
                             {
                                 foreach (RSR_IPCSubscriber.TargetingType targetingType in Enum.GetValues(typeof(RSR_IPCSubscriber.TargetingType)))
-                                    if (ImGui.Selectable(targetingType.ToCustomString(), targetingType == Configuration.RSR_TargetingTypeNonTank))
+                                    if (ImGui.Selectable(EnumNames.Label(targetingType), targetingType == Configuration.RSR_TargetingTypeNonTank))
                                     {
                                         Configuration.RSR_TargetingTypeNonTank = targetingType;
                                         Configuration.Save();
@@ -2417,13 +2417,13 @@ public static class ConfigTab
                     using (ImRaii.Disabled(Configuration.positionalRoleBased))
                     {
                         ImGui.SameLine(0, 10);
-                        if (ImGui.Button(Configuration.PositionalEnum.ToCustomString()))
+                        if (ImGui.Button(EnumNames.Label(Configuration.PositionalEnum)))
                             ImGui.OpenPopup("PositionalPopup");
             
                         if (ImGui.BeginPopup("PositionalPopup"))
                         {
                             foreach (Positional positional in Enum.GetValues(typeof(Positional)))
-                                if (ImGui.Selectable(positional.ToCustomString(), Configuration.PositionalEnum == positional))
+                                if (ImGui.Selectable(EnumNames.Label(positional), Configuration.PositionalEnum == positional))
                                 {
                                     Configuration.PositionalEnum = positional;
                                     Configuration.Save();
@@ -2457,12 +2457,12 @@ public static class ConfigTab
                 ImGui.Text(Loc.T("Select Method: "));
                 ImGui.SameLine(0, 5);
                 ImGui.PushItemWidth(200 * ImGuiHelpers.GlobalScale);
-                if (ImGui.BeginCombo("##ConfigLootMethod", Configuration.LootMethodEnum.ToCustomString()))
+                if (ImGui.BeginCombo("##ConfigLootMethod", EnumNames.Of(Configuration.LootMethodEnum)))
                 {
                     foreach (LootMethod lootMethod in Enum.GetValues(typeof(LootMethod)))
                         using (lootMethod == LootMethod.Pandora ? ImGuiHelper.RequiresPlugin(ExternalPlugin.Pandora, $"{lootMethod}_Looting", inline: true) : _)
                         {
-                            if (ImGui.Selectable(lootMethod.ToCustomString(), Configuration.LootMethodEnum == lootMethod))
+                            if (ImGui.Selectable(EnumNames.Label(lootMethod), Configuration.LootMethodEnum == lootMethod))
                             {
                                 Configuration.LootMethodEnum = lootMethod;
                                 Configuration.Save();
@@ -2621,10 +2621,10 @@ public static class ConfigTab
                 {
                     ImGui.SameLine(0, 5);
                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
-                    if (ImGui.BeginCombo("##RetireLocation", Configuration.RetireLocationEnum.ToCustomString()))
+                    if (ImGui.BeginCombo("##RetireLocation", EnumNames.Of(Configuration.RetireLocationEnum)))
                     {
                         foreach (RetireLocation retireLocation in Enum.GetValues(typeof(RetireLocation)))
-                            if (ImGui.Selectable(retireLocation.ToCustomString(), Configuration.RetireLocationEnum == retireLocation))
+                            if (ImGui.Selectable(EnumNames.Label(retireLocation), Configuration.RetireLocationEnum == retireLocation))
                             {
                                 Configuration.RetireLocationEnum = retireLocation;
                                 Configuration.Save();
@@ -2710,12 +2710,12 @@ public static class ConfigTab
                 {
                     ImGui.SameLine(0, 5);
                     ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X/3*2);
-                    if (ImGui.BeginCombo("##AutoEquipRecommendedSource", Configuration.AutoEquipRecommendedGearSource.ToCustomString()))
+                    if (ImGui.BeginCombo("##AutoEquipRecommendedSource", EnumNames.Of(Configuration.AutoEquipRecommendedGearSource)))
                     {
                         foreach (GearsetUpdateSource updateSource in Enum.GetValues(typeof(GearsetUpdateSource)))
                             using (updateSource == GearsetUpdateSource.Vanilla ? _ : ImGuiHelper.RequiresPlugin(updateSource == GearsetUpdateSource.Gearsetter ? ExternalPlugin.Gearsetter : ExternalPlugin.Stylist, "GearSet", inline: true))
                             {
-                                if (ImGui.Selectable(updateSource.ToCustomString(), Configuration.AutoEquipRecommendedGearSource == updateSource, flags: ImGuiSelectableFlags.AllowItemOverlap))
+                                if (ImGui.Selectable(EnumNames.Label(updateSource), Configuration.AutoEquipRecommendedGearSource == updateSource, flags: ImGuiSelectableFlags.AllowItemOverlap))
                                 {
                                     Configuration.AutoEquipRecommendedGearSource = updateSource;
                                     Configuration.Save();
@@ -3127,7 +3127,7 @@ public static class ConfigTab
                         {
                             bool   x            = Bitmask.IsBitSet(Configuration.AutoDesynthCategories, index);
                             string categoryName = values[index].ToCustomString();
-                            if (ImGui.Checkbox(categoryName + $"##DesynthCategory{categoryName}", ref x))
+                            if (ImGui.Checkbox(EnumNames.Of(values[index]) + $"##DesynthCategory{categoryName}", ref x))
                                 if (x)
                                     Bitmask.SetBit(ref Configuration.AutoDesynthCategories, index);
                                 else
@@ -3240,10 +3240,10 @@ public static class ConfigTab
                     ImGui.Indent();
                     ImGui.Text(Loc.T("Preferred Summoning Bell Location: "));
                     ImGuiComponents.HelpMarker(Loc.T("No matter what location is chosen, if there is a summoning bell in the location you are in when this is invoked it will go there instead"));
-                    if (ImGui.BeginCombo("##PreferredBell", Configuration.PreferredSummoningBellEnum.ToCustomString()))
+                    if (ImGui.BeginCombo("##PreferredBell", EnumNames.Of(Configuration.PreferredSummoningBellEnum)))
                     {
                         foreach (SummoningBellLocations summoningBells in Enum.GetValues(typeof(SummoningBellLocations)))
-                            if (ImGui.Selectable(summoningBells.ToCustomString()))
+                            if (ImGui.Selectable(EnumNames.Label(summoningBells)))
                             {
                                 Configuration.PreferredSummoningBellEnum = summoningBells;
                                 Configuration.Save();
@@ -3436,11 +3436,11 @@ public static class ConfigTab
                 ImGui.Text(Loc.T("On Completion of All Loops: "));
                 ImGui.SameLine(0, 10);
                 ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
-                if (ImGui.BeginCombo("##ConfigTerminationMethod", Configuration.TerminationMethodEnum.ToCustomString()))
+                if (ImGui.BeginCombo("##ConfigTerminationMethod", EnumNames.Of(Configuration.TerminationMethodEnum)))
                 {
                     foreach (TerminationMode terminationMode in Enum.GetValues(typeof(TerminationMode)))
                         if (terminationMode != TerminationMode.Kill_PC || OperatingSystem.IsWindows() || OperatingSystem.IsLinux())
-                            if (ImGui.Selectable(terminationMode.ToCustomString(), Configuration.TerminationMethodEnum == terminationMode))
+                            if (ImGui.Selectable(EnumNames.Label(terminationMode), Configuration.TerminationMethodEnum == terminationMode))
                             {
                                 Configuration.TerminationMethodEnum = terminationMode;
                                 Configuration.Save();

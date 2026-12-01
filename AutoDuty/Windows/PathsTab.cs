@@ -188,7 +188,7 @@ namespace AutoDuty.Windows
                                         if (jb != JobWithRole.None)
                                         {
                                             ImGui.SameLine(0, 5);
-                                            ImGui.TextColored(col, jb.ToString().Replace('_', ' '));
+                                            ImGui.TextColored(col, EnumNames.Of(jb));
                                         }
                                     }
 

@@ -388,12 +388,12 @@ namespace AutoDuty.Windows
                 ImGui.Text(Loc.T("Tag:"));
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                if (ImGui.BeginCombo("##TagSelection", _actionTag.HasAnyFlag(ActionTag.None, ActionTag.Synced, ActionTag.Unsynced) ? _actionTag.ToCustomString() : ActionTag.None.ToCustomString()))
+                if (ImGui.BeginCombo("##TagSelection", _actionTag.HasAnyFlag(ActionTag.None, ActionTag.Synced, ActionTag.Unsynced) ? EnumNames.Of(_actionTag) : EnumNames.Of(ActionTag.None)))
                 {
                     foreach (ActionTag actionTag in _actionTags)
                     {
                         bool selected = _actionTag.HasFlag(actionTag);
-                        if (ImGui.Selectable(actionTag.ToCustomString(), selected))
+                        if (ImGui.Selectable(EnumNames.Label(actionTag), selected))
                             if (selected)
                                 _actionTag &= ~actionTag;
                             else

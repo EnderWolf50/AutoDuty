@@ -392,6 +392,89 @@ d8ab0a3d46	AutoDuty/Data/Classes.cs	454	external-schema	-	unconfirmed
 585402a289	AutoDuty/Data/Classes.cs	460	external-schema	-	{0}, Version= {1}			GitHub issue body
 e4d63924db	AutoDuty/Data/Classes.cs	460	preserve	-	\n			
 15737a462b	AutoDuty/Data/Classes.cs	462	preserve	-	\n			
+3b8676c3f0	AutoDuty/Data/EnumNames.cs	27	internal-id	-	###			
+8bfa4b369a	AutoDuty/Data/EnumNames.cs	35	translate	P1	All		全部	
+8940961bf6	AutoDuty/Data/EnumNames.cs	40	translate	P1	Manual		手動	
+ba8ce82053	AutoDuty/Data/EnumNames.cs	41	translate	P1	Highest Max	Highest=最高#Addon:4276:0	最高最大值	
+f87c77a64d	AutoDuty/Data/EnumNames.cs	42	translate	P1	Lowest Max		最低最大值	
+216bf0dcb7	AutoDuty/Data/EnumNames.cs	43	translate	P1	Highest Current	Highest=最高#Addon:4276:0	最高目前值	
+3587a807e1	AutoDuty/Data/EnumNames.cs	44	translate	P1	Lowest Current		最低目前值	
+72ad28b0f7	AutoDuty/Data/EnumNames.cs	45	translate	P1	Tank Target	Tank=防護職業#Addon:1082:0;Tank=防護系#Addon:10669:0	防護職業的目標	
+568d69eeed	AutoDuty/Data/EnumNames.cs	46	translate	P1	Nearest		最近	
+41ef1496c7	AutoDuty/Data/EnumNames.cs	47	translate	P1	Furthest		最遠	
+ff5c2b27a8	AutoDuty/Data/EnumNames.cs	52	translate	P1	Big	Big=大型#Addon:3845:0	大型	
+0c18e6be31	AutoDuty/Data/EnumNames.cs	53	translate	P1	Small	Small=小型#Addon:3843:0	小型	
+ce2c206157	AutoDuty/Data/EnumNames.cs	54	translate	P1	High HP		高 HP	
+3fbdce9bed	AutoDuty/Data/EnumNames.cs	55	translate	P1	Low HP		低 HP	
+088f19dc96	AutoDuty/Data/EnumNames.cs	56	translate	P1	High HP%		高 HP%	
+550f596919	AutoDuty/Data/EnumNames.cs	57	translate	P1	Low HP%		低 HP%	
+ad4532a8ee	AutoDuty/Data/EnumNames.cs	58	translate	P1	High Max HP		高最大 HP	
+7caae16f4d	AutoDuty/Data/EnumNames.cs	59	translate	P1	Low Max HP		低最大 HP	
+1aceb1831a	AutoDuty/Data/EnumNames.cs	60	translate	P1	Nearest		最近	
+dfdf45a9fd	AutoDuty/Data/EnumNames.cs	61	translate	P1	Farthest		最遠	
+e01801a9eb	AutoDuty/Data/EnumNames.cs	66	translate	P1	Any		任意	glossary: Any=任意
+405ea15897	AutoDuty/Data/EnumNames.cs	67	translate	P1	Flank		側面	glossary: Flank=側面
+f63b9eb59c	AutoDuty/Data/EnumNames.cs	68	translate	P1	Rear		背面	glossary: Rear=背面
+7871e28784	AutoDuty/Data/EnumNames.cs	69	translate	P1	Front		正面	glossary: Front=正面
+650c47a2e6	AutoDuty/Data/EnumNames.cs	74	translate	P1	All		全部	
+1d1acac524	AutoDuty/Data/EnumNames.cs	79	translate	P1	Inn	Inn=旅店#PlaceName:1248:0	旅店	
+b5ab028074	AutoDuty/Data/EnumNames.cs	80	translate	P1	Apartment	Apartment=公寓#Addon:6710:0;Apartment=選擇房間#Addon:6777:0	公寓	
+b3dd6d8e0f	AutoDuty/Data/EnumNames.cs	81	translate	P1	Personal Home	Personal Home=個人房屋#Addon:6538:0	個人房屋	
+536b0e6405	AutoDuty/Data/EnumNames.cs	82	translate	P1	FC Estate	Estate=房屋#Addon:6173:0;FC Estate=公會房屋#Addon:6470:0	公會房屋	
+db10dce193	AutoDuty/Data/EnumNames.cs	83	translate	P1	GC Barracks	GC=軍隊#Addon:295:0;Barracks=軍營#Addon:10539:0	軍隊軍營	glossary: GC Barracks=軍隊軍營
+a3ddb8155c	AutoDuty/Data/EnumNames.cs	88	translate	P1	Vanilla	vanilla=原生#glossary	原生	
+0af8cedfc2	AutoDuty/Data/EnumNames.cs	93	translate	P1	Inventory (Equipment)	Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0;Equipment=裝備#Addon:11333:0	物品：裝備	game format of Addon:1392-1396; Inventory=物品#Addon:1397:0
+518f85f30e	AutoDuty/Data/EnumNames.cs	94	translate	P1	Inventory (Housing)	Inventory=物品#Addon:520:0;Inventory=打開物品欄#Addon:1386:0;Inventory=所持數量#Addon:3472:0;Inventory=背包#Addon:12209:0;Inventory=持有數量#Addon:12564:0;Inventory=道具#Addon:12584:0;Housing=房屋#Addon:1999:0;Housing=房屋建材#Addon:4683:0	物品：房屋	game format of Addon:1392-1396; Inventory=物品#Addon:1397:0
+06baeaf527	AutoDuty/Data/EnumNames.cs	95	translate	P1	Armoury Chest (Main Hand/Off Hand)	Armoury Chest=兵裝庫#Addon:1370:0;Main Hand=主手#Addon:738:0;Main Hand=主手分類#Addon:12226:0;Off Hand=副手#Addon:739:0;Armoury Chest (Main Hand/Off Hand)=兵裝庫：主手/副手#Addon:1392:0	兵裝庫：主手/副手	
+b04e829d9f	AutoDuty/Data/EnumNames.cs	96	translate	P1	Armoury Chest (Head/Body/Hands)	Armoury Chest=兵裝庫#Addon:1370:0;Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0;Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0;Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0;Armoury Chest (Head/Body/Hands)=兵裝庫：頭部/身體/手臂#Addon:1393:0	兵裝庫：頭部/身體/手臂	
+a35501a6b3	AutoDuty/Data/EnumNames.cs	97	translate	P1	Armoury Chest (Legs/Feet)	Armoury Chest=兵裝庫#Addon:1370:0;Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0;Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0;Armoury Chest (Legs/Feet)=兵裝庫：腿部/腳部#Addon:1394:0	兵裝庫：腿部/腳部	
+76ed0af00f	AutoDuty/Data/EnumNames.cs	98	translate	P1	Armoury Chest (Neck/Ears)	Armoury Chest=兵裝庫#Addon:1370:0;Neck=頸部#Addon:747:0;Ears=耳部#Addon:746:0;Armoury Chest (Neck/Ears)=兵裝庫：耳部/頸部#Addon:1395:0	兵裝庫：耳部/頸部	
+65932fc3b1	AutoDuty/Data/EnumNames.cs	99	translate	P1	Armoury Chest (Wrists/Ring)	Armoury Chest=兵裝庫#Addon:1370:0;Wrists=腕部#Addon:748:0;Ring=戒指#Addon:14640:0;Armoury Chest (Wrists/Ring)=兵裝庫：腕部/戒指#Addon:1396:0	兵裝庫：腕部/戒指	
+31ab2d3d35	AutoDuty/Data/EnumNames.cs	100	translate	P1	Equipped	Equipped=裝備中#Addon:1391:0	裝備中	
+f69d3e4d40	AutoDuty/Data/EnumNames.cs	105	translate	P1	Inn	Inn=旅店#PlaceName:1248:0	旅店	
+a02307e9ac	AutoDuty/Data/EnumNames.cs	106	translate	P1	Apartment	Apartment=公寓#Addon:6710:0;Apartment=選擇房間#Addon:6777:0	公寓	
+5d5b93f931	AutoDuty/Data/EnumNames.cs	107	translate	P1	Personal Home	Personal Home=個人房屋#Addon:6538:0	個人房屋	
+a569403320	AutoDuty/Data/EnumNames.cs	108	translate	P1	FC Estate	Estate=房屋#Addon:6173:0;FC Estate=公會房屋#Addon:6470:0	公會房屋	
+0678412b04	AutoDuty/Data/EnumNames.cs	109	translate	P1	Limsa Lominsa Lower Decks	Limsa Lominsa Lower Decks=利姆薩・羅敏薩下層甲板#PlaceName:29:0	利姆薩・羅敏薩下層甲板	
+b94e235533	AutoDuty/Data/EnumNames.cs	110	translate	P1	Old Gridania	Old Gridania=格里達尼亞舊街#PlaceName:53:0	格里達尼亞舊街	
+88bb232bf4	AutoDuty/Data/EnumNames.cs	111	translate	P1	Ul'dah - Steps of Thal	Ul'dah - Steps of Thal=烏爾達哈來生回廊#PlaceName:41:0	烏爾達哈來生回廊	
+536a8ca8c2	AutoDuty/Data/EnumNames.cs	112	translate	P1	The Pillars	The Pillars=伊修加爾德上層#PlaceName:2301:0	伊修加爾德上層	
+efa277871e	AutoDuty/Data/EnumNames.cs	113	translate	P1	Rhalgr's Reach	Rhalgr's Reach=神拳痕#PlaceName:2403:0	神拳痕	
+f2eba6cc2e	AutoDuty/Data/EnumNames.cs	114	translate	P1	Kugane	!Kugane=Kugane#Addon:1594:0;Kugane=黃金港#Addon:1595:0	黃金港	
+c94268f0c2	AutoDuty/Data/EnumNames.cs	115	translate	P1	The Doman Enclave	The Doman Enclave=多瑪飛地#PlaceName:2507:0	多瑪飛地	
+e5888b25ee	AutoDuty/Data/EnumNames.cs	116	translate	P1	The Crystarium	!The Crystarium=The Crystarium#Addon:1600:0;The Crystarium=水晶都#PlaceName:516:0	水晶都	
+3cf4dd264f	AutoDuty/Data/EnumNames.cs	117	translate	P1	Eulmore	!Eulmore=Eulmore#Addon:1602:0;Eulmore=遊末邦#Addon:1603:0	遊末邦	
+11a5b8a76a	AutoDuty/Data/EnumNames.cs	118	translate	P1	Old Sharlayan	Old Sharlayan=舊薩雷安#PlaceName:3706:0	舊薩雷安	
+c6a28b90b2	AutoDuty/Data/EnumNames.cs	119	translate	P1	Radz-at-Han	Radz-at-Han=拉札漢#PlaceName:3707:0	拉札漢	
+85775debdb	AutoDuty/Data/EnumNames.cs	120	translate	P1	Tuliyollal	Tuliyollal=圖萊尤拉#PlaceName:4504:0	圖萊尤拉	
+3bf380b079	AutoDuty/Data/EnumNames.cs	121	translate	P1	Nexus Arcade	Nexus Arcade=聯合商城#PlaceName:4647:0	聯合商城	
+ab536012a1	AutoDuty/Data/EnumNames.cs	126	translate	P1	Do Nothing		不執行任何動作	
+b8932e36bf	AutoDuty/Data/EnumNames.cs	127	translate	P1	Logout	Log Out=返回標題畫面#MainCommand:23:5	返回標題畫面	
+be45501c22	AutoDuty/Data/EnumNames.cs	128	translate	P1	Start AR Multi Mode		啟動 AR Multi Mode	
+f9345c8b0c	AutoDuty/Data/EnumNames.cs	129	translate	P1	Kill Client	!Client=老主顧#Addon:8813:0	強制關閉用戶端	
+40f4171d01	AutoDuty/Data/EnumNames.cs	130	translate	P1	Kill PC	!PC=其他玩家#Addon:13145:0	強制關閉電腦	
+526b641fdd	AutoDuty/Data/EnumNames.cs	131	translate	P1	Start AR Night Mode		啟動 AR Night Mode	
+3c2fad72b9	AutoDuty/Data/EnumNames.cs	136	translate	P1	None		無	
+df93ac339b	AutoDuty/Data/EnumNames.cs	137	translate	P1	Duty Support	Duty Support=劇情輔助器#Addon:14804:0	劇情輔助器	
+485f4bf6d7	AutoDuty/Data/EnumNames.cs	138	translate	P1	Trust	Trust=親信戰友#Addon:12700:0	親信戰友	
+d1923d6cde	AutoDuty/Data/EnumNames.cs	139	translate	P1	Squadron	Squadron=冒險者分隊#Addon:8586:0	冒險者分隊	
+5c8af71322	AutoDuty/Data/EnumNames.cs	140	translate	P1	Regular		一般	glossary: Regular=一般 (as in the catalog's Regular Duties)
+d4e4aeebde	AutoDuty/Data/EnumNames.cs	141	translate	P1	Trial	Trials=討伐殲滅戰#ContentType:4:0	討伐殲滅戰	
+57aca0ff06	AutoDuty/Data/EnumNames.cs	142	translate	P1	Raid	Raids=大型任務#ContentType:5:0	大型任務	
+9d3cb594b3	AutoDuty/Data/EnumNames.cs	143	translate	P1	Variant	Variant Dungeons=多變迷宮#Addon:15402:0	多變迷宮	
+4a83aeac5b	AutoDuty/Data/EnumNames.cs	148	translate	P1	None		無	
+1bdb489569	AutoDuty/Data/EnumNames.cs	149	translate	P1	Synced	Synced=等級同步#Addon:1145:0	等級同步	
+bf3ae1ac7c	AutoDuty/Data/EnumNames.cs	150	translate	P1	Unsynced	Unsynced=解除等級同步#glossary	解除等級同步	
+efe2b3a9c7	AutoDuty/Data/EnumNames.cs	151	translate	P1	Treasure	Treasure Coffer=寶箱#Addon:395:0	寶箱	
+a760b6db9c	AutoDuty/Data/EnumNames.cs	156	translate	P1	Moving		移動中	
+40cea03e0f	AutoDuty/Data/EnumNames.cs	157	translate	P1	Waiting For Combat		等待進入戰鬥	
+1c6df3acfd	AutoDuty/Data/EnumNames.cs	158	translate	P1	Paused		已暫停	
+158eb925cc	AutoDuty/Data/EnumNames.cs	159	translate	P1	Dead		死亡	
+ed233cef31	AutoDuty/Data/EnumNames.cs	160	translate	P1	Revived		已復活	
+93cf8f3a28	AutoDuty/Data/EnumNames.cs	161	translate	P1	Interactable		可互動	
+2a66df5284	AutoDuty/Data/EnumNames.cs	162	translate	P1	Idle		閒置	
+e87753ae5e	AutoDuty/Data/EnumNames.cs	165	preserve	-	、			
+f543fb8429	AutoDuty/Data/EnumNames.cs	165	preserve	-	, 			
 a43913f0e0	AutoDuty/Data/Enums.cs	476	translate	P1	All	All=全部#Addon:1296:0	全部	
 02c766e33f	AutoDuty/Data/Enums.cs	477	translate	P1	Tanks	!Tanks=儲罐似的結構#EObjName:2012430:0;Tank=防護職業#Addon:2784:0	防護職業	The plural game-object match refers to storage tanks.
 08367beade	AutoDuty/Data/Enums.cs	478	translate	P1	Healers	Healer=治療職業#Addon:2785:0	治療職業	
