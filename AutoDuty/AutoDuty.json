@@ -2,7 +2,7 @@
   "Author": "Herculezz, erdelf",
   "Name": "AutoDuty",
   "Punchline": "AutoDuty",
-  "Description": "以親信戰友、劇情輔助器、冒險者分隊、多變迷宮及一般模式代你攻略迷宮的插件，需要 BossMod、vnavmesh 及一個技能循環插件（Wrath Combo、BossMod AutoRotation 或 RotationSolverReborn）",
+  "Description": "以親信戰友、劇情輔助器、冒險者分隊、多變迷宮及一般模式代你攻略迷宮的插件，需要 BossMod、vnavmesh 及一個技能循環插件（Wrath Combo、BossMod 自動循環或 RotationSolverReborn）",
   "InternalName": "AutoDuty",
   "DalamudApiLevel": "13",
   "MinimumDalamudVersion": "13.0.0.0",

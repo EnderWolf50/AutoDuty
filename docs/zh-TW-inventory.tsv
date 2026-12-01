@@ -320,7 +320,7 @@ e9186e8309	AutoDuty/AutoDuty.cs	1935	log	-	{0} ({1} || {2}) && ({3} || {4}) && (
 8654936b4b	AutoDuty/AutoDuty.cs	2101	preserve	-				
 8b2d78802f	AutoDuty/AutoDuty.cs	2132	internal-id	-	Config			
 5f9fea933d	AutoDuty/AutoDuty.json	4	preserve	-	AutoDuty			plugin name
-9d066a973a	AutoDuty/AutoDuty.json	5	hardcoded	P0	A plugin to run dungeons for you with Trust, Duty Support, Squadrons, Variants, and Regular, Requires BossMod, vnavmesh and a Rotation Plugin (Wrath Combo, BossMod AutoRotation, or RotationSolverReborn)	plugin=插件#glossary;Trust=親信戰友#Addon:12700:0;Duty Support=劇情輔助器#Addon:14804:0;!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;!Combo=連擊#Addon:1041:0;Squadrons=冒險者分隊#Addon:8586:0	以親信戰友、劇情輔助器、冒險者分隊、多變迷宮及一般模式代你攻略迷宮的插件，需要 BossMod、vnavmesh 及一個技能循環插件（Wrath Combo、BossMod AutoRotation 或 RotationSolverReborn）	glossary: rotation=技能循環
+9d066a973a	AutoDuty/AutoDuty.json	5	hardcoded	P0	A plugin to run dungeons for you with Trust, Duty Support, Squadrons, Variants, and Regular, Requires BossMod, vnavmesh and a Rotation Plugin (Wrath Combo, BossMod AutoRotation, or RotationSolverReborn)	plugin=插件#glossary;Trust=親信戰友#Addon:12700:0;Duty Support=劇情輔助器#Addon:14804:0;!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;!Combo=連擊#Addon:1041:0;Squadrons=冒險者分隊#Addon:8586:0	以親信戰友、劇情輔助器、冒險者分隊、多變迷宮及一般模式代你攻略迷宮的插件，需要 BossMod、vnavmesh 及一個技能循環插件（Wrath Combo、BossMod 自動循環或 RotationSolverReborn）	glossary: rotation=技能循環
 e008e4a2de	AutoDuty/Data/Classes.cs	97	external-schema	-	actions			
 0538cff223	AutoDuty/Data/Classes.cs	100	external-schema	-	meta			
 6432243449	AutoDuty/Data/Classes.cs	111	external-schema	-	tag			
@@ -2003,7 +2003,7 @@ b8835d8650	AutoDuty/Windows/Config.cs	2191	internal-id	-
 f702854a7c	AutoDuty/Windows/Config.cs	2217	preserve	-	WrathConfig			
 e8ba6bd582	AutoDuty/Windows/Config.cs	2221	translate	P1	> Wrath Combo Config Options <	!Combo=連擊#Addon:1041:0	> Wrath Combo 設定選項 <	
 6448d9c2b4	AutoDuty/Windows/Config.cs	2231	translate	P1	Auto setup jobs for autorotation		自動設定特職的自動技能循環	
-b73bec9694	AutoDuty/Windows/Config.cs	2237	translate	P1	If this is not enabled and a job is not setup in Wrath Combo, AD will instead use RSR or bm AutoRotation	!Combo=連擊#Addon:1041:0	若未啟用此選項且 Wrath Combo 中沒有設定該特職，AD 會改用 RSR 或 bm AutoRotation	
+b73bec9694	AutoDuty/Windows/Config.cs	2237	translate	P1	If this is not enabled and a job is not setup in Wrath Combo, AD will instead use RSR or bm AutoRotation	!Combo=連擊#Addon:1041:0	若未啟用此選項且 Wrath Combo 中沒有設定該特職，AD 會改用 RSR 或 bm 自動循環	
 03041440ea	AutoDuty/Windows/Config.cs	2240	translate	P1	Targeting | Tank: 	Targeting=目標#Addon:1303:0;Tank=防護職業#Addon:1082:0;Tank=防護系#Addon:10669:0	選取目標 | 防護職業：	
 c6243e0567	AutoDuty/Windows/Config.cs	2243	internal-id	-				
 be46deceb4	AutoDuty/Windows/Config.cs	2261	translate	P1	Targeting | Non-Tank: 	Targeting=目標#Addon:1303:0;Tank=防護職業#Addon:1082:0;Tank=防護系#Addon:10669:0	選取目標 | 非防護職業：	
@@ -2057,7 +2057,7 @@ d32d982f43	AutoDuty/Windows/Config.cs	2561	translate	P1	Override Party Validatio
 9db1dfb7b1	AutoDuty/Windows/Config.cs	2563	translate	P1	AutoDuty will ignore your party makeup when queueing for duties\nThis is for Multi-Boxing Only\n*AutoDuty is not recommended to be used with other players*	Other Players=其他玩家#Addon:7979:0	申請任務時，AutoDuty 會忽略小隊組成\n僅供多開使用\n*不建議與其他玩家一起使用 AutoDuty*	glossary: multibox=多開
 4719e41175	AutoDuty/Windows/Config.cs	2567	translate	P1	Advanced Config Options	!Advanced=高級#Addon:12387:0	進階設定選項	
 ac7390c71c	AutoDuty/Windows/Config.cs	2576	translate	P1	Using Alternative Rotation Plugin	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary	使用其他技能循環插件	glossary: rotation=技能循環
-5607cd5d76	AutoDuty/Windows/Config.cs	2578	translate	P1	You are deciding to use a plugin other than Wrath Combo, Rotation Solver or BossMod AutoRotation.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;!solver=求解器#glossary	你選擇使用 Wrath Combo、Rotation Solver 或 BossMod AutoRotation 以外的插件。	
+5607cd5d76	AutoDuty/Windows/Config.cs	2578	translate	P1	You are deciding to use a plugin other than Wrath Combo, Rotation Solver or BossMod AutoRotation.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;!solver=求解器#glossary	你選擇使用 Wrath Combo、Rotation Solver 或 BossMod 自動循環以外的插件。	
 f1b31ee731	AutoDuty/Windows/Config.cs	2580	translate	P1	Using Alternative Movement Plugin	Movement=移動#Addon:1302:0;Movement=移動動作#Addon:5990:0;Movement=移動方式#Addon:8313:0;Movement=行動方式#Addon:15323:0;plugin=插件#glossary	使用其他移動插件	
 96f184c1f8	AutoDuty/Windows/Config.cs	2582	translate	P1	You are deciding to use a plugin other than Vnavmesh.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;plugin=插件#glossary	你選擇使用 Vnavmesh 以外的插件。	
 d5d35176e1	AutoDuty/Windows/Config.cs	2584	translate	P1	Using Alternative Boss Plugin	plugin=插件#glossary;boss=頭目#glossary	使用其他頭目插件	
@@ -2379,7 +2379,7 @@ ebe422b377	AutoDuty/Windows/MainTab.cs	190	translate	P1	Times		次
 f19e4e2728	AutoDuty/Windows/MainTab.cs	218	translate	P1	No Path file was found for:\n{0}\n({1}.json)\nin the Paths Folder:\n{2}\nPlease download from:\n{3}\nor Create in the Build Tab	!Paths=道路#Addon:15243:0;folder=資料夾#glossary	在路徑資料夾中找不到下列路徑檔：\n{0}\n({1}.json)\n路徑資料夾：\n{2}\n請從以下網址下載：\n{3}\n或在「建立」分頁中建立	glossary: path=路徑
 6c87e6ce93	AutoDuty/Windows/MainTab.cs	223	translate	P1	AutoDuty Requires VNavmesh plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 VNavmesh 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
 be92c4260e	AutoDuty/Windows/MainTab.cs	225	translate	P1	AutoDuty Requires BossMod plugin to be Installed and Loaded\nPlease add 3rd party repo:\nhttps://puni.sh/api/repository/veyn	plugin=插件#glossary;!3rd=第3名#Addon:4584:0	AutoDuty 需要安裝並載入 BossMod 插件\n請新增第三方儲存庫：\nhttps://puni.sh/api/repository/veyn	
-ff07e67803	AutoDuty/Windows/MainTab.cs	227	translate	P1	AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;!solver=求解器#glossary	AutoDuty 需要安裝並載入一個技能循環插件（Wrath Combo、Rotation Solver Reborn 或 BossMod AutoRotation 其中之一）	glossary: rotation=技能循環
+ff07e67803	AutoDuty/Windows/MainTab.cs	227	translate	P1	AutoDuty Requires a Rotation plugin to be Installed and Loaded (Either Wrath Combo, Rotation Solver Reborn, or BossMod AutoRotation)	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0;plugin=插件#glossary;!Combo=連擊#Addon:1041:0;!solver=求解器#glossary	AutoDuty 需要安裝並載入一個技能循環插件（Wrath Combo、Rotation Solver Reborn 或 BossMod 自動循環其中之一）	glossary: rotation=技能循環
 84a56e2a74	AutoDuty/Windows/MainTab.cs	242	translate	P1	Select Mode: 		選擇模式：	
 ad6759dc13	AutoDuty/Windows/MainTab.cs	245	internal-id	-				
 d8af37f714	AutoDuty/Windows/MainTab.cs	263	translate	P1	Run		執行	
