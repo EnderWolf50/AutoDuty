@@ -60,8 +60,11 @@ namespace AutoDuty.Windows
             }
             ImGui.SameLine();
             ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(0, 1, 1, 1));
-            if (ImGuiEx.CheckboxWrapped(Loc.T("Do not overwrite on update"), ref _checked))
-                CheckBoxOnChange();
+            using (ImRaii.Disabled(_selectedDutyPath == null))
+            {
+                if (ImGuiEx.CheckboxWrapped(Loc.T("Do not overwrite on update"), ref _checked))
+                    CheckBoxOnChange();
+            }
 
             ImGui.PopStyleColor();
             ImGui.SameLine();
@@ -137,6 +140,7 @@ namespace AutoDuty.Windows
                                 if (path == _selectedDutyPath)
                                 {
                                     _selectedDutyPath = null;
+                                    _checked          = false;
                                 }
                                 else
                                 {
@@ -274,6 +278,7 @@ namespace AutoDuty.Windows
         internal static void PathsUpdated()
         {
             _selectedDutyPath = null;
+            _checked          = false;
         }
     }
 }
