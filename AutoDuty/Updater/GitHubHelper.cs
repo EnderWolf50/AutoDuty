@@ -17,6 +17,10 @@ namespace AutoDuty.Updater
     {
         const string CLIENT_ID = "Iv23liWV5R21nasKaQjP";
 
+        // Path files come from this upstream commit instead of master: later ones use path actions (SelectJournalResult,
+        // KillInRange) and condition types (AutoDuty.Data.PathActionCondition...) that this API 13 build does not have.
+        internal const string PATHS_URL = "https://raw.githubusercontent.com/erdelf/AutoDuty/518ab5b8cb2a39682b1473e9969b002743bb90e0/AutoDuty";
+
         private static readonly SocketsHttpHandler _handler = new() { AutomaticDecompression = DecompressionMethods.All, ConnectCallback = new HappyEyeballsCallback().ConnectCallback };
 
         private static readonly HttpClient _client = new(_handler) { Timeout = TimeSpan.FromSeconds(20) };
@@ -52,8 +56,8 @@ namespace AutoDuty.Updater
                 using HttpClient client = new(handler);
                 client.Timeout = TimeSpan.FromSeconds(20);
 
-                Dictionary<string, string>? md5List = await client.GetFromJsonAsync<Dictionary<string, string>>("https://raw.githubusercontent.com/erdelf/AutoDuty/refs/heads/master/AutoDuty/Resources/md5s.json");
-                Dictionary<string, string>? delList = await client.GetFromJsonAsync<Dictionary<string, string>>("https://raw.githubusercontent.com/erdelf/AutoDuty/refs/heads/master/AutoDuty/Resources/md5s_Removed.json");
+                Dictionary<string, string>? md5List = await client.GetFromJsonAsync<Dictionary<string, string>>($"{PATHS_URL}/Resources/md5s.json");
+                Dictionary<string, string>? delList = await client.GetFromJsonAsync<Dictionary<string, string>>($"{PATHS_URL}/Resources/md5s_Removed.json");
                 return (md5List ?? [], delList ?? []);
             }
             catch (Exception ex)

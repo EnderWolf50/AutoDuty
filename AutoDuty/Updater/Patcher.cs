@@ -53,7 +53,7 @@ namespace AutoDuty.Updater
 
                     foreach (KeyValuePair<string, string> file in downloadList)
                     {
-                        bool    result = await GitHubHelper.DownloadFileAsync($"https://raw.githubusercontent.com/erdelf/AutoDuty/refs/heads/master/AutoDuty/Paths/{file.Key}", $"{Plugin.PathsDirectory.FullName}/{file.Key}");
+                        bool    result = await GitHubHelper.DownloadFileAsync($"{GitHubHelper.PATHS_URL}/Paths/{file.Key}", $"{Plugin.PathsDirectory.FullName}/{file.Key}");
                         Svc.Log.Info(result ? $"Succesfully downloaded: {file.Key}" : $"Failed to download: {file.Key}");
                     }
                 }

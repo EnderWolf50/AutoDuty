@@ -484,7 +484,11 @@ namespace AutoDuty.Data
                 {
                     if (value != this.id)
                     {
-                        this.path    = ContentPathsManager.DictionaryPaths[value].SelectPath(out _)!.FileName;
+                        ContentPathsManager.DutyPath? dutyPath = ContentPathsManager.DictionaryPaths[value].SelectPath(out _);
+                        if (dutyPath == null)
+                            return;
+
+                        this.path    = dutyPath.FileName;
                         this.content = null;
                     }
 
@@ -506,7 +510,8 @@ namespace AutoDuty.Data
                 set
                 {
                     if (value != this.dutyMode && !(this.Content?.DutyModes.HasFlag(value) ?? false))
-                        this.Id = ContentPathsManager.DictionaryPaths.Keys.FirstOrDefault(key => ContentHelper.DictionaryContent[key].DutyModes.HasFlag(value));
+                        this.Id = ContentPathsManager.DictionaryPaths.Keys.FirstOrDefault(key => ContentHelper.DictionaryContent[key].DutyModes.HasFlag(value) &&
+                                                                                                       ContentPathsManager.DictionaryPaths[key].SelectPath(out _) != null);
                     this.dutyMode = value;
                 }
             }

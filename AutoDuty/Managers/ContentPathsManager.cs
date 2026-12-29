@@ -45,6 +45,16 @@ namespace AutoDuty.Managers
             {
                 job ??= PlayerHelper.GetJob();
 
+                // Reading a path file that this build cannot parse removes it from Paths
+                foreach (DutyPath path in this.Paths.ToArray())
+                    _ = path.PathFile;
+
+                if (this.Paths.Count == 0)
+                {
+                    pathIndex = -1;
+                    return null;
+                }
+
                 DutyPath defaultPath = this.Paths[0];
 
                 if (job == null)
@@ -169,7 +179,7 @@ namespace AutoDuty.Managers
                         catch (Exception ex)
                         {
                             Svc.Log.Info($"{this.FilePath} is not a valid duty path: {ex}");
-                            DictionaryPaths[this.id].Paths.Remove(this);
+                            this.container.Paths.Remove(this);
                         }
 
                     return this.pathFile!;

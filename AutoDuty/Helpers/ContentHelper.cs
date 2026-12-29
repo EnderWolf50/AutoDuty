@@ -179,7 +179,8 @@ namespace AutoDuty.Helpers
                     return false;
 
             if (content.ClassJobLevelRequired > level ||
-                !ContentPathsManager.DictionaryPaths.ContainsKey(content.TerritoryType))
+                !ContentPathsManager.DictionaryPaths.TryGetValue(content.TerritoryType, out ContentPathsManager.ContentPathContainer? container) ||
+                container.Paths.Count == 0)
                 return false;
             
             if (!unsync.Value && content.ItemLevelRequired > InventoryHelper.CurrentItemLevel)
